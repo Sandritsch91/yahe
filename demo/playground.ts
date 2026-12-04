@@ -288,6 +288,31 @@ copy.addEventListener('click', async () => {
   setTimeout(() => (copy.textContent = 'Copy'), 1500);
 });
 
+// The page's own light/dark mode (shared with the other demo pages). The editor's colours are its `theme` option.
+const THEME_KEY = 'yahe-demo-theme';
+const applyPageTheme = (theme: string): void => {
+  document.documentElement.style.colorScheme = theme === 'auto' ? 'light dark' : theme;
+};
+const savedTheme = (() => {
+  try {
+    return localStorage.getItem(THEME_KEY) ?? 'auto';
+  } catch {
+    return 'auto';
+  }
+})();
+applyPageTheme(savedTheme);
+for (const input of Array.from(document.querySelectorAll<HTMLInputElement>('input[name="page-theme"]'))) {
+  input.checked = input.value === savedTheme;
+  input.addEventListener('change', () => {
+    applyPageTheme(input.value);
+    try {
+      localStorage.setItem(THEME_KEY, input.value);
+    } catch {
+      // Storage blocked: the choice lasts until the page is left.
+    }
+  });
+}
+
 window.addEventListener('hashchange', () => {
   config = readHash();
   render();

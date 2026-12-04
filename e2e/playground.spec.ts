@@ -41,3 +41,17 @@ test('a JSON option is checked before it is used', async ({ page }) => {
   await expect(field).not.toHaveAttribute('aria-invalid');
   await expect(page.locator('#config')).toContainText('pasteDeniedTags');
 });
+
+test('the page theme switches between light and dark and is remembered', async ({ page }) => {
+  await page.goto('/demo/playground.html');
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.getByRole('group', { name: 'Page theme' }).getByText('Dark').click();
+  expect(await background()).not.toBe('rgb(255, 255, 255)');
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  expect(await background()).not.toBe('rgb(255, 255, 255)');
+  await page.getByRole('group', { name: 'Page theme' }).getByText('Light').click();
+  expect(await background()).toBe('rgb(255, 255, 255)');
+  // The page theme is not an editor option.
+  await expect(page.locator('#config')).toHaveText("new Yahe('#editor', {});");
+});

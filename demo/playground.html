@@ -7,10 +7,18 @@
   <style>
     :root { color-scheme: light dark; --line: rgba(127, 127, 127, .3); --accent: #2563eb; }
     * { box-sizing: border-box; }
-    body { font: 14px/1.5 system-ui, sans-serif; margin: 0; }
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 0; background: Canvas; color: CanvasText; }
     header { padding: 12px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
     header h1 { font-size: 1.2rem; margin: 0; }
     header a { font-size: 13px; }
+    .page-theme { margin: 0 0 0 auto; padding: 0; display: inline-flex; align-self: center; border: 1px solid var(--line);
+      border-radius: 8px; overflow: hidden; }
+    .page-theme legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .page-theme label { padding: 3px 10px; font-size: 12px; cursor: pointer; }
+    .page-theme label + label { border-left: 1px solid var(--line); }
+    .page-theme input { position: absolute; opacity: 0; pointer-events: none; }
+    .page-theme label:has(input:checked) { color: #fff; background: var(--accent); }
+    .page-theme label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
     main { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; min-height: calc(100vh - 50px); }
     #panel { border-right: 1px solid var(--line); display: flex; flex-direction: column; max-height: calc(100vh - 50px); position: sticky; top: 0; }
     .tools { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
@@ -50,6 +58,12 @@
     <a href="../index.html">Demos</a>
     <a href="https://github.com/Sandritsch91/yahe/blob/master/docs/options.md">Options documentation</a>
     <a href="https://github.com/Sandritsch91/yahe">GitHub</a>
+    <fieldset class="page-theme" title="Colours of this page; the editor's own are the theme option">
+      <legend>Page theme</legend>
+      <label><input type="radio" name="page-theme" value="light"> Light</label>
+      <label><input type="radio" name="page-theme" value="dark"> Dark</label>
+      <label><input type="radio" name="page-theme" value="auto"> Auto</label>
+    </fieldset>
   </header>
   <main>
     <aside id="panel" aria-label="Options">
