@@ -61,6 +61,26 @@ caption, alternative text, width, remove. Drag the handle at the bottom-right co
 removes a selected image. Drag an image to move it (`imageMove`): an image in text goes where the caret line
 shows, a captioned image moves with its figure between blocks.
 
+## Files
+
+`insertFile` uploads attachments and inserts each as a link named after the file. It needs an upload endpoint
+and is not in the default toolbar:
+
+```js
+new Yahe('#editor', {
+  toolbarButtons: [/* ... */ 'insertLink', 'insertImage', 'insertFile'],
+  fileUploadURL: '/attachments',
+  fileUploadParams: { _token: csrfToken },
+  fileMaxSize: 20 * 1024 * 1024,
+  fileAllowedTypes: ['pdf', 'docx', 'text/*'],
+});
+```
+
+The request and the answer are the same as for images (`multipart/form-data`, field `fileUploadParam`, answer
+`{"link": "/files/report.pdf"}`). With `fileUploadURL` set, files other than images that are pasted or dropped
+onto the content are uploaded too; images keep going to the image upload. Failures fire `file.error`, see
+[Events](events.md#files).
+
 ### Captions
 
 The caption button of the image bar (`imageCaption`) wraps the image in a `<figure>` with a `<figcaption>` and

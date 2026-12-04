@@ -10,6 +10,7 @@ import './video';
 import './basic';
 import './links';
 import './images';
+import './files';
 import './tables';
 import './characters';
 import './context-bars';

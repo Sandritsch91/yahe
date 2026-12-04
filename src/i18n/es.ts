@@ -64,6 +64,8 @@ export const es: Language = {
     'Upload Image': 'Subir imagen',
     'By URL': 'Por URL',
     'Drop image or click': 'Arrastra una imagen o haz clic',
+    'Insert File': 'Insertar archivo',
+    'Drop file or click': 'Arrastra un archivo o haz clic',
     'Alternative Text': 'Texto alternativo',
     Replace: 'Reemplazar',
     'Change Size': 'Cambiar tamaño',

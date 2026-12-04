@@ -64,6 +64,8 @@ export const pt: Language = {
     'Upload Image': 'Enviar imagem',
     'By URL': 'Por URL',
     'Drop image or click': 'Solte uma imagem ou clique',
+    'Insert File': 'Inserir arquivo',
+    'Drop file or click': 'Solte um arquivo ou clique',
     'Alternative Text': 'Texto alternativo',
     Replace: 'Substituir',
     'Change Size': 'Alterar tamanho',

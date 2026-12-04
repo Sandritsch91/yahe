@@ -64,6 +64,8 @@ export const pl: Language = {
     'Upload Image': 'Prześlij obraz',
     'By URL': 'Z adresu URL',
     'Drop image or click': 'Upuść obraz lub kliknij',
+    'Insert File': 'Wstaw plik',
+    'Drop file or click': 'Upuść plik lub kliknij',
     'Alternative Text': 'Tekst alternatywny',
     Replace: 'Zamień',
     'Change Size': 'Zmień rozmiar',

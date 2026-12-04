@@ -64,6 +64,8 @@ export const zh: Language = {
     'Upload Image': '上传图片',
     'By URL': '通过 URL',
     'Drop image or click': '拖放图片或点击',
+    'Insert File': '插入文件',
+    'Drop file or click': '拖放文件或点击',
     'Alternative Text': '替代文本',
     Replace: '替换',
     'Change Size': '调整大小',

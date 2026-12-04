@@ -133,6 +133,18 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 | `imageResize` | `boolean` | `true` | Show a resize handle on the selected image. |
 | `imageMove` | `boolean` | `true` | Move images by dragging them with the mouse or a pen. A captioned image moves with its `<figure>`. `false` leaves dragging to the browser. |
 
+## Files
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `fileUploadURL` | `string \| null` | `null` | Upload endpoint for attachments (`insertFile`, plugin `file`); it must answer `{"link": "<url>"}`. The file goes in as a link named after it. Without it, `insertFile` is disabled and other files are not taken from paste or drop. |
+| `fileUploadParam` | `string` | `'file'` | Name of the file field. |
+| `fileUploadParams` | `Record<string, string>` | `{}` | Extra form fields (a CSRF token, ...). |
+| `fileUploadMethod` | `string` | `'POST'` | HTTP method. |
+| `fileUploadHeaders` | `Record<string, string>` | `{}` | Extra request headers. |
+| `fileMaxSize` | `number` | `10485760` (10 MB) | Maximum file size in bytes. |
+| `fileAllowedTypes` | `string[]` | `['*']` | Allowed files: extensions (`'pdf'`), MIME types (`'application/pdf'`, `'text/*'`), or `'*'` for any. |
+
 ## Videos
 
 | Option | Type | Default | Description |

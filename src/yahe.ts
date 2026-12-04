@@ -30,6 +30,7 @@ import {
 } from './selection';
 import { beautify } from './beautify';
 import { toMarkdown } from './markdown';
+import { filesEnabled, uploadFiles } from './file-upload';
 import { imageError, uploadImages } from './image-upload';
 import { figureDelete, insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
 import { moveToCell } from './table';
@@ -1654,14 +1655,17 @@ export class Yahe {
       return;
     }
     e.preventDefault();
-    const files = Array.from(data.files ?? []).filter((f) => f.type.startsWith('image/'));
+    const all = Array.from(data.files ?? []);
+    const files = all.filter((f) => f.type.startsWith('image/'));
+    const others = filesEnabled(this) ? all.filter((f) => !f.type.startsWith('image/')) : [];
     const html = data.getData('text/html');
     const text = data.getData('text/plain');
-    if (files.length && !html) {
-      if (this.opts.imagePaste && this.pluginEnabled('image')) {
+    if ((files.length || others.length) && !html) {
+      if (files.length && this.opts.imagePaste && this.pluginEnabled('image')) {
         this.events.trigger('image.paste', files);
         this.uploadImages(files);
       }
+      uploadFiles(this, others);
       return;
     }
     this.flushTyping();
@@ -1705,20 +1709,23 @@ export class Yahe {
     if (!data || this.disabled) {
       return;
     }
-    const files = Array.from(data.files ?? []).filter((f) => f.type.startsWith('image/'));
+    const all = Array.from(data.files ?? []);
+    const files = all.filter((f) => f.type.startsWith('image/'));
+    const others = filesEnabled(this) ? all.filter((f) => !f.type.startsWith('image/')) : [];
     const html = data.getData('text/html');
     const external = !this.draggingInside;
-    if (!files.length && !(html && external)) {
+    if (!files.length && !others.length && !(html && external)) {
       // Moving content inside the editor: let the browser do it, then clean up.
       setTimeout(() => this.contentChanged(), 0);
       return;
     }
     e.preventDefault();
     this.placeCaretAt(e.clientX, e.clientY);
-    if (files.length) {
-      if (this.pluginEnabled('image') && this.opts.imageUpload) {
+    if (files.length || others.length) {
+      if (files.length && this.pluginEnabled('image') && this.opts.imageUpload) {
         this.uploadImages(files);
       }
+      uploadFiles(this, others);
       return;
     }
     this.flushTyping();

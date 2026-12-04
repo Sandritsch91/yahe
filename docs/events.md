@@ -99,6 +99,15 @@ Error codes of `image.error`:
 
 `message` is translated into the editor's language.
 
+## Files
+
+| Event | Arguments | Description |
+|---|---|---|
+| `file.beforeUpload` | `File[]` | **cancel**: before a file is uploaded. Called once per file. |
+| `file.uploaded` | `responseText, json, File` | **cancel**: the server answered an upload; `false` inserts no link. |
+| `file.inserted` | `HTMLAnchorElement, File` | The link to an uploaded file was inserted. |
+| `file.error` | `{code, message, status?}, file?, responseText?` | Something went wrong: the codes of `image.error` 1, 2, 4 and 5 (`fileAllowedTypes`, `fileMaxSize`, upload failed, no valid `link`). |
+
 ## Videos
 
 | Event | Arguments | Description |

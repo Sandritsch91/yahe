@@ -39,6 +39,7 @@ describe('package structure', () => {
     ['commands/basic', () => import('../src/commands/basic'), [], 28],
     ['commands/links', () => import('../src/commands/links'), [], 4],
     ['commands/images', () => import('../src/commands/images'), [], 7],
+    ['commands/files', () => import('../src/commands/files'), [], 1],
     ['commands/tables', () => import('../src/commands/tables'), [], 10],
     ['commands/characters', () => import('../src/commands/characters'), [], 1],
     ['commands/video', () => import('../src/commands/video'), ['video'], 3],

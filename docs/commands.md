@@ -25,6 +25,7 @@ Use these names in `toolbarButtons` and with `editor.commands.exec(name, value)`
 | `linkOpen`, `linkEdit`, `linkStyle`, `linkRemove` | `link` | | Buttons of the link bar. |
 | `insertImage` | `image` | | Image popup: upload, drop or URL. |
 | `imageReplace`, `imageAlign`, `imageCaption`, `imageAlt`, `imageSize`, `imageRemove` | `image` | `imageAlign`: `left`, `center`, `right`, `''` | Buttons of the image bar; `imageCaption` toggles a `<figure>`/`<figcaption>` around the selected image. |
+| `insertFile` | `file` | | Upload popup for attachments: choose or drop files, each goes in as a link. Needs `fileUploadURL`. Not in the default toolbar. |
 | `insertVideo` | `video` | | Video popup: a YouTube or Vimeo link, or embed code (`videoAllowedProviders`). |
 | `videoAlign`, `videoRemove` | `video` | `videoAlign`: `left`, `center`, `right`, `''` | Buttons of the video bar, shown when a video is clicked. |
 | `insertTable` | `table` | | Size grid. |
@@ -78,7 +79,7 @@ Unknown names and buttons of disabled plugins are left out. Change the toolbar l
 ## Plugins
 
 Each feature group belongs to a plugin: `paragraphFormat`, `align`, `lists`, `quote`, `fontSize`, `fontFamily`,
-`colors`, `link`, `image`, `video`, `table`, `specialCharacters`, `findReplace`, `codeView`, `fullscreen`, `charCounter`,
+`colors`, `link`, `image`, `file`, `video`, `table`, `specialCharacters`, `findReplace`, `codeView`, `fullscreen`, `charCounter`,
 `wordCounter`, `autosave`, and `autoformat` (the
 [typing shortcuts](keyboard-and-accessibility.md#typing-shortcuts)). Disabling a plugin removes its buttons,
 shortcuts and popups:

@@ -174,6 +174,25 @@ export interface YaheOptions {
   /** Allowed file types (extensions / MIME subtypes). */
   imageAllowedTypes: string[];
 
+  // --- Files ---
+  /**
+   * Upload URL for file attachments (plugin `file`, command `insertFile`). The server must answer with JSON
+   * `{ "link": "<file url>" }`; the file is inserted as a link named after it. Without it there are no attachments.
+   */
+  fileUploadURL: string | null;
+  /** Name of the file field in the upload request. */
+  fileUploadParam: string;
+  /** Extra fields sent with each upload (e.g. a CSRF token). */
+  fileUploadParams: Record<string, string>;
+  /** HTTP method of the upload request. */
+  fileUploadMethod: string;
+  /** Extra request headers of the upload request. */
+  fileUploadHeaders: Record<string, string>;
+  /** Maximum file size in bytes. */
+  fileMaxSize: number;
+  /** Allowed files: extensions (`pdf`), MIME types (`application/pdf`, `text/*`) or `*` for any file. */
+  fileAllowedTypes: string[];
+
   // --- Videos ---
   /**
    * Providers whose videos can be embedded (plugin `video`): `'youtube'`, `'vimeo'`. Their `<iframe>` embeds
@@ -537,6 +556,13 @@ export const DEFAULTS: YaheOptions = {
   imageUploadHeaders: {},
   imageMaxSize: 10 * 1024 * 1024,
   imageAllowedTypes: ['jpeg', 'jpg', 'png', 'gif', 'webp'],
+  fileUploadURL: null,
+  fileUploadParam: 'file',
+  fileUploadParams: {},
+  fileUploadMethod: 'POST',
+  fileUploadHeaders: {},
+  fileMaxSize: 10 * 1024 * 1024,
+  fileAllowedTypes: ['*'],
   videoAllowedProviders: ['youtube', 'vimeo'],
   videoResize: true,
   videoMove: true,

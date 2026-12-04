@@ -64,6 +64,8 @@ export const nl: Language = {
     'Upload Image': 'Afbeelding uploaden',
     'By URL': 'Via URL',
     'Drop image or click': 'Sleep een afbeelding hierheen of klik',
+    'Insert File': 'Bestand invoegen',
+    'Drop file or click': 'Sleep een bestand hierheen of klik',
     'Alternative Text': 'Alternatieve tekst',
     Replace: 'Vervangen',
     'Change Size': 'Grootte wijzigen',

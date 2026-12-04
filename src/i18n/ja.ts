@@ -64,6 +64,8 @@ export const ja: Language = {
     'Upload Image': '画像をアップロード',
     'By URL': 'URL から',
     'Drop image or click': '画像をドロップまたはクリック',
+    'Insert File': 'ファイルを挿入',
+    'Drop file or click': 'ファイルをドロップまたはクリック',
     'Alternative Text': '代替テキスト',
     Replace: '置換',
     'Change Size': 'サイズを変更',

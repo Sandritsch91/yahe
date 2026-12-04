@@ -68,7 +68,9 @@ arguments, which are plain DOM objects instead of jQuery objects.
 - **Videos:** `insertVideo` embeds YouTube and Vimeo links or embed code. `videoAllowedProviders` takes provider
   names (`'youtube'`, `'vimeo'`), not regular expressions; other providers, video upload and `<video>` files are
   not supported.
-- **Not included:** file insert, emoticons, the font awesome plugin,
+- **File insert:** `insertFile` with `fileUploadURL`, `fileUploadParam`, `fileUploadParams`, `fileUploadMethod`,
+  `fileMaxSize` and `fileAllowedTypes`. Files go in as plain links named after the file; there is no file manager.
+- **Not included:** emoticons, the font awesome plugin,
   image manager, spell checker, track changes, markdown mode, Word paste options dialog, `iframe` mode,
   `toolbarButtonsXS`/`SM`/`MD` breakpoints and the licensing key options.
 - **Stricter by default:** `iframe`s (except YouTube/Vimeo embeds), `form` elements and `style` blocks are removed; `data:` URLs are only

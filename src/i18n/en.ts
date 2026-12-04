@@ -71,6 +71,8 @@ export const en: Language = {
     'Upload Image': 'Upload Image',
     'By URL': 'By URL',
     'Drop image or click': 'Drop image or click',
+    'Insert File': 'Insert File',
+    'Drop file or click': 'Drop file or click',
     'Alternative Text': 'Alternative Text',
     Replace: 'Replace',
     'Change Size': 'Change Size',

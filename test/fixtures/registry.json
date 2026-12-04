@@ -42,6 +42,7 @@
     "imageCaption",
     "imageAlt",
     "imageSize",
+    "insertFile",
     "insertTable",
     "tableHeader",
     "tableRemove",
@@ -66,5 +67,5 @@
     "autosave",
     "inlineToolbar"
   ],
-  "icons": 69
+  "icons": 70
 }

@@ -61,6 +61,7 @@ export const ICONS: Record<string, string> = {
   print: `<path ${S} d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>`,
   remove: `<path ${S} d="M6 6l12 12M18 6L6 18"/>`,
   check: `<path ${S} d="M5 12.5l4.5 4.5L19 7"/>`,
+  insertFile: `<path ${S} d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>`,
   upload: `<path ${S} d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>`,
   more: `<circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/>`,
   caret: `<path ${S} d="M7 10l5 5 5-5"/>`,

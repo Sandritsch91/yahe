@@ -2,6 +2,7 @@
  * Image files from the file picker, paste or drop: checks, upload (or data URL) and errors.
  */
 import { isSafeUrl } from './sanitize';
+import { postFile } from './upload';
 import type { Yahe } from './yahe';
 
 /** Validates, uploads (or embeds) and inserts image files. */
@@ -34,42 +35,30 @@ export function uploadImages(editor: Yahe, files: File[]): void {
 }
 
 async function sendImage(editor: Yahe, file: File, range: Range): Promise<void> {
-  const body = new FormData();
-  body.append(editor.opts.imageUploadParam, file, file.name);
-  for (const [k, v] of Object.entries(editor.opts.imageUploadParams)) {
-    body.append(k, v);
-  }
-  editor.box.classList.add('yahe--uploading');
+  const o = editor.opts;
   try {
-    const res = await fetch(editor.opts.imageUploadURL!, {
-      method: editor.opts.imageUploadMethod,
-      headers: editor.opts.imageUploadHeaders,
-      body,
-      credentials: 'same-origin',
+    const res = await postFile(editor, file, {
+      url: o.imageUploadURL!,
+      param: o.imageUploadParam,
+      params: o.imageUploadParams,
+      method: o.imageUploadMethod,
+      headers: o.imageUploadHeaders,
     });
-    const text = await res.text();
     if (!res.ok) {
-      imageError(editor, 4, 'Upload failed.', file, text, res.status);
+      imageError(editor, 4, 'Upload failed.', file, res.text, res.status);
       return;
     }
-    let json: { link?: string } | null = null;
-    try {
-      json = JSON.parse(text);
-    } catch {
-      json = null;
-    }
-    if (editor.events.trigger('image.uploaded', text, json) === false) {
+    if (editor.events.trigger('image.uploaded', res.text, res.json) === false) {
       return;
     }
-    if (!json?.link || !isSafeUrl(json.link, editor.opts.htmlAllowedSchemes)) {
-      imageError(editor, 5, 'The server response has no valid "link".', file, text);
+    const link = res.json?.link;
+    if (!link || !isSafeUrl(link, o.htmlAllowedSchemes)) {
+      imageError(editor, 5, 'The server response has no valid "link".', file, res.text);
       return;
     }
-    editor.insertImage(json.link, { alt: '' }, range);
+    editor.insertImage(link, { alt: '' }, range);
   } catch (err) {
     imageError(editor, 4, 'Upload failed.', file, String(err));
-  } finally {
-    editor.box.classList.remove('yahe--uploading');
   }
 }
 

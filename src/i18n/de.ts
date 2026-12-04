@@ -64,6 +64,8 @@ export const de: Language = {
     'Upload Image': 'Bild hochladen',
     'By URL': 'Per URL',
     'Drop image or click': 'Bild hierher ziehen oder klicken',
+    'Insert File': 'Datei einfügen',
+    'Drop file or click': 'Datei hierher ziehen oder klicken',
     'Alternative Text': 'Alternativtext',
     Replace: 'Ersetzen',
     'Change Size': 'Größe ändern',
