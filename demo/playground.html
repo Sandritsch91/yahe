@@ -7,7 +7,9 @@
   <style>
     :root { color-scheme: light dark; --line: rgba(127, 127, 127, .3); --accent: #2563eb; }
     * { box-sizing: border-box; }
-    body { font: 14px/1.5 system-ui, sans-serif; margin: 0; background: Canvas; color: CanvasText; }
+    /* The header and the two columns fill the window exactly; each column scrolls on its own. */
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 0; background: Canvas; color: CanvasText;
+      height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
     header { padding: 12px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
     header h1 { font-size: 1.2rem; margin: 0; }
     header a { font-size: 13px; }
@@ -19,12 +21,12 @@
     .page-theme input { position: absolute; opacity: 0; pointer-events: none; }
     .page-theme label:has(input:checked) { color: #fff; background: var(--accent); }
     .page-theme label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
-    main { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; min-height: calc(100vh - 50px); }
-    #panel { border-right: 1px solid var(--line); display: flex; flex-direction: column; max-height: calc(100vh - 50px); position: sticky; top: 0; }
+    main { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; min-height: 0; }
+    #panel { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
     .tools { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
     .tools input { width: 100%; padding: 6px 10px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
     .tools .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; opacity: .8; }
-    #options { overflow: auto; padding: 0 16px 24px; }
+    #options { overflow: auto; padding: 0 16px 24px; flex: 1; }
     .group h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin: 18px 0 6px; }
     .option { padding: 8px 0 8px 10px; border-top: 1px solid var(--line); border-left: 3px solid transparent; }
     .option.changed { border-left-color: var(--accent); }
@@ -37,7 +39,7 @@
     .option [aria-invalid=true] { border-color: #dc2626; outline-color: #dc2626; }
     .help { margin: 4px 0 0; font-size: 12px; opacity: .85; }
     .help code { font-weight: normal; font-size: 11px; background: rgba(127, 127, 127, .15); padding: 0 3px; border-radius: 3px; }
-    #stage { padding: 20px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+    #stage { padding: 20px; display: grid; gap: 16px; align-content: start; min-width: 0; overflow: auto; }
     .out { position: relative; }
     .out h2 { font-size: 1rem; margin: 0 0 6px; }
     #config { margin: 0; padding: 12px; border-radius: 6px; background: rgba(127, 127, 127, .1); font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow: auto; max-height: 40vh; }
@@ -47,8 +49,11 @@
     #status:empty { display: none; }
     [hidden] { display: none !important; }
     @media (max-width: 800px) {
+      /* Narrow screens: one column and the page scrolls as usual. */
+      body { height: auto; display: block; }
       main { grid-template-columns: 1fr; }
-      #panel { position: static; max-height: 60vh; border-right: 0; border-bottom: 1px solid var(--line); }
+      #panel { max-height: 60vh; border-right: 0; border-bottom: 1px solid var(--line); }
+      #stage { overflow: visible; }
     }
   </style>
 </head>

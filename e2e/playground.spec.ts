@@ -55,3 +55,19 @@ test('the page theme switches between light and dark and is remembered', async (
   // The page theme is not an editor option.
   await expect(page.locator('#config')).toHaveText("new Yahe('#editor', {});");
 });
+
+test('on a wide screen the page fits the window and only the columns scroll', async ({ page }) => {
+  for (const size of [
+    { width: 1280, height: 800 },
+    { width: 1000, height: 600 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/demo/playground.html');
+    await expect(page.locator('.yahe')).toBeVisible();
+    const fit = await page.evaluate(() => ({
+      page: document.documentElement.scrollHeight - innerHeight,
+      list: document.getElementById('options')!.scrollHeight > document.getElementById('options')!.clientHeight,
+    }));
+    expect(fit).toEqual({ page: 0, list: true });
+  }
+});
