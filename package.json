@@ -1,0 +1,76 @@
+{
+  "name": "@sandritsch91/yahe",
+  "version": "0.1.0",
+  "description": "Yet Another HTML Editor — a dependency-free WYSIWYG editor with a Froala-like API",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sandritsch91",
+  "homepage": "https://github.com/Sandritsch91/yahe#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sandritsch91/yahe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sandritsch91/yahe/issues"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/yahe.cjs",
+  "module": "./dist/yahe.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/yahe.umd.js",
+  "jsdelivr": "./dist/yahe.umd.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/yahe.js",
+      "require": "./dist/yahe.cjs"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "import": "./dist/i18n/index.js",
+      "require": "./dist/i18n/index.cjs"
+    },
+    "./i18n/*": {
+      "types": "./dist/i18n/*.d.ts",
+      "import": "./dist/i18n/*.js",
+      "require": "./dist/i18n/*.cjs"
+    },
+    "./yahe-i18n.umd.js": "./dist/yahe-i18n.umd.js",
+    "./yahe.css": "./dist/yahe.css",
+    "./themes/*": "./dist/themes/*"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --mode i18n && vite build --mode i18n-umd && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/themes','dist/themes',{recursive:true})\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "wysiwyg",
+    "html-editor",
+    "rich-text",
+    "editor",
+    "contenteditable",
+    "froala",
+    "vanilla"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-v8": "^5.1.0",
+    "jsdom": "^31.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

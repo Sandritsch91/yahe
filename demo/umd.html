@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yahe: classic script tag</title>
+  <!-- Run `npm run build` first: this page uses the built files, not the sources. -->
+  <link rel="stylesheet" href="../dist/yahe.css">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+    section { margin: 24px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    select { font: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Classic &lt;script&gt; (UMD) build</h1>
+
+  <section>
+    <label for="lang">Language</label>
+    <select id="lang">
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="es">Español</option>
+    </select>
+  </section>
+
+  <section>
+    <label for="editor">Content</label>
+    <textarea id="editor"><p>Built with <code>dist/yahe.umd.js</code> and <code>dist/yahe-i18n.umd.js</code>.</p></textarea>
+  </section>
+
+  <script src="../dist/yahe.umd.js"></script>
+  <script src="../dist/yahe-i18n.umd.js"></script>
+  <script>
+    let editor = new yahe.Yahe('#editor', { heightMin: 180, theme: 'auto' });
+
+    // The language is read when the editor is created: recreate it to switch.
+    document.querySelector('#lang').addEventListener('change', (e) => {
+      editor.destroy();
+      editor = new yahe.Yahe('#editor', { heightMin: 180, theme: 'auto', language: e.target.value });
+    });
+  </script>
+</body>
+</html>

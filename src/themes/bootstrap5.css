@@ -1,0 +1,92 @@
+/*
+ * yahe: Bootstrap 5 theme.
+ *
+ * Load after Bootstrap and yahe.css:
+ *   <link rel="stylesheet" href="bootstrap.min.css">
+ *   <link rel="stylesheet" href="yahe/yahe.css">
+ *   <link rel="stylesheet" href="yahe/themes/bootstrap5.css">
+ *
+ * Colours, radii and shadows come from Bootstrap's CSS variables, so a custom Bootstrap build
+ * (e.g. a different $primary) and colour modes (data-bs-theme="dark") apply automatically.
+ * Fallback values are Bootstrap 5.3's defaults for setups without those variables.
+ */
+.yahe {
+  --yahe-font: var(--bs-body-font-family, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+  --yahe-font-size: var(--bs-body-font-size, 1rem);
+  --yahe-bg: var(--bs-body-bg, #fff);
+  --yahe-fg: var(--bs-body-color, #212529);
+  --yahe-muted: var(--bs-secondary-color, rgba(33, 37, 41, 0.75));
+  --yahe-border: var(--bs-border-color, #dee2e6);
+  --yahe-radius: var(--bs-border-radius, 0.375rem);
+  --yahe-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+  --yahe-toolbar-bg: var(--bs-tertiary-bg, #f8f9fa);
+  --yahe-hover-bg: var(--bs-secondary-bg, #e9ecef);
+  --yahe-active-bg: var(--bs-primary-bg-subtle, #cfe2ff);
+  --yahe-accent: var(--bs-primary, #0d6efd);
+  --yahe-accent-fg: #fff;
+  --yahe-focus-ring: rgba(var(--bs-primary-rgb, 13, 110, 253), 0.25);
+  --yahe-quote-border: var(--bs-border-color, #dee2e6);
+  --yahe-table-border: var(--bs-border-color, #dee2e6);
+  --yahe-error: var(--bs-form-invalid-color, #dc3545);
+  --yahe-padding: 0.75rem 1rem;
+  /* Above dropdowns/modals so popups also work inside a .modal */
+  --yahe-z: 1070;
+  /* Colours follow Bootstrap's colour mode (data-bs-theme), not yahe's theme option */
+  color-scheme: inherit;
+}
+
+.yahe--focused {
+  border-color: var(--bs-focus-ring-color, #86b7fe);
+  box-shadow: 0 0 0 0.25rem var(--yahe-focus-ring);
+}
+
+.yahe-btn--active,
+.yahe-btn[aria-expanded='true'] {
+  color: var(--bs-primary-text-emphasis, #052c65);
+}
+
+.yahe-button {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--bs-border-radius, 0.375rem);
+}
+
+.yahe-input {
+  padding: 0.375rem 0.75rem;
+  border-color: var(--bs-border-color, #dee2e6);
+  border-radius: var(--bs-border-radius, 0.375rem);
+}
+
+.yahe-input:focus {
+  outline: 0;
+  border-color: var(--bs-focus-ring-color, #86b7fe);
+  box-shadow: 0 0 0 0.25rem var(--yahe-focus-ring);
+}
+
+/* Inside Bootstrap's validated forms */
+.was-validated .yahe:has(+ textarea:invalid),
+textarea.is-invalid + .yahe {
+  border-color: var(--bs-form-invalid-border-color, #dc3545);
+}
+
+textarea.is-valid + .yahe {
+  border-color: var(--bs-form-valid-border-color, #198754);
+}
+
+/* Content: Bootstrap's own table classes (table, table-bordered, table-striped, ...) style tables. */
+.yahe-view table.table {
+  width: 100%;
+}
+
+.yahe-view table.table td,
+.yahe-view table.table th {
+  border-width: 0 0 var(--bs-border-width, 1px);
+}
+
+.yahe-view table.table.table-bordered td,
+.yahe-view table.table.table-bordered th {
+  border-width: var(--bs-border-width, 1px);
+}
+
+.yahe-view table.table th {
+  background: transparent;
+}

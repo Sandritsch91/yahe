@@ -1,0 +1,730 @@
+/* Yet Another HTML Editor. Theme it by overriding the custom properties below, e.g.
+   .yahe { --yahe-accent: hotpink; }  or load a theme file such as themes/bootstrap5.css.
+   Variables are declared in zero-specificity :where() blocks so any .yahe rule wins.
+
+   Colour mode: the `theme` option sets data-theme="light" (default), "dark" or "auto" (follow the
+   operating system). The classes .yahe--light / .yahe--dark force a mode regardless of the option. */
+:where(.yahe) {
+  --yahe-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --yahe-font-size: 15px;
+  --yahe-content-font: inherit;
+  --yahe-bg: #fff;
+  --yahe-fg: #1f2328;
+  --yahe-muted: #6e7781;
+  --yahe-border: #d0d7de;
+  --yahe-radius: 8px;
+  --yahe-shadow: 0 8px 24px rgba(31, 35, 40, 0.15);
+  --yahe-toolbar-bg: #f6f8fa;
+  --yahe-hover-bg: #e7ecf1;
+  --yahe-active-bg: #dbe4ef;
+  --yahe-accent: #2563eb;
+  --yahe-accent-fg: #fff;
+  --yahe-focus-ring: color-mix(in srgb, var(--yahe-accent) 45%, transparent);
+  --yahe-code-bg: rgba(127, 127, 127, 0.12);
+  --yahe-quote-border: #d0d7de;
+  --yahe-table-border: #c8d1da;
+  --yahe-selected: color-mix(in srgb, var(--yahe-accent) 25%, transparent);
+  --yahe-error: #cf222e;
+  --yahe-padding: 14px 16px;
+  --yahe-min-height: 120px;
+  --yahe-btn: 32px;
+  --yahe-z: 1000;
+  --yahe-sticky-top: 0px;
+
+  color-scheme: light;
+}
+
+:where(.yahe[data-theme='dark']:not(.yahe--light), .yahe.yahe--dark) {
+  --yahe-bg: #1c2128;
+  --yahe-fg: #e6edf3;
+  --yahe-muted: #8b949e;
+  --yahe-border: #373e47;
+  --yahe-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --yahe-toolbar-bg: #22272e;
+  --yahe-hover-bg: #2d333b;
+  --yahe-active-bg: #373e47;
+  --yahe-accent: #4c8dff;
+  --yahe-quote-border: #444c56;
+  --yahe-table-border: #545d68;
+  --yahe-error: #ff7b72;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.yahe[data-theme='auto']:not(.yahe--light)) {
+    --yahe-bg: #1c2128;
+    --yahe-fg: #e6edf3;
+    --yahe-muted: #8b949e;
+    --yahe-border: #373e47;
+    --yahe-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --yahe-toolbar-bg: #22272e;
+    --yahe-hover-bg: #2d333b;
+    --yahe-active-bg: #373e47;
+    --yahe-accent: #4c8dff;
+    --yahe-quote-border: #444c56;
+    --yahe-table-border: #545d68;
+    --yahe-error: #ff7b72;
+
+    color-scheme: dark;
+  }
+}
+
+.yahe {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid var(--yahe-border);
+  border-radius: var(--yahe-radius);
+  background: var(--yahe-bg);
+  color: var(--yahe-fg);
+  font-family: var(--yahe-font);
+  font-size: var(--yahe-font-size);
+  text-align: start;
+}
+
+.yahe *,
+.yahe *::before,
+.yahe *::after {
+  box-sizing: border-box;
+}
+
+.yahe--focused {
+  border-color: var(--yahe-accent);
+  box-shadow: 0 0 0 3px var(--yahe-focus-ring);
+}
+
+/* ------------------------------------------------------------------ toolbar */
+
+.yahe-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--yahe-toolbar-bg);
+  border-bottom: 1px solid var(--yahe-border);
+  border-radius: var(--yahe-radius) var(--yahe-radius) 0 0;
+}
+
+.yahe-toolbar[hidden] {
+  display: none;
+}
+
+.yahe--toolbar-bottom .yahe-toolbar {
+  order: 3;
+  border-top: 1px solid var(--yahe-border);
+  border-bottom: 0;
+  border-radius: 0 0 var(--yahe-radius) var(--yahe-radius);
+}
+
+.yahe--sticky .yahe-toolbar {
+  position: sticky;
+  top: var(--yahe-sticky-top);
+  z-index: 2;
+}
+
+.yahe-group {
+  display: flex;
+  gap: 2px;
+}
+
+.yahe-separator {
+  align-self: stretch;
+  width: 1px;
+  margin: 4px 3px;
+  background: var(--yahe-border);
+}
+
+.yahe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--yahe-btn);
+  height: var(--yahe-btn);
+  padding: 0 5px;
+  border: 0;
+  border-radius: calc(var(--yahe-radius) - 3px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.yahe-btn:hover:not(:disabled) {
+  background: var(--yahe-hover-bg);
+}
+
+.yahe-btn:focus-visible {
+  outline: 2px solid var(--yahe-accent);
+  outline-offset: -2px;
+}
+
+.yahe-btn--active,
+.yahe-btn[aria-expanded='true'] {
+  background: var(--yahe-active-bg);
+  color: var(--yahe-accent);
+}
+
+.yahe-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.yahe-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.yahe-caret {
+  width: 12px;
+  height: 12px;
+  margin-inline-start: -2px;
+  opacity: 0.7;
+}
+
+.yahe-btn-label {
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ content */
+
+.yahe-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: var(--yahe-min-height);
+  overflow: auto;
+}
+
+.yahe-wrapper[hidden] {
+  display: none;
+}
+
+.yahe-element {
+  min-height: 100%;
+  padding: var(--yahe-padding);
+  outline: none;
+  font-family: var(--yahe-content-font);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.yahe-wrapper:has(> .yahe-element) {
+  display: flex;
+  flex-direction: column;
+}
+
+.yahe-wrapper > .yahe-element {
+  flex: 1 1 auto;
+}
+
+.yahe-placeholder {
+  position: absolute;
+  inset: 0 auto auto 0;
+  padding: var(--yahe-padding);
+  color: var(--yahe-muted);
+  pointer-events: none;
+  display: none;
+  line-height: 1.6;
+}
+
+[dir='rtl'] .yahe-placeholder,
+.yahe[dir='rtl'] .yahe-placeholder {
+  inset: 0 0 auto auto;
+}
+
+.yahe--empty .yahe-placeholder {
+  display: block;
+}
+
+.yahe-code {
+  display: block;
+  width: 100%;
+  min-height: var(--yahe-min-height);
+  margin: 0;
+  padding: var(--yahe-padding);
+  border: 0;
+  resize: vertical;
+  background: var(--yahe-bg);
+  color: var(--yahe-fg);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 2;
+  outline: none;
+}
+
+.yahe-code[hidden] {
+  display: none;
+}
+
+.yahe-statusbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px 10px;
+  border-top: 1px solid var(--yahe-border);
+  color: var(--yahe-muted);
+  font-size: 12px;
+}
+
+.yahe-statusbar[hidden] {
+  display: none;
+}
+
+.yahe-counter--over {
+  color: var(--yahe-error);
+  font-weight: 600;
+}
+
+.yahe--disabled .yahe-element {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.yahe--uploading .yahe-wrapper {
+  cursor: progress;
+}
+
+.yahe--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--yahe-z);
+  border-radius: 0;
+  width: auto !important;
+}
+
+.yahe--fullscreen .yahe-wrapper {
+  max-height: none !important;
+  height: auto !important;
+}
+
+.yahe--fullscreen .yahe-code {
+  flex: 1 1 auto;
+  height: auto !important;
+}
+
+/* Default look of the content (the .yahe-view class can also be put on the page that shows the saved HTML). */
+.yahe-view > :first-child {
+  margin-top: 0;
+}
+
+.yahe-view > :last-child {
+  margin-bottom: 0;
+}
+
+.yahe-view p,
+.yahe-view div:not([class]) {
+  margin: 0 0 0.6em;
+}
+
+.yahe-view blockquote {
+  margin: 0 0 0.8em;
+  padding: 0.1em 1em;
+  border-inline-start: 4px solid var(--yahe-quote-border, #d0d7de);
+  color: var(--yahe-muted, inherit);
+}
+
+.yahe-view pre {
+  padding: 0.7em 1em;
+  border-radius: 6px;
+  background: var(--yahe-code-bg, rgba(127, 127, 127, 0.12));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+}
+
+.yahe-view table {
+  border-collapse: collapse;
+  margin: 0 0 0.8em;
+  max-width: 100%;
+}
+
+.yahe-view td,
+.yahe-view th {
+  min-width: 2em;
+  padding: 4px 8px;
+  border: 1px solid var(--yahe-table-border, #c8d1da);
+  vertical-align: middle;
+}
+
+.yahe-view th {
+  background: var(--yahe-code-bg, rgba(127, 127, 127, 0.12));
+  font-weight: 600;
+}
+
+.yahe-view img {
+  max-width: 100%;
+  height: auto;
+}
+
+.yahe-view hr {
+  border: 0;
+  border-top: 1px solid var(--yahe-border, #d0d7de);
+  margin: 1em 0;
+}
+
+.yahe-view a {
+  color: var(--yahe-accent, #2563eb);
+}
+
+.yahe-view ul,
+.yahe-view ol {
+  margin: 0 0 0.6em;
+  padding-inline-start: 1.6em;
+}
+
+.yahe-element img.yahe-img-selected {
+  outline: 2px solid var(--yahe-accent);
+  outline-offset: 1px;
+}
+
+.yahe-element ::selection {
+  background: var(--yahe-selected);
+}
+
+/* ------------------------------------------------------------------ popups */
+
+.yahe-popup {
+  position: absolute;
+  z-index: calc(var(--yahe-z) + 1);
+  min-width: 140px;
+  max-width: min(360px, calc(100% - 8px));
+  padding: 6px;
+  border: 1px solid var(--yahe-border);
+  border-radius: var(--yahe-radius);
+  background: var(--yahe-bg);
+  color: var(--yahe-fg);
+  box-shadow: var(--yahe-shadow);
+  font-family: var(--yahe-font);
+  font-size: 14px;
+}
+
+.yahe-popup--context {
+  min-width: 0;
+  max-width: calc(100% - 8px);
+  padding: 3px;
+}
+
+.yahe-popup--menu {
+  z-index: calc(var(--yahe-z) + 2);
+}
+
+.yahe-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.yahe-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.yahe-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: calc(var(--yahe-radius) - 3px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.yahe-menu-item:hover,
+.yahe-menu-item:focus-visible {
+  background: var(--yahe-hover-bg);
+  outline: none;
+}
+
+.yahe-menu-item[aria-checked='true'] {
+  color: var(--yahe-accent);
+  font-weight: 600;
+}
+
+.yahe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
+  padding: 4px;
+}
+
+.yahe-form--inline {
+  flex-direction: row;
+  align-items: center;
+  min-width: 0;
+}
+
+.yahe-form label {
+  font-size: 12px;
+  color: var(--yahe-muted);
+}
+
+.yahe-form .yahe-check {
+  font-size: 14px;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yahe-fieldset {
+  margin: 0;
+  padding: 4px 8px 6px;
+  border: 1px solid var(--yahe-border);
+  border-radius: calc(var(--yahe-radius) - 3px);
+}
+
+.yahe-fieldset legend {
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--yahe-muted);
+}
+
+.yahe-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--yahe-border);
+  border-radius: calc(var(--yahe-radius) - 3px);
+  background: var(--yahe-bg);
+  color: var(--yahe-fg);
+  font: inherit;
+}
+
+.yahe-input:focus {
+  outline: 2px solid var(--yahe-focus-ring);
+  border-color: var(--yahe-accent);
+}
+
+.yahe-input[aria-invalid='true'] {
+  border-color: var(--yahe-error);
+}
+
+.yahe-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.yahe-button {
+  padding: 6px 14px;
+  border: 1px solid var(--yahe-accent);
+  border-radius: calc(var(--yahe-radius) - 3px);
+  background: var(--yahe-accent);
+  color: var(--yahe-accent-fg);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.yahe-button--secondary {
+  background: transparent;
+  color: var(--yahe-fg);
+  border-color: var(--yahe-border);
+}
+
+.yahe-button:focus-visible {
+  outline: 2px solid var(--yahe-focus-ring);
+  outline-offset: 1px;
+}
+
+.yahe-error {
+  margin: 0;
+  color: var(--yahe-error);
+  font-size: 13px;
+}
+
+.yahe-error[hidden] {
+  display: none;
+}
+
+.yahe-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--yahe-border);
+}
+
+.yahe-tab {
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--yahe-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.yahe-tab[aria-selected='true'] {
+  border-bottom-color: var(--yahe-accent);
+  color: var(--yahe-fg);
+}
+
+.yahe-panel[hidden] {
+  display: none;
+}
+
+.yahe-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.yahe-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 260px;
+  padding: 22px 12px;
+  border: 2px dashed var(--yahe-border);
+  border-radius: var(--yahe-radius);
+  color: var(--yahe-muted);
+  text-align: center;
+  cursor: pointer;
+}
+
+.yahe-file:focus-visible + .yahe-drop,
+.yahe-drop--over {
+  border-color: var(--yahe-accent);
+  color: var(--yahe-accent);
+}
+
+.yahe-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 26px);
+  gap: 4px;
+}
+
+.yahe-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--yahe-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--yahe-fg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yahe-swatch .yahe-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.yahe-swatch[aria-selected='true'],
+.yahe-swatch:focus-visible {
+  outline: 2px solid var(--yahe-accent);
+  outline-offset: 1px;
+}
+
+.yahe-color-popup .yahe-form {
+  min-width: 0;
+  padding: 8px 0 0;
+}
+
+.yahe-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--yahe-grid-cols, 10), 18px);
+  gap: 2px;
+}
+
+.yahe-grid-cell {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--yahe-border);
+  border-radius: 2px;
+  background: var(--yahe-bg);
+  cursor: pointer;
+}
+
+.yahe-grid-cell--on {
+  border-color: var(--yahe-accent);
+  background: color-mix(in srgb, var(--yahe-accent) 30%, transparent);
+}
+
+.yahe-grid-cell:focus-visible {
+  outline: 2px solid var(--yahe-accent);
+}
+
+.yahe-grid-label {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--yahe-muted);
+}
+
+.yahe-chars-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yahe-chars {
+  display: grid;
+  grid-template-columns: repeat(10, 28px);
+  gap: 2px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.yahe-char {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yahe-char:hover,
+.yahe-char:focus-visible {
+  border-color: var(--yahe-accent);
+  background: var(--yahe-hover-bg);
+  outline: none;
+}
+
+.yahe-resize-handle {
+  position: absolute;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--yahe-bg);
+  border-radius: 2px;
+  background: var(--yahe-accent);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.yahe[dir='rtl'] .yahe-resize-handle {
+  cursor: nesw-resize;
+}
+
+.yahe-resize-handle[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yahe-btn,
+  .yahe-menu-item,
+  .yahe-grid-cell {
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+}

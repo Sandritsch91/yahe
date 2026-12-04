@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yahe demo</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 24px 16px 120px; }
+    h1 { margin-bottom: 0; }
+    section { margin: 32px 0; }
+    h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    code { font-size: 0.85em; background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+    pre.out { font-size: 12px; background: rgba(127,127,127,.1); padding: 8px; border-radius: 6px; white-space: pre-wrap; max-height: 160px; overflow: auto; }
+    .theme-switcher { position: fixed; top: 12px; right: 16px; z-index: 2000; display: inline-flex; margin: 0; padding: 0;
+      border: 1px solid rgba(127,127,127,.45); border-radius: 8px; overflow: hidden; background: Canvas; }
+    .theme-switcher legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .theme-switcher label { padding: 4px 12px; font-size: 13px; cursor: pointer; }
+    .theme-switcher label + label { border-left: 1px solid rgba(127,127,127,.45); }
+    .theme-switcher input { position: absolute; opacity: 0; pointer-events: none; }
+    .theme-switcher label:has(input:checked) { color: #fff; background: #2563eb; }
+    .theme-switcher label:has(input:focus-visible) { outline: 2px solid #2563eb; outline-offset: -3px; }
+  </style>
+</head>
+<body>
+  <fieldset class="theme-switcher">
+    <legend>Theme</legend>
+    <label><input type="radio" name="theme" value="light"> Light</label>
+    <label><input type="radio" name="theme" value="dark"> Dark</label>
+    <label><input type="radio" name="theme" value="auto"> Auto</label>
+  </fieldset>
+  <h1>yahe</h1>
+  <p>Yet Another HTML Editor: a dependency-free WYSIWYG editor with a Froala-like API.</p>
+
+  <section>
+    <h2>Full toolbar on a textarea</h2>
+    <form id="form">
+      <label for="full">Article</label>
+      <textarea id="full" name="body"><h2>Welcome to yahe</h2><p>This is <strong>bold</strong>, <em>italic</em> and a <a href="https://example.com">link</a>.</p><ul><li>First item</li><li>Second item</li></ul><blockquote><p>A quote.</p></blockquote></textarea>
+    </form>
+    <p><code>new Yahe('#full', { heightMin: 200, heightMax: 500 })</code> · the textarea value (synced):</p>
+    <pre class="out" id="full-out"></pre>
+  </section>
+
+  <section>
+    <h2>Configured like the Froala setup in the apps (German, lists, tables, special characters)</h2>
+    <textarea id="app"></textarea>
+    <p><code>{ language: 'de', pluginsEnabled: ['lists', 'table', 'specialCharacters'], toolbarButtons: [...], tableStyles, events: { 'table.inserted' } }</code></p>
+  </section>
+
+  <section>
+    <h2>Enter inserts &lt;br&gt;, links only</h2>
+    <textarea id="br"></textarea>
+    <p><code>{ enter: Yahe.ENTER_BR, pluginsEnabled: ['link'], toolbarButtons: ['|', 'insertLink'], linkStyles }</code></p>
+  </section>
+
+  <section>
+    <h2>Character limit, sticky toolbar, toolbar groups</h2>
+    <div id="limit"><p>At most 200 characters.</p></div>
+    <p><code>{ charCounterMax: 200, toolbarSticky: true, toolbarButtons: [['bold', 'italic'], ['formatUL', 'formatOL'], ['undo', 'redo']] }</code></p>
+  </section>
+
+  <section>
+    <h2>Read-only</h2>
+    <div id="readonly"><p>This editor is <strong>read-only</strong>. <button type="button" id="toggle-ro">Toggle edit mode</button></p></div>
+  </section>
+
+  <script type="module">
+    import { Yahe } from './src/index.ts';
+    import { languages } from './src/i18n/index.ts';
+
+    Object.values(languages).forEach((lang) => Yahe.registerLanguage(lang));
+
+    const full = new Yahe('#full', {
+      heightMin: 200,
+      heightMax: 500,
+      toolbarButtons: [...Yahe.DEFAULTS.toolbarButtons, 'fontSize'],
+      events: {
+        contentChanged() {
+          document.querySelector('#full-out').textContent = document.querySelector('#full').value;
+        },
+      },
+    });
+    document.querySelector('#full-out').textContent = document.querySelector('#full').value;
+    window.full = full;
+
+    new Yahe('#app', {
+      language: 'de',
+      pluginsEnabled: ['lists', 'table', 'specialCharacters'],
+      toolbarButtons: ['undo', 'redo', '|', 'bold', 'italic', 'underline', '|', 'strikeThrough', 'subscript', 'superscript', '|',
+        'formatOL', 'formatUL', '|', 'insertTable', 'specialCharacters', '|', 'clearFormatting'],
+      pasteAllowedStyleProps: ['font-style', 'font-weight', 'text-decoration'],
+      pasteDeniedAttrs: ['class', 'id', 'style'],
+      pasteDeniedTags: ['script', 'style', 'img'],
+      imagePaste: false,
+      tableStyles: { 'table-bordered': 'Bordered', 'table-sm': 'Small', 'table-striped': 'Striped' },
+      tableEditButtons: ['tableHeader', 'tableRemove', 'tableRows', 'tableColumns', 'tableStyle', '-', 'tableCells', 'tableCellVerticalAlign', 'tableCellHorizontalAlign'],
+      heightMin: 150,
+      events: {
+        'table.inserted'(table) {
+          table.classList.add('table');
+        },
+      },
+    });
+
+    new Yahe('#br', {
+      enter: Yahe.ENTER_BR,
+      pluginsEnabled: ['link'],
+      toolbarButtons: ['|', 'insertLink'],
+      linkStyles: { 'btn btn-primary': 'Primary', 'btn btn-secondary': 'Secondary' },
+      linkMultipleStyles: false,
+      heightMin: 100,
+    });
+
+    new Yahe('#limit', {
+      charCounterMax: 200,
+      toolbarSticky: true,
+      toolbarButtons: [['bold', 'italic'], ['formatUL', 'formatOL'], ['undo', 'redo']],
+    });
+
+    const ro = new Yahe('#readonly', { readOnly: true, toolbarButtons: ['bold', 'italic', 'fullscreen'] });
+    document.addEventListener('click', (e) => {
+      if (e.target.id === 'toggle-ro') {
+        ro.edit.isDisabled() ? ro.edit.on() : ro.edit.off();
+      }
+    });
+
+    // Theme switcher (also persisted)
+    const saved = localStorage.getItem('yahe-demo-theme') || 'light';
+    const apply = (theme) => {
+      document.querySelectorAll('.yahe').forEach((el) => (el.dataset.theme = theme));
+      document.documentElement.style.colorScheme = theme === 'auto' ? 'light dark' : theme;
+      localStorage.setItem('yahe-demo-theme', theme);
+    };
+    document.querySelectorAll('.theme-switcher input').forEach((input) => {
+      input.checked = input.value === saved;
+      input.addEventListener('change', () => apply(input.value));
+    });
+    apply(saved);
+  </script>
+</body>
+</html>

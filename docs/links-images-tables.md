@@ -1,0 +1,92 @@
+# Links, images and tables
+
+## Links
+
+`insertLink` (Ctrl+K) opens a popup with the URL, the text (when nothing is selected), an "Open in new tab"
+checkbox, the `linkList` entries and the `linkStyles` classes. With the caret in a link, the same popup edits it.
+
+- URLs typed without a scheme get `linkAutoPrefix` (`example.com` → `https://example.com`). Addresses with an
+  `@` become `mailto:` links. Fragments (`#top`), paths (`/about`) and queries stay relative.
+- URLs whose scheme is not in `htmlAllowedSchemes` (e.g. `javascript:`) are rejected.
+- Links opening a new tab get `rel="noopener noreferrer"` (see `linkNoOpener`, `linkNoReferrer`);
+  `linkAlwaysNoFollow` adds `nofollow` to every link.
+
+Clicking a link in the content shows the link bar (open, edit, style, remove) instead of following it.
+Ctrl/Cmd+click opens it in a new tab.
+
+```js
+new Yahe('#editor', {
+  linkList: [{ text: 'Docs', href: 'https://example.com/docs', target: '_blank' }],
+  linkStyles: { 'link-button': 'Button', 'link-muted': 'Muted' },
+  linkMultipleStyles: false,
+});
+```
+
+From code: `insertLink(editor, { href, text, blank, classes })` and `removeLink(editor)`, see
+[Methods](methods.md#named-exports).
+
+## Images
+
+`insertImage` opens a popup with two tabs: **Upload** (choose or drop a file) and **By URL**. Images can also be
+pasted (`imagePaste`) and dropped onto the content.
+
+**Without `imageUploadURL`**, files are embedded as `data:` URLs. That is fine for small images and demos; for
+real content, upload them.
+
+**With `imageUploadURL`**, each file is sent as `multipart/form-data`:
+
+```js
+new Yahe('#editor', {
+  imageUploadURL: '/upload',
+  imageUploadParam: 'file',
+  imageUploadParams: { _token: csrfToken },
+  imageUploadHeaders: { 'X-Requested-With': 'fetch' },
+  imageMaxSize: 5 * 1024 * 1024,
+  imageAllowedTypes: ['jpeg', 'png', 'webp'],
+});
+```
+
+The server must answer with JSON containing the image's URL:
+
+```json
+{ "link": "/media/2026/12/photo.jpg" }
+```
+
+While an upload runs, the editor is marked busy (`.yahe--uploading`). Failures fire `image.error` with a code,
+see [Events](events.md#images). Validate type and size on the server as well; the client checks are for the
+user's convenience only.
+
+Clicking an image selects it and shows the image bar: replace, align (left/right float, centered block, none),
+alternative text, width, remove. Drag the handle at the bottom-right corner to resize; Delete or Backspace
+removes a selected image.
+
+## Tables
+
+`insertTable` shows a size grid (up to `tableInsertMaxSize`, keyboard: arrow keys and Enter). New tables get
+`tableDefaultWidth`; with a percentage width, the columns get equal percentage widths, recalculated when columns
+are added or removed.
+
+With the caret in a table, the table bar (`tableEditButtons`) appears:
+
+- **Header**: toggles a `<thead>` row of `<th>` cells.
+- **Row** / **Column**: insert above/below or before/after, delete.
+- **Cell**: merge right, merge down, split. Merging keeps the content of both cells. A merge that would cut
+  through another merged cell is refused.
+- Vertical and horizontal cell alignment.
+- **Table style** / **Cell style**: classes from `tableStyles` / `tableCellStyles`.
+- **Remove table**.
+
+Row and column operations understand `colspan` and `rowspan`: inserting a row through a cell spanning several
+rows makes that cell taller; deleting a row shortens it or moves it down.
+
+Tab moves to the next cell and adds a row at the end of the table; Shift+Tab moves back. Enter in a cell inserts
+a line break.
+
+```js
+new Yahe('#editor', {
+  tableStyles: { 'table-striped': 'Striped', 'table-bordered': 'Bordered' },
+  events: {
+    'table.inserted'(table) { table.classList.add('table'); }, // e.g. Bootstrap's table class
+  },
+});
+```
