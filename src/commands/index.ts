@@ -9,7 +9,7 @@ import './images';
 import './tables';
 import './characters';
 import './context-bars';
-import './image-resize';
+import './media-resize';
 
 export { insertLink, type LinkData, normalizeUrl, removeLink } from './links';
 export { insertTable } from './tables';
