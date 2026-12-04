@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 ### Added
 
 - Videos can be resized with a handle, like images (option `videoResize`). The new size is kept in the video's
@@ -15,9 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images and videos can be moved by dragging them (options `imageMove`, `videoMove`; events `image.moved`,
   `video.moved`). A captioned image moves with its figure, a video with its paragraph.
 - File attachments: the `insertFile` command (plugin `file`) uploads files to `fileUploadURL` and inserts each
-  as a link named after it. Pasted and dropped files other than images (and images, when the image upload is off) are uploaded too. Options
-  `fileUploadParam`, `fileUploadParams`, `fileUploadMethod`, `fileUploadHeaders`, `fileMaxSize`,
-  `fileAllowedTypes`; events `file.beforeUpload`, `file.uploaded`, `file.inserted`, `file.error`.
+  as a link named after it. Pasted and dropped files other than images (and images, when the image upload is off)
+  are uploaded too. Options `fileUploadParam`, `fileUploadParams`, `fileUploadMethod`, `fileUploadHeaders`,
+  `fileMaxSize`, `fileAllowedTypes`; events `file.beforeUpload`, `file.uploaded`, `file.inserted`, `file.error`.
 - Markdown output: `editor.markdown.get()` and the named export `toMarkdown(html)` (CommonMark with GitHub's tables
   and strikethrough).
 - Works on pages that enforce Trusted Types: the editor writes HTML through its own policy, `yahe`, which the
@@ -84,6 +86,7 @@ First release: a dependency-free WYSIWYG HTML editor with a Froala-like API.
 - Light, dark and auto colour modes; Bootstrap 5 theme.
 - Builds: ES module, CommonJS, UMD (`window.yahe`), per-language modules and `yahe-i18n.umd.js`.
 
-[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Sandritsch91/yahe/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Sandritsch91/yahe/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Sandritsch91/yahe/releases/tag/v0.1.0
