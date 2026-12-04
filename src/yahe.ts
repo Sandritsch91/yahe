@@ -1368,7 +1368,8 @@ export class Yahe {
     if (this.events.trigger('keydown', e) === false || e.defaultPrevented) {
       return;
     }
-    if (this.disabled || e.isComposing) {
+    // Safari fires compositionend before the keydown (keyCode 229) of the Enter that commits a composition.
+    if (this.disabled || e.isComposing || e.keyCode === 229) {
       return;
     }
     const mod = e.ctrlKey || e.metaKey;
@@ -1465,7 +1466,8 @@ export class Yahe {
     }
     // Phone keyboards and IMEs often send no usable keydown (key "Unidentified", keyCode 229): Enter and
     // Backspace then only show up here.
-    if (this.selectedImage && e.inputType.startsWith('delete')) {
+    // Not deleteByDrag/deleteByCut: dragging or cutting must not remove the selected image.
+    if (this.selectedImage && /^delete(Content|Word|SoftLine|HardLine|EntireSoftLine)/.test(e.inputType)) {
       e.preventDefault();
       this.exec('imageRemove');
       return;

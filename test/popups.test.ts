@@ -223,6 +223,9 @@ describe('images', () => {
     const ed = make('<p>a<img src="/x.png">b</p>');
     const img = ed.el.querySelector('img')!;
     img.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(beforeInput(ed, 'deleteByCut').defaultPrevented).toBe(false);
+    expect(beforeInput(ed, 'deleteByDrag').defaultPrevented).toBe(false);
+    expect(ed.el.querySelector('img')).not.toBeNull();
     expect(beforeInput(ed, 'deleteContentBackward').defaultPrevented).toBe(true);
     expect(ed.html.get()).toBe('<p>ab</p>');
   });

@@ -277,6 +277,13 @@ describe('Enter', () => {
     expect(ed.html.get()).toBe('<div>a</div><div>b</div>');
   });
 
+  it('ignores the Enter keydown that commits a composition (Safari: keyCode 229 after compositionend)', () => {
+    const ed = make('<p>abcd</p>');
+    caret(ed, 'abcd', 2);
+    expect(key(ed, 'Enter', { keyCode: 229 }).defaultPrevented).toBe(false);
+    expect(ed.html.get()).toBe('<p>abcd</p>');
+  });
+
   it('a handled Enter keydown is not handled again by beforeinput', () => {
     const ed = make('<p>abcd</p>');
     caret(ed, 'abcd', 2);
