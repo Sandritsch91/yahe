@@ -1,0 +1,33 @@
+name: Update screenshots
+
+# Takes new baselines for e2e/visual.spec.ts (Chromium on Linux, like the browser tests) and uploads them as the
+# artifact "screenshots". Unzip it into e2e/__screenshots__ and commit the files.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Take screenshots
+        run: npx playwright test e2e/visual.spec.ts --project=chromium --update-snapshots=all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: e2e/__screenshots__/

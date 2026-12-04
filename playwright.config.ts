@@ -6,6 +6,8 @@ const ci = !!process.env.CI;
 
 export default defineConfig({
   testDir: 'e2e',
+  // Screenshot baselines (e2e/visual.spec.ts) are taken on one platform only, so their names carry none.
+  snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
