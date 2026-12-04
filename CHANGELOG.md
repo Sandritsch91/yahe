@@ -14,8 +14,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Backspace/Delete on a selected image works when it only arrives as a `beforeinput`.
 - The content is no longer normalized during an IME composition, which could break Chinese, Japanese and Korean
   input; composed text becomes its own undo step.
+- Safari: the Enter that commits an IME composition no longer also splits the block.
+- Safari: joining blocks with Backspace/Delete, or typing over a selection across blocks, no longer leaves
+  `<span style="font-family: var(--yahe-content-font); ...">` in the content.
+- Safari: typing after Backspace emptied the editor no longer leaves an extra empty paragraph.
+- Cutting or dragging no longer removes a selected image.
 - The code view syncs the source textarea after a 300 ms pause and on `change`, instead of sanitizing the whole
   document on every keystroke.
+
+### Added
+
+- End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security
 

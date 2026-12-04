@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>yahe e2e</title>
+</head>
+<body>
+  <!-- Test page for the Playwright specs: each spec creates its own editor in #host through window.Yahe. -->
+  <div id="host"></div>
+  <script type="module">
+    import { Yahe } from '/src/index.ts';
+    window.Yahe = Yahe;
+    window.yaheReady = true;
+  </script>
+</body>
+</html>
