@@ -55,7 +55,8 @@ export function parseHtml(html: string): HTMLElement {
  * Parses HTML into nodes of `doc`, keeping the styles of the content visible on a page whose Content Security
  * Policy forbids style attributes in markup. The HTML is parsed in an inert document and the nodes are imported,
  * which Chromium and Safari accept; where the policy blocked a style anyway (Firefox applies it to the inert
- * document too), the style is set again through the CSSOM, which the policy allows.
+ * document too), the style is set again through the CSSOM, which the policy allows
+ * (property by property: Firefox also blocks assigning `cssText`).
  */
 export function importHtml(doc: Document, html: string): Node[] {
   const nodes = Array.from(parseHtml(html).childNodes, (node) => doc.importNode(node, true));
@@ -66,7 +67,18 @@ export function importHtml(doc: Document, html: string): Node[] {
       const css = styled.getAttribute('style');
       const style = (styled as HTMLElement).style;
       if (css?.trim() && style && !style.length) {
-        style.cssText = css;
+        // One property at a time: Firefox blocks a cssText assignment like the attribute itself.
+        for (const declaration of css.split(';')) {
+          const colon = declaration.indexOf(':');
+          if (colon < 1) continue;
+          const value = declaration.slice(colon + 1).trim();
+          const important = /!\s*important$/i.test(value);
+          style.setProperty(
+            declaration.slice(0, colon).trim(),
+            important ? value.replace(/!\s*important$/i, '').trim() : value,
+            important ? 'important' : '',
+          );
+        }
       }
     }
   }
