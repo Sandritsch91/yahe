@@ -61,10 +61,10 @@ See [Security and HTML filtering](security.md).
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `htmlAllowedTags` | `string[]` | text, list, table and section tags | Tags kept. Others are unwrapped: their content stays. |
+| `htmlAllowedTags` | `string[]` | text, list, table and section tags, `iframe` | Tags kept. Others are unwrapped: their content stays. `iframe` is never unwrapped: it allows video embeds (`videoAllowedProviders`); every other iframe is removed. |
 | `htmlAllowedAttrs` | `string[]` | `href`, `src`, `alt`, `class`, `style`, `colspan`, ... | Attributes kept. A trailing `*` matches a prefix (`'data-*'`). |
 | `htmlAllowedStyleProps` | `string[]` | `color`, `background-color`, `text-align`, `font-size`, ... | CSS properties kept in `style`. |
-| `htmlRemoveTags` | `string[]` | `script`, `style`, `iframe`, `object`, `form`, `svg`, ... | Tags removed together with their content. Video embeds are kept through `videoAllowedProviders`, whatever this list says. |
+| `htmlRemoveTags` | `string[]` | `script`, `style`, `iframe`, `object`, `form`, `svg`, ... | Tags removed together with their content. Video embeds are decided by `htmlAllowedTags` and `videoAllowedProviders` instead. |
 | `htmlAllowedSchemes` | `string[]` | `['http', 'https', 'mailto', 'tel']` | URL schemes allowed in `href`/`src`, besides relative URLs. |
 
 ## Paste
@@ -133,7 +133,7 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `videoAllowedProviders` | `string[]` | `['youtube', 'vimeo']` | Providers whose embeds (`<iframe>`) are kept and can be inserted with `insertVideo` (plugin `video`). Every other iframe is removed; `[]` removes all. See [Security](security.md). |
+| `videoAllowedProviders` | `string[]` | `['youtube', 'vimeo']` | Providers whose embeds (`<iframe>`) are kept and can be inserted with `insertVideo` (plugin `video`). Every other iframe is removed; `[]` removes all, and so does leaving `iframe` out of `htmlAllowedTags` (or adding it to `pasteDeniedTags`, for pastes). See [Security](security.md). |
 
 ## Tables
 

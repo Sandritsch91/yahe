@@ -58,6 +58,8 @@ describe('videoEmbedUrl', () => {
     'https://vimeo.com/76979871/abc/extra',
     'https://player.vimeo.com/video/76979871abc',
     'https://player.vimeo.com/video/../76979871',
+    'https://www.youtube.com/embed/videoseries?list=PL1234567890',
+    'https://www.youtube.com/embed/live_stream?channel=UC123',
     'not a url',
     '',
   ])('rejects %j', (input) => {
@@ -174,6 +176,37 @@ describe('video plugin', () => {
     ed.codeView.toggle();
     expect(ed.html.get()).toBe(`<p>a</p>${VIDEO}`);
     expect((ed.source as HTMLTextAreaElement).value).toBe(`<p>a</p>${VIDEO}`);
+  });
+
+  it('follows explicit tag and attribute rules', () => {
+    const tags = DEFAULTS.htmlAllowedTags.filter((t) => t !== 'iframe');
+    expect(make(VIDEO, { htmlAllowedTags: tags }).html.get()).not.toContain('iframe');
+    expect(button(make('', { htmlAllowedTags: tags }), 'insertVideo').disabled).toBe(true);
+    expect(button(make('', { videoAllowedProviders: [] }), 'insertVideo').disabled).toBe(true);
+    expect(button(make(''), 'insertVideo').disabled).toBe(false);
+
+    const styled = `<p><iframe src="${YT}" style="float: left"></iframe></p>`;
+    expect(make(styled).el.querySelector('iframe')!.getAttribute('style')).toBe('float: left');
+    const attrs = DEFAULTS.htmlAllowedAttrs.filter((a) => a !== 'style');
+    expect(make(styled, { htmlAllowedAttrs: attrs }).el.querySelector('iframe')!.hasAttribute('style')).toBe(false);
+
+    const ed = make('<p>x</p>', { pasteDeniedTags: ['iframe'] });
+    caret(ed, 'x');
+    paste(ed, { 'text/html': `<iframe src="${YT}"></iframe>` });
+    expect(ed.el.querySelector('iframe')).toBeNull();
+  });
+
+  it.each([
+    [{ enter: 'div' as const }, '<p>ab</p>', 'a', /<div><iframe [^>]+><\/iframe><\/div>/],
+    [{ enter: 'br' as const }, 'ab', 'a', /^a<iframe [^>]+><\/iframe>b$/],
+    [{}, '<ul><li>ab</li></ul>', 'a', /^<ul><li>a<iframe [^>]+><\/iframe>b<\/li><\/ul>$/],
+  ])('inserts in the enter mode, and inline in list items (%j)', (options, content, at, expected) => {
+    const ed = make(content, options);
+    caret(ed, at);
+    button(ed, 'insertVideo').click();
+    menu(ed).querySelector<HTMLInputElement>('input')!.value = 'https://youtu.be/dQw4w9WgXcQ';
+    submit(menu(ed).querySelector('form')!);
+    expect(ed.html.get()).toMatch(expected);
   });
 
   it('keeps pasted embeds of allowed providers only', () => {

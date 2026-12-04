@@ -19,7 +19,7 @@ list of command names (`shortcutsEnabled: ['bold', 'italic']`).
 | Enter | New paragraph (see the `enter` option); in an empty list item, leaves the list |
 | Shift+Enter | Line break |
 | Tab / Shift+Tab | In a list: indent / outdent. In a table: next / previous cell (Tab in the last cell adds a row). Elsewhere: moves the focus out of the editor. |
-| Delete / Backspace | Removes the selected image |
+| Delete / Backspace | Removes the selected image or video |
 | Alt+F10 | Moves the focus to the toolbar |
 | Escape | Closes a popup; in the toolbar, returns to the content; leaves fullscreen |
 
@@ -77,7 +77,7 @@ the focus to its button. The image popup's tabs follow the tabs pattern (`role="
 - Toggle buttons expose `aria-pressed`; dropdown buttons `aria-haspopup` and `aria-expanded`.
 - Every button has an `aria-label` (its translated title) and a tooltip with the shortcut.
 - The character counter is an `aria-live="polite"` region.
-- The link, image and table bars are labelled toolbars that appear next to the element they act on.
+- The link, image, video and table bars are labelled toolbars that appear next to the element they act on.
 
 Focus rings are visible on keyboard focus (`:focus-visible`), and animations are disabled when the user prefers
 reduced motion.

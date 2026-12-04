@@ -218,7 +218,7 @@ export const ALL_TAGS = [
   'small', 'code', 'pre', 'blockquote', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'img',
   'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption', 'colgroup', 'col', 'hr', 'figure',
   'figcaption', 'abbr', 'cite', 'q', 'kbd', 'dl', 'dt', 'dd', 'address', 'section', 'article', 'header',
-  'footer', 'aside', 'nav', 'main',
+  'footer', 'aside', 'nav', 'main', 'iframe',
 ];
 
 export const DEFAULT_SPECIAL_CHARACTERS: Array<{ title: string; chars: string[] }> = [

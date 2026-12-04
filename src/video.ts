@@ -5,7 +5,7 @@
  * Which iframes survive is decided by the sanitizer (`videoEmbedUrl`, `videoFrame`): only embeds of the providers
  * in `videoAllowedProviders`, rebuilt with a canonical URL and a fixed set of attributes.
  */
-import { alignmentOf, fillEmpty, h, setAlignment } from './dom';
+import { alignmentOf, closest, fillEmpty, h, setAlignment } from './dom';
 import { parseHtml, videoEmbedUrl, videoFrame } from './sanitize';
 import { setRange } from './selection';
 import { Yahe } from './yahe';
@@ -43,7 +43,7 @@ function videoPopup(editor: Yahe, close: () => void): HTMLElement {
     if (from) {
       value = from.getAttribute('src') ?? '';
     }
-    const src = videoEmbedUrl(value, editor.opts.videoAllowedProviders);
+    const src = videoEmbedUrl(value, editor.sanitizeOptions().videoProviders ?? []);
     if (!src) {
       error.textContent = editor.t('This video link is not supported.');
       error.hidden = false;
@@ -56,7 +56,10 @@ function videoPopup(editor: Yahe, close: () => void): HTMLElement {
     const frame = videoFrame(editor.el.ownerDocument, src, from, editor.opts.htmlAllowedStyleProps);
     const before = new Set(editor.el.querySelectorAll('iframe'));
     editor.undo.saveStep();
-    editor.html.insert(`<p>${frame.outerHTML}</p>`);
+    // A paragraph of its own (in the enter mode's tag), except where blocks do not belong.
+    const tag = editor.opts.enter;
+    const bare = tag === 'br' || !!closest(range.startContainer, editor.el, (el) => ['LI', 'TD', 'TH', 'DT', 'DD'].includes(el.tagName));
+    editor.html.insert(bare ? frame.outerHTML : `<${tag}>${frame.outerHTML}</${tag}>`);
     const inserted = Array.from(editor.el.querySelectorAll('iframe')).find((f) => !before.has(f));
     if (inserted) {
       editor.events.trigger('video.inserted', inserted);
@@ -70,6 +73,9 @@ Yahe.registerCommand('insertVideo', {
   title: 'Insert Video',
   type: 'dropdown',
   plugin: 'video',
+  disabled() {
+    return !this.sanitizeOptions().videoProviders?.length;
+  },
   popup(close) {
     return videoPopup(this, close);
   },

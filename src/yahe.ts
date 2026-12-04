@@ -343,7 +343,10 @@ export class Yahe {
       removeTags: paste ? [...o.htmlRemoveTags, ...o.pasteDeniedTags] : o.htmlRemoveTags,
       allowedSchemes: o.htmlAllowedSchemes,
       deniedAttrs: paste ? o.pasteDeniedAttrs : [],
-      videoProviders: this.pluginEnabled('video') ? o.videoAllowedProviders : [],
+      // Video embeds need the plugin, `iframe` in the allowed tags, and (for pastes) not in the denied ones.
+      videoProviders: this.pluginEnabled('video') && o.htmlAllowedTags.includes('iframe') && !(paste && o.pasteDeniedTags.includes('iframe'))
+        ? o.videoAllowedProviders
+        : [],
     };
   }
 

@@ -25,7 +25,8 @@ filtered with allowlists:
   it (`https://www.youtube-nocookie.com/embed/<id>`, `https://player.vimeo.com/video/<id>`), and a new
   `<iframe>` gets a fixed set of attributes; only the size, the title and allowed styles are taken over.
   `srcdoc`, `sandbox`, `name`, event handlers and anything inside the iframe never survive. Set
-  `videoAllowedProviders: []` or disable the `video` plugin to remove all iframes again.
+  `videoAllowedProviders: []`, leave `iframe` out of `htmlAllowedTags`, or disable the `video` plugin to remove
+  all iframes again.
 
 Pasted HTML is filtered once more with `pasteDeniedTags`, `pasteDeniedAttrs` and `pasteAllowedStyleProps`,
 after Office markup has been cleaned.
@@ -57,7 +58,7 @@ new Yahe('#comment', {
 });
 ```
 
-Remove the buttons whose output your rules drop, so users don't format text that disappears on save.
+This list has no `iframe`, so it also removes video embeds. Remove the buttons whose output your rules drop, so users don't format text that disappears on save.
 
 ## What yahe cannot do for you
 

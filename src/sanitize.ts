@@ -103,7 +103,8 @@ export function videoEmbedUrl(input: string, providers: string[]): string | null
     } else if (parts.length === 2 && ['embed', 'shorts', 'live', 'v'].includes(parts[0])) {
       id = parts[1];
     }
-    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) {
+    // videoseries and live_stream are playlists and channels, not video IDs, though they have 11 characters.
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id) || id === 'videoseries' || id === 'live_stream') {
       return null;
     }
     const start = startSeconds(url.searchParams.get('start') ?? url.searchParams.get('t'));
@@ -237,7 +238,8 @@ export function sanitizeNode(root: Node, opts: SanitizeOptions): void {
           // Never unwrapped: only a rebuilt embed of an allowed video provider stays.
           const src = opts.videoProviders?.length ? videoEmbedUrl(el.getAttribute('src') ?? '', opts.videoProviders) : null;
           if (src) {
-            el.replaceWith(videoFrame(el.ownerDocument, src, el, opts.allowedStyleProps));
+            const styled = attrAllowed('style', opts.allowedAttrs) && !(opts.deniedAttrs && attrAllowed('style', opts.deniedAttrs));
+            el.replaceWith(videoFrame(el.ownerDocument, src, el, styled ? opts.allowedStyleProps : []));
           } else {
             el.remove();
           }
