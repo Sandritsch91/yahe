@@ -1,7 +1,8 @@
 # Localisation
 
 The UI is in English by default. Bundled languages: German (`de`), French (`fr`), Italian (`it`), Spanish
-(`es`), plus `en` as the template.
+(`es`), Dutch (`nl`), Portuguese (`pt`), Polish (`pl`), Japanese (`ja`) and Simplified Chinese (`zh`), plus `en`
+as the template.
 
 ## Using a bundled language
 
@@ -49,12 +50,12 @@ translate the values; strings you leave out fall back to English.
 
 ```js
 Yahe.registerLanguage({
-  code: 'nl',
+  code: 'sv',
   direction: 'ltr',
   translation: {
-    Bold: 'Vet',
-    Italic: 'Cursief',
-    'Insert Link': 'Link invoegen',
+    Bold: 'Fet',
+    Italic: 'Kursiv',
+    'Insert Link': 'Infoga länk',
     // ...
   },
 });

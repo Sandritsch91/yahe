@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `toolbarVisibleWithoutSelection` also shows it at the caret. Escape hides it, Alt+F10 moves into it.
 - "More" row for narrow toolbars (`toolbarMore`): the groups that do not fit on one line move into a row that
   the "More" button opens; the toolbar refits when the editor's width changes.
+- Languages: Dutch (`nl`), Portuguese (`pt`), Polish (`pl`), Japanese (`ja`) and Simplified Chinese (`zh`).
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security
