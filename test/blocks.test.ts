@@ -1,4 +1,4 @@
-import { button, caret, caretIn, key, make, menu, select, selectBetween, type } from './helpers';
+import { beforeInput, button, caret, caretIn, key, make, menu, select, selectBetween, type } from './helpers';
 
 describe('paragraph format', () => {
   it('turns a paragraph into a heading and back', () => {
@@ -256,6 +256,48 @@ describe('Enter', () => {
     caret(ed, 'ab', 1);
     key(ed, 'Enter');
     expect(ed.html.get()).toBe('<div>a</div><div>b</div>');
+  });
+
+  it('handles Enter that only arrives as beforeinput (phone keyboards, IMEs)', () => {
+    const ed = make('<p>abcd</p>');
+    caret(ed, 'abcd', 2);
+    expect(beforeInput(ed, 'insertParagraph').defaultPrevented).toBe(true);
+    expect(ed.html.get()).toBe('<p>ab</p><p>cd</p>');
+    caret(ed, 'cd', 1);
+    expect(beforeInput(ed, 'insertLineBreak').defaultPrevented).toBe(true);
+    expect(ed.html.get()).toBe('<p>ab</p><p>c<br>d</p>');
+    ed.undo.run();
+    expect(ed.html.get()).toBe('<p>ab</p><p>cd</p>');
+  });
+
+  it('follows the enter mode for beforeinput Enter', () => {
+    const ed = make('<div>ab</div>', { enter: 'div' });
+    caret(ed, 'ab', 1);
+    beforeInput(ed, 'insertParagraph');
+    expect(ed.html.get()).toBe('<div>a</div><div>b</div>');
+  });
+
+  it('a handled Enter keydown is not handled again by beforeinput', () => {
+    const ed = make('<p>abcd</p>');
+    caret(ed, 'abcd', 2);
+    // Browsers skip beforeinput after a cancelled keydown; the keydown alone must split once.
+    key(ed, 'Enter');
+    expect(ed.html.get()).toBe('<p>ab</p><p>cd</p>');
+  });
+
+  it('does not change the DOM while an IME composition is in progress', () => {
+    const ed = make('');
+    ed.el.innerHTML = '';
+    caretIn(ed.el);
+    ed.el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+    ed.el.appendChild(document.createTextNode('にほ'));
+    ed.el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertCompositionText', isComposing: true }));
+    expect(ed.el.innerHTML).toBe('にほ');
+    const before = beforeInput(ed, 'insertCompositionText', { isComposing: true });
+    expect(before.defaultPrevented).toBe(false);
+    ed.el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: 'にほ' }));
+    expect(ed.el.innerHTML).toBe('<p>にほ</p>');
+    expect(ed.html.get()).toBe('<p>にほ</p>');
   });
 
   it('wraps text typed directly into the empty editor in a paragraph', () => {

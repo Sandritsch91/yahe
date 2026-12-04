@@ -147,6 +147,9 @@ export class Yahe {
   private destroyed = false;
   private changeOnBlur = false;
   private draggingInside = false;
+  /** True while an IME composition is in progress: the content must not be changed then. */
+  private composing = false;
+  private codeSyncTimer: ReturnType<typeof setTimeout> | null = null;
   /** @internal The image the user clicked on. */
   selectedImage: HTMLImageElement | null = null;
 
@@ -835,6 +838,7 @@ export class Yahe {
       this.box.classList.add('yahe--code-view');
       this.codeArea.focus();
     } else {
+      this.cancelCodeSync();
       const html = this.events.chain('codeView.update', this.codeArea.value);
       this.codeViewActive = false;
       this.box.classList.remove('yahe--code-view');
@@ -1226,6 +1230,7 @@ export class Yahe {
     });
     this.listen(this.el, 'blur', () => {
       this.box.classList.remove('yahe--focused');
+      this.composing = false;
       this.flushTyping();
       if (this.changeOnBlur && this.source instanceof HTMLTextAreaElement) {
         this.changeOnBlur = false;
@@ -1239,7 +1244,23 @@ export class Yahe {
       this.queueRefresh();
     });
     this.listen(this.el, 'beforeinput', (e: InputEvent) => this.onBeforeInput(e));
-    this.listen(this.el, 'input', (e: Event) => {
+    // Changing the DOM during an IME composition (Chinese, Japanese, Korean, phone keyboards) breaks it, so
+    // normalizing waits for compositionend. The composed text becomes an undo step of its own.
+    this.listen(this.el, 'compositionstart', () => {
+      this.composing = true;
+      this.flushTyping();
+    });
+    this.listen(this.el, 'compositionend', () => {
+      this.composing = false;
+      this.normalize();
+      this.scheduleTypingStep();
+      this.contentChanged(false);
+    });
+    this.listen(this.el, 'input', (e: InputEvent) => {
+      if (this.composing || e.isComposing) {
+        this.events.trigger('input', e);
+        return;
+      }
       this.deselectImage();
       this.normalize();
       this.scheduleTypingStep();
@@ -1294,11 +1315,15 @@ export class Yahe {
       }
     });
     arrowNavigation(this.toolbarEl, '.yahe-btn', true);
+    // Sanitizing the whole document is too slow for every keystroke: sync the textarea after a pause, and
+    // when the code view loses focus (change).
     this.listen(this.codeArea, 'input', () => {
       if (this.source instanceof HTMLTextAreaElement) {
-        this.source.value = sanitize(this.codeArea.value, this.sanitizeOptions());
+        this.cancelCodeSync();
+        this.codeSyncTimer = setTimeout(() => this.syncCodeToSource(), 300);
       }
     });
+    this.listen(this.codeArea, 'change', () => this.syncCodeToSource());
     this.listen(doc, 'keydown', (e: KeyboardEvent) => {
       if (e.key === 'Escape' && this.fullscreenActive && !this.popups.isOpen('menu')) {
         this.setFullscreen(false);
@@ -1315,6 +1340,21 @@ export class Yahe {
       this.listen(this.source.form, 'reset', () => {
         setTimeout(() => this.html.set((this.source as HTMLTextAreaElement).value), 0);
       });
+    }
+  }
+
+  private cancelCodeSync(): void {
+    if (this.codeSyncTimer) {
+      clearTimeout(this.codeSyncTimer);
+      this.codeSyncTimer = null;
+    }
+  }
+
+  /** Copies the (sanitized) code view into the source textarea. */
+  private syncCodeToSource(): void {
+    this.cancelCodeSync();
+    if (this.codeViewActive && this.source instanceof HTMLTextAreaElement) {
+      this.source.value = sanitize(this.codeArea.value, this.sanitizeOptions());
     }
   }
 
@@ -1379,17 +1419,9 @@ export class Yahe {
       return;
     }
     if (e.key === 'Enter' && !mod && !e.altKey) {
+      // Cancelling the keydown also cancels the beforeinput that would follow.
       e.preventDefault();
-      this.flushTyping();
-      this.historyStack.save();
-      const range = this.range(true);
-      if (e.shiftKey || this.opts.enter === 'br') {
-        insertLineBreak(this.el, range);
-      } else {
-        splitBlock(this.el, range, this.opts.enter);
-      }
-      this.scrollCaretIntoView();
-      this.contentChanged();
+      this.insertBreak(e.shiftKey);
       return;
     }
     if (e.key === 'Tab' && this.opts.tabIndent && !mod && !e.altKey) {
@@ -1408,12 +1440,42 @@ export class Yahe {
     }
   }
 
+  /** Enter: a new block, or a <br> (Shift+Enter, or the `br` enter mode). */
+  private insertBreak(lineBreak: boolean): void {
+    this.flushTyping();
+    this.historyStack.save();
+    const range = this.range(true);
+    if (lineBreak || this.opts.enter === 'br') {
+      insertLineBreak(this.el, range);
+    } else {
+      splitBlock(this.el, range, this.opts.enter);
+    }
+    this.scrollCaretIntoView();
+    this.contentChanged();
+  }
+
   private onBeforeInput(e: InputEvent): void {
     if (this.disabled) {
       e.preventDefault();
       return;
     }
+    if (this.composing || e.isComposing) {
+      // Composition input cannot be cancelled; the content is normalized at compositionend.
+      return;
+    }
+    // Phone keyboards and IMEs often send no usable keydown (key "Unidentified", keyCode 229): Enter and
+    // Backspace then only show up here.
+    if (this.selectedImage && e.inputType.startsWith('delete')) {
+      e.preventDefault();
+      this.exec('imageRemove');
+      return;
+    }
     switch (e.inputType) {
+      case 'insertParagraph':
+      case 'insertLineBreak':
+        e.preventDefault();
+        this.insertBreak(e.inputType === 'insertLineBreak');
+        return;
       case 'historyUndo':
         e.preventDefault();
         this.exec('undo');
@@ -1699,6 +1761,7 @@ export class Yahe {
     if (this.typingTimer) {
       clearTimeout(this.typingTimer);
     }
+    this.cancelCodeSync();
     const html = this.getHtml();
     for (const p of this.pluginInstances) {
       p.destroy?.();

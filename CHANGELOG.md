@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Enter on phone keyboards and IMEs, which send it only as a `beforeinput` (`insertParagraph`,
+  `insertLineBreak`), now goes through the editor's own Enter handling: it follows the `enter` mode and is undoable.
+- Backspace/Delete on a selected image works when it only arrives as a `beforeinput`.
+- The content is no longer normalized during an IME composition, which could break Chinese, Japanese and Korean
+  input; composed text becomes its own undo step.
+- The code view syncs the source textarea after a 300 ms pause and on `change`, instead of sanitizing the whole
+  document on every keystroke.
+
+### Security
+
+- `srcset` (and `imagesrcset`) is checked URL by URL when it is added to `htmlAllowedAttrs`; `xlink:href` is
+  checked like `href`.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

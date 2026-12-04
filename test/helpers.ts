@@ -115,6 +115,13 @@ export function key(editor: Yahe, k: string, mods: Partial<KeyboardEventInit> = 
   return e;
 }
 
+/** Dispatches a cancelable beforeinput on the content. Returns the event. */
+export function beforeInput(editor: Yahe, inputType: string, init: Partial<InputEventInit> = {}): InputEvent {
+  const e = new InputEvent('beforeinput', { inputType, bubbles: true, cancelable: true, ...init });
+  editor.el.dispatchEvent(e);
+  return e;
+}
+
 /** A toolbar (or popup) button of a command. */
 export function button(editor: Yahe, cmd: string): HTMLButtonElement {
   const b = editor.box.querySelector<HTMLButtonElement>(`.yahe-btn[data-cmd="${cmd}"]`);

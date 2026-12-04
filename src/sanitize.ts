@@ -19,7 +19,9 @@ export interface SanitizeOptions {
   deniedAttrs?: string[];
 }
 
-const URL_ATTRS = new Set(['href', 'src', 'cite', 'action', 'formaction', 'background', 'poster', 'longdesc']);
+const URL_ATTRS = new Set(['href', 'xlink:href', 'src', 'cite', 'action', 'formaction', 'background', 'poster', 'longdesc']);
+/** Attributes holding a list of URLs ("a.png 1x, b.png 2x"). Not in the default allowlist, but may be added. */
+const SRCSET_ATTRS = new Set(['srcset', 'imagesrcset']);
 /** Image types that can be embedded as data URLs. SVG is left out: it can carry scripts. */
 const DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp|avif|bmp);base64,[a-z0-9+/=\s]+$/i;
 const STYLE_VALUE_DENY = /url\s*\(|expression\s*\(|javascript:|@import|behaviou?r\s*:|-moz-binding/i;
@@ -43,6 +45,14 @@ export function isSafeUrl(value: string, schemes: string[], allowDataImage = fal
     return allowDataImage && DATA_IMAGE.test(value.trim());
   }
   return schemes.includes(scheme);
+}
+
+/**
+ * True if every URL of a srcset is safe. Splitting at every comma cuts data: URLs apart, so they fail the
+ * check; that is on purpose (data: URLs are not allowed in srcset).
+ */
+export function isSafeSrcset(value: string, schemes: string[]): boolean {
+  return value.split(',').every((candidate) => isSafeUrl(candidate.trim().split(/\s+/)[0] ?? '', schemes));
 }
 
 function attrAllowed(name: string, list: string[]): boolean {
@@ -80,6 +90,8 @@ function cleanElement(el: Element, opts: SanitizeOptions): void {
       continue;
     }
     if (URL_ATTRS.has(name) && !isSafeUrl(attr.value, opts.allowedSchemes, tag === 'img' && name === 'src')) {
+      el.removeAttribute(attr.name);
+    } else if (SRCSET_ATTRS.has(name) && !isSafeSrcset(attr.value, opts.allowedSchemes)) {
       el.removeAttribute(attr.name);
     } else if (name === 'style') {
       const style = sanitizeStyle(attr.value, opts.allowedStyleProps);

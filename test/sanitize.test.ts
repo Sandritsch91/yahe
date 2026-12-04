@@ -1,5 +1,5 @@
 import { DEFAULTS } from '../src/options';
-import { cleanOfficeHtml, isSafeUrl, sanitize, sanitizeStyle, type SanitizeOptions } from '../src/sanitize';
+import { cleanOfficeHtml, isSafeSrcset, isSafeUrl, sanitize, sanitizeStyle, type SanitizeOptions } from '../src/sanitize';
 
 const opts: SanitizeOptions = {
   allowedTags: DEFAULTS.htmlAllowedTags,
@@ -73,6 +73,15 @@ describe('sanitize', () => {
     expect(isSafeUrl('ftp://x', ['https'])).toBe(false);
     expect(isSafeUrl('data:image/png;base64,AAAA', ['https'])).toBe(false);
     expect(isSafeUrl('data:image/png;base64,AAAA', ['https'], true)).toBe(true);
+  });
+
+  it('checks every URL of a srcset when srcset is allowed', () => {
+    const o = { allowedAttrs: [...opts.allowedAttrs, 'srcset'] };
+    expect(clean('<img src="a.png" srcset="a.png 1x, https://x.org/b.png 2x">', o)).toContain('srcset="a.png 1x, https://x.org/b.png 2x"');
+    expect(clean('<img src="a.png" srcset="a.png 1x, javascript:alert(1) 2x">', o)).not.toMatch(/srcset|javascript/);
+    expect(clean('<img src="a.png" srcset="data:image/png;base64,AAAA 1x">', o)).not.toContain('srcset');
+    expect(isSafeSrcset('a.png, b.png 2x', ['https'])).toBe(true);
+    expect(isSafeSrcset('a.png, ftp://x/b.png 2x', ['https'])).toBe(false);
   });
 
   it('filters style properties', () => {

@@ -398,11 +398,39 @@ describe('read-only, code view, fullscreen', () => {
     expect(button(ed, 'html').disabled).toBe(false);
     const area = ed.box.querySelector<HTMLTextAreaElement>('.yahe-code')!;
     area.value = '<p>new<script>x()</script></p>';
-    area.dispatchEvent(new Event('input'));
+    area.dispatchEvent(new Event('change'));
     expect((ed.source as HTMLTextAreaElement).value).toBe('<p>new</p>');
     ed.codeView.toggle();
     expect(ed.html.get()).toBe('<p>new</p>');
     expect(button(ed, 'bold').disabled).toBe(false);
+  });
+
+  it('syncs code view edits to the textarea after a pause, not on every keystroke', () => {
+    vi.useFakeTimers();
+    try {
+      const ed = make('<p>a</p>', { codeBeautifier: false });
+      ed.codeView.toggle();
+      const area = ed.box.querySelector<HTMLTextAreaElement>('.yahe-code')!;
+      const source = ed.source as HTMLTextAreaElement;
+      area.value = '<p>b</p>';
+      area.dispatchEvent(new Event('input'));
+      area.value = '<p>bc</p>';
+      area.dispatchEvent(new Event('input'));
+      expect(source.value).toBe('<p>a</p>');
+      vi.advanceTimersByTime(300);
+      expect(source.value).toBe('<p>bc</p>');
+      // A pending sync is dropped when the code view closes: the content takes over.
+      area.value = '<p>d</p>';
+      area.dispatchEvent(new Event('input'));
+      ed.codeView.toggle();
+      vi.advanceTimersByTime(300);
+      expect(source.value).toBe('<p>d</p>');
+      ed.html.set('<p>e</p>');
+      vi.advanceTimersByTime(300);
+      expect(source.value).toBe('<p>e</p>');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('codeView.update can change the HTML coming back', () => {

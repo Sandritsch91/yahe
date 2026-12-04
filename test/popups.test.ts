@@ -1,5 +1,5 @@
 import { Yahe, insertLink, normalizeUrl } from '../src/index';
-import { button, caret, caretIn, key, make, menu, paste, select, tick } from './helpers';
+import { beforeInput, button, caret, caretIn, key, make, menu, paste, select, tick } from './helpers';
 
 const submit = (form: Element): void => {
   (form as HTMLFormElement).requestSubmit();
@@ -217,6 +217,14 @@ describe('images', () => {
     key(ed, 'Delete');
     expect(ed.html.get()).toBe('<p>ab</p>');
     expect(removed).toHaveBeenCalled();
+  });
+
+  it('removes a selected image on a delete beforeinput (phone keyboards send no Backspace keydown)', () => {
+    const ed = make('<p>a<img src="/x.png">b</p>');
+    const img = ed.el.querySelector('img')!;
+    img.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(beforeInput(ed, 'deleteContentBackward').defaultPrevented).toBe(true);
+    expect(ed.html.get()).toBe('<p>ab</p>');
   });
 
   it('deselects the image when clicking elsewhere', () => {
