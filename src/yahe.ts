@@ -152,6 +152,11 @@ export class Yahe {
   /** True while an IME composition is in progress: the content must not be changed then. */
   private composing = false;
   private codeSyncTimer: ReturnType<typeof setTimeout> | null = null;
+  /** `toolbarMore`: the row of groups that did not fit, and the "More" button's group that toggles it. */
+  private moreRow: HTMLElement | null = null;
+  private moreGroup: HTMLElement | null = null;
+  private toolbarObserver: ResizeObserver | null = null;
+  private toolbarWidth = -1;
   /** @internal The image the user clicked on. */
   selectedImage: HTMLImageElement | null = null;
 
@@ -991,6 +996,7 @@ export class Yahe {
     this.opts[name] = value as YaheOptions[K];
     switch (name) {
       case 'toolbarButtons':
+      case 'toolbarMore':
       case 'pluginsEnabled':
       case 'pluginsDisabled':
         this.buildToolbar();
@@ -1057,6 +1063,89 @@ export class Yahe {
       }
     }
     this.toolbarEl.hidden = !this.toolbarEl.children.length;
+    this.moreRow = null;
+    this.moreGroup = null;
+    this.toolbarWidth = -1;
+    if (this.opts.toolbarMore && !this.toolbarEl.hidden) {
+      const id = `yahe-more-${Math.random().toString(36).slice(2, 8)}`;
+      const more = h('button', {
+        type: 'button',
+        class: 'yahe-btn yahe-btn--more',
+        title: this.t('More'),
+        'aria-label': this.t('More'),
+        'aria-expanded': 'false',
+        'aria-controls': id,
+        tabindex: '-1',
+      });
+      more.innerHTML = iconSvg(Yahe.ICONS.more);
+      more.addEventListener('click', () => this.toggleMore());
+      this.moreGroup = h('div', { class: 'yahe-group yahe-group--more', hidden: true }, more);
+      this.moreRow = h('div', { class: 'yahe-toolbar-more', id, role: 'group', 'aria-label': this.t('More'), hidden: true });
+      this.toolbarEl.append(this.moreGroup, this.moreRow);
+      if (typeof ResizeObserver === 'function' && !this.toolbarObserver) {
+        // Refit when the width changes (window resize, fullscreen, a layout change around the editor).
+        // Refitting changes the toolbar's height: do it in the next frame, not inside the observer's callback
+        // (which would make the browser report a "ResizeObserver loop" error).
+        this.toolbarObserver = new ResizeObserver(() => {
+          requestAnimationFrame(() => {
+            if (!this.destroyed && this.toolbarEl.clientWidth !== this.toolbarWidth) this.fitToolbar();
+          });
+        });
+        this.toolbarObserver.observe(this.toolbarEl);
+      }
+      this.fitToolbar();
+    }
+  }
+
+  /**
+   * `toolbarMore`: moves the groups that do not fit on the first line into the "More" row, from the end, and
+   * shows the "More" button while there are any.
+   */
+  private fitToolbar(): void {
+    const row = this.moreRow;
+    const moreGroup = this.moreGroup;
+    if (!row || !moreGroup) {
+      return;
+    }
+    this.toolbarWidth = this.toolbarEl.clientWidth;
+    for (const node of Array.from(row.childNodes)) {
+      this.toolbarEl.insertBefore(node, moreGroup);
+    }
+    moreGroup.hidden = true;
+    const main = Array.from(this.toolbarEl.children).filter((c) => c.classList.contains('yahe-group') && c !== moreGroup) as HTMLElement[];
+    const wraps = (els: HTMLElement[]): boolean => els.some((el) => el.offsetTop > els[0].offsetTop);
+    if (main.length < 2 || !wraps(main)) {
+      this.toggleMore(false);
+      return;
+    }
+    moreGroup.hidden = false;
+    while (main.length > 1 && wraps([...main, moreGroup])) {
+      const last = main.pop()!;
+      const separator = last.previousElementSibling;
+      row.prepend(last);
+      if (separator?.classList.contains('yahe-separator')) {
+        row.prepend(separator);
+      }
+    }
+    this.toggleMore(!row.hidden);
+  }
+
+  /** Opens or closes the "More" row (`toolbarMore`). */
+  private toggleMore(open = !!this.moreRow?.hidden): void {
+    if (!this.moreRow || !this.moreGroup) {
+      return;
+    }
+    this.moreRow.hidden = !open;
+    const button = this.moreGroup.firstElementChild as HTMLElement;
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('yahe-btn--active', open);
+    // The toolbar's tab stop must not be left on a button that is now hidden.
+    const buttons = Array.from(this.toolbarEl.querySelectorAll<HTMLButtonElement>('.yahe-btn'));
+    const stop = buttons.find((b) => b.tabIndex === 0);
+    if (stop?.closest('[hidden]')) {
+      stop.tabIndex = -1;
+      (buttons.find((b) => !b.disabled && !b.closest('[hidden]')) ?? button).tabIndex = 0;
+    }
   }
 
   /** @internal Creates a toolbar (or popup bar) button for a command. */
@@ -1192,8 +1281,10 @@ export class Yahe {
     // The toolbar's single tab stop must be on a button that can take the focus.
     const buttons = Array.from(this.toolbarEl.querySelectorAll<HTMLButtonElement>('.yahe-btn'));
     const stop = buttons.find((b) => b.tabIndex === 0);
+    const more = this.moreGroup?.querySelector('button');
+    if (more) more.disabled = toolbarDisabled;
     if (stop?.disabled) {
-      const enabled = buttons.find((b) => !b.disabled);
+      const enabled = buttons.find((b) => !b.disabled && !b.closest('[hidden]'));
       if (enabled) {
         stop.tabIndex = -1;
         enabled.tabIndex = 0;
@@ -1824,6 +1915,7 @@ export class Yahe {
       clearTimeout(this.typingTimer);
     }
     this.cancelCodeSync();
+    this.toolbarObserver?.disconnect();
     const html = this.getHtml();
     for (const p of this.pluginInstances) {
       p.destroy?.();

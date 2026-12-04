@@ -62,7 +62,8 @@ arguments, which are plain DOM objects instead of jQuery objects.
 - **Language files** register themselves differently, see [Localisation](localization.md). The keys are the
   English strings, like Froala's.
 - **Icons** are SVG markup, not Font Awesome names or templates.
-- **No "more" toolbar menus.** Every group is shown; the toolbar wraps on narrow screens.
+- **"More" menus:** set `toolbarMore: true` to collapse the groups that do not fit into a "More" row (one for
+  the whole toolbar, not one per group); `buttonsVisible` is ignored. Without it, the toolbar wraps.
 - **Upload response:** yahe expects `{"link": "..."}` from the server, like Froala.
 - **Videos:** `insertVideo` embeds YouTube and Vimeo links or embed code. `videoAllowedProviders` takes provider
   names (`'youtube'`, `'vimeo'`), not regular expressions; other providers, video upload and `<video>` files are

@@ -60,8 +60,7 @@ Or groups as nested arrays:
 toolbarButtons: [['bold', 'italic'], ['formatUL', 'formatOL'], ['insertLink']]
 ```
 
-Froala's object form is accepted too; each entry becomes a group (yahe has no "more" menus; all buttons show and
-wrap onto further lines when space runs out):
+Froala's object form is accepted too; each entry becomes a group:
 
 ```js
 toolbarButtons: {
@@ -69,6 +68,9 @@ toolbarButtons: {
   moreParagraph: { buttons: ['formatOL', 'formatUL', 'quote'] },
 }
 ```
+
+When space runs out, the toolbar wraps onto further lines. With `toolbarMore: true` it keeps one line instead:
+the groups that do not fit move, from the end, into a row that the "More" button opens.
 
 Unknown names and buttons of disabled plugins are left out. Change the toolbar later with
 `editor.option('toolbarButtons', [...])`.

@@ -68,6 +68,7 @@ export const es: Language = {
     Replace: 'Reemplazar',
     'Change Size': 'Cambiar tamaño',
     'Image Caption': 'Pie de imagen',
+    'More': 'Más',
     'Insert Video': 'Insertar vídeo',
     'Video': 'Vídeo',
     'Video link or embed code': 'Enlace del vídeo o código de inserción',

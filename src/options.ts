@@ -39,6 +39,11 @@ export interface YaheOptions {
    * while nothing is selected. Set when the editor is created.
    */
   toolbarInline: boolean;
+  /**
+   * Instead of wrapping onto more lines, groups that do not fit move into a row that the "More" button at the
+   * end of the toolbar opens.
+   */
+  toolbarMore: boolean;
   /** Inline mode: show the toolbar at the caret too, not only for a selection. */
   toolbarVisibleWithoutSelection: boolean;
   /** Text shown while the editor is empty. */
@@ -253,6 +258,7 @@ export const DEFAULTS: YaheOptions = {
   toolbarStickyOffset: 0,
   toolbarBottom: false,
   toolbarInline: false,
+  toolbarMore: false,
   toolbarVisibleWithoutSelection: false,
   placeholderText: 'Type something',
   height: null,

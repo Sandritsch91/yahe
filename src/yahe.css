@@ -112,6 +112,30 @@
   display: none;
 }
 
+/* toolbarMore: the row of groups that did not fit, opened with the "More" button. */
+.yahe-toolbar-more {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding-top: 4px;
+  border-top: 1px solid var(--yahe-border);
+}
+
+.yahe-toolbar-more[hidden],
+.yahe-group--more[hidden] {
+  display: none;
+}
+
+.yahe-toolbar-more > .yahe-separator:first-child {
+  display: none;
+}
+
+.yahe-group--more {
+  margin-inline-start: auto;
+}
+
 /* Inline mode: the toolbar floats over the selection. */
 .yahe--inline .yahe-toolbar {
   position: absolute;

@@ -16,7 +16,8 @@ A dependency-free WYSIWYG HTML editor written in TypeScript, with an API modelle
 - Its own editing engine (no `document.execCommand`) and its own undo history
 - An allowlist sanitizer for everything that enters the editor (iframes only for rebuilt video embeds), with cleanup for Word and Google Docs pastes
 - Keyboard accessible toolbar and popups, ARIA roles, translated UI (de, fr, it, es)
-- A classic toolbar, or an inline one that floats over the selected text
+- A classic toolbar (wrapping, or collapsing into a "More" row on narrow screens), or an inline one that floats
+  over the selected text
 - Light, dark and auto colour modes; a Bootstrap 5 theme
 
 ## Usage

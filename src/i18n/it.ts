@@ -68,6 +68,7 @@ export const it: Language = {
     Replace: 'Sostituisci',
     'Change Size': 'Modifica dimensione',
     'Image Caption': "Didascalia dell'immagine",
+    'More': 'Altro',
     'Insert Video': 'Inserisci video',
     'Video': 'Video',
     'Video link or embed code': 'Link del video o codice di incorporamento',

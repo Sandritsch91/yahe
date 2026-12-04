@@ -38,7 +38,7 @@
       <label for="full">Article</label>
       <textarea id="full" name="body"><h2>Welcome to yahe</h2><p>This is <strong>bold</strong>, <em>italic</em> and a <a href="https://example.com">link</a>.</p><ul><li>First item</li><li>Second item</li></ul><blockquote><p>A quote.</p></blockquote></textarea>
     </form>
-    <p><code>new Yahe('#full', { heightMin: 200, heightMax: 500 })</code> · the textarea value (synced):</p>
+    <p><code>new Yahe('#full', { heightMin: 200, heightMax: 500, toolbarMore: true })</code> · the textarea value (synced):</p>
     <pre class="out" id="full-out"></pre>
   </section>
 
@@ -80,6 +80,7 @@
     const full = new Yahe('#full', {
       heightMin: 200,
       heightMax: 500,
+      toolbarMore: true,
       toolbarButtons: [...Yahe.DEFAULTS.toolbarButtons, 'fontSize'],
       events: {
         contentChanged() {

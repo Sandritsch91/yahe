@@ -75,6 +75,7 @@ export const en: Language = {
     Replace: 'Replace',
     'Change Size': 'Change Size',
     'Image Caption': 'Image Caption',
+    'More': 'More',
     'Insert Video': 'Insert Video',
     'Video': 'Video',
     'Video link or embed code': 'Video link or embed code',

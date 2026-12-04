@@ -68,6 +68,7 @@ export const fr: Language = {
     Replace: 'Remplacer',
     'Change Size': 'Modifier la taille',
     'Image Caption': "Légende de l'image",
+    'More': 'Plus',
     'Insert Video': 'Insérer une vidéo',
     'Video': 'Vidéo',
     'Video link or embed code': "Lien de la vidéo ou code d'intégration",
