@@ -134,6 +134,9 @@ npm run test:e2e         # real typing in Chromium, Firefox and WebKit (e2e/)
 npm run build    # dist/: ESM, CJS, UMD, CSS, languages, .d.ts
 ```
 
+The screenshots in `e2e/__screenshots__` (`e2e/visual.spec.ts`) are checked in CI only, in Chromium on Linux. After
+a visual change, run the **Update screenshots** workflow and commit the images it uploads.
+
 ## License
 
 [MIT](LICENSE)
