@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # yahe has no runtime dependencies: these are the build and test tools.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Playwright's browsers change with every release: its own PR, so a failing browser test is easy to trace.
+      playwright:
+        patterns: ["@playwright/*"]
+      tooling:
+        patterns: ["*"]
+        exclude-patterns: ["@playwright/*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
