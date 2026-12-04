@@ -3,10 +3,12 @@ dist/
 site/
 coverage/
 *.log
-.idea/workspace.xml
-.idea/deployment.xml
 .claude/settings.local.json
-.idea/yiiframeworksettings.xml
 test-results/
 playwright-report/
 blob-report/
+
+# Editor files
+.idea/
+*.iml
+.vscode/
