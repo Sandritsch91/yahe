@@ -72,9 +72,9 @@ style-src 'self'
 - `img-src data:` is only needed for images embedded as data URLs (no `imageUploadURL`, or pasted images).
 - `frame-src` is only needed for video embeds (`videoAllowedProviders`).
 - No `'unsafe-inline'` is needed for styles. The `style` attributes of the content (colours, font sizes, image
-  widths, alignment) still show while editing: yahe parses HTML in an inert document and moves the nodes into the
-  editor, so the page's policy does not apply to them. Safari logs a "Refused to apply a stylesheet" message for
-  such attributes all the same; the styles do show.
+  widths, alignment) still show while editing: yahe parses HTML in an inert document, moves the nodes into the
+  editor, and sets a style the policy blocked again through the CSSOM, which the policy allows. Browsers may still
+  log a CSP message for such attributes (Safari: "Refused to apply a stylesheet"); the styles do show.
 
 **Trusted Types.** On a page that enforces Trusted Types (`require-trusted-types-for 'script'`), yahe writes HTML
 through its own policy named `yahe`. Allow it in the `trusted-types` directive:

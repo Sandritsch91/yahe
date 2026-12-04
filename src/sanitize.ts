@@ -52,13 +52,30 @@ export function parseHtml(html: string): HTMLElement {
 }
 
 /**
- * Replaces the content of `el` with `html`. The HTML is parsed in an inert document and the nodes are imported,
- * not assigned to `innerHTML`: on a page whose Content Security Policy forbids style attributes in markup, the
- * styles of the content still show.
+ * Parses HTML into nodes of `doc`, keeping the styles of the content visible on a page whose Content Security
+ * Policy forbids style attributes in markup. The HTML is parsed in an inert document and the nodes are imported,
+ * which Chromium and Safari accept; where the policy blocked a style anyway (Firefox applies it to the inert
+ * document too), the style is set again through the CSSOM, which the policy allows.
  */
+export function importHtml(doc: Document, html: string): Node[] {
+  const nodes = Array.from(parseHtml(html).childNodes, (node) => doc.importNode(node, true));
+  for (const node of nodes) {
+    if (node.nodeType !== Node.ELEMENT_NODE) continue;
+    const el = node as Element;
+    for (const styled of [el, ...Array.from(el.querySelectorAll('[style]'))]) {
+      const css = styled.getAttribute('style');
+      const style = (styled as HTMLElement).style;
+      if (css?.trim() && style && !style.length) {
+        style.cssText = css;
+      }
+    }
+  }
+  return nodes;
+}
+
+/** Replaces the content of `el` with `html` (see importHtml). */
 export function setHtml(el: Element, html: string): void {
-  const doc = el.ownerDocument;
-  el.replaceChildren(...Array.from(parseHtml(html).childNodes, (node) => doc.importNode(node, true)));
+  el.replaceChildren(...importHtml(el.ownerDocument, html));
 }
 
 /** True if a URL is safe to keep in an href/src attribute. */

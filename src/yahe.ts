@@ -18,7 +18,7 @@ import { History } from './history';
 import { ICONS, iconSvg } from './icons';
 import { DEFAULTS, type EnterMode, type EventHandler, type Language, type YaheOptions } from './options';
 import { PopupManager, arrowNavigation, buildMenu } from './popup';
-import { cleanOfficeHtml, isSafeUrl, parseHtml, sanitize, setHtml, type SanitizeOptions } from './sanitize';
+import { cleanOfficeHtml, importHtml, isSafeUrl, parseHtml, sanitize, setHtml, type SanitizeOptions } from './sanitize';
 import {
   type SavedSelection,
   caretInto,
@@ -518,9 +518,8 @@ export class Yahe {
   insertHtml(html: string): void {
     const range = this.range(true);
     range.deleteContents();
-    const body = parseHtml(html);
     const doc = this.el.ownerDocument;
-    const nodes = Array.from(body.childNodes).map((n) => doc.importNode(n, true));
+    const nodes = importHtml(doc, html);
     if (!nodes.length) {
       return;
     }

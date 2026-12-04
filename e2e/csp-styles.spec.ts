@@ -39,7 +39,8 @@ test('content styles show on a page that forbids style attributes', async ({ pag
   await page.locator('.yahe-btn[data-cmd="html"]').click();
   await page.locator('.yahe-btn[data-cmd="html"]').click();
   expect(await color('blue')).toBe(BLUE);
-  expect(await html(page)).toBe(
+  // Firefox sets blocked styles again through the CSSOM, which writes them back with a trailing semicolon.
+  expect((await html(page)).replace(/;"/g, '"')).toBe(
     '<p>c <span style="color: blue">blue</span> d</p><p><span style="color: red">inserted</span></p>' +
       '<p><span style="color: blue">pasted</span></p>',
   );
