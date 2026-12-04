@@ -18,7 +18,7 @@ function charsPopup(editor: Yahe, close: () => void): HTMLElement {
   }
   const grid = h('div', { class: 'yahe-chars', role: 'grid', 'aria-label': editor.t('Special Characters') });
   const show = (i: number): void => {
-    grid.innerHTML = '';
+    grid.replaceChildren();
     sets[i]?.chars.forEach((ch, j) => {
       const b = h('button', { type: 'button', class: 'yahe-char', title: ch, tabindex: j === 0 ? '0' : '-1' }, ch);
       b.addEventListener('mousedown', (e) => e.preventDefault());

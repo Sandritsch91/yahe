@@ -33,6 +33,7 @@ import { imageError, uploadImages } from './image-upload';
 import { figureDelete, insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
 import { moveToCell } from './table';
 import { ToolbarMore } from './toolbar-more';
+import { trustedHtml } from './trusted';
 
 /** A toolbar command. Register your own with `Yahe.registerCommand()`. */
 export interface CommandDefinition {
@@ -314,7 +315,7 @@ export class Yahe {
         this.opts.readOnly = true;
       }
     } else {
-      source.innerHTML = '';
+      source.replaceChildren();
       source.appendChild(this.box);
     }
     instances.set(source, this);
@@ -405,7 +406,7 @@ export class Yahe {
   }
 
   private setContent(html: string): void {
-    this.el.innerHTML = sanitize(html ?? '', this.sanitizeOptions());
+    this.el.innerHTML = trustedHtml(sanitize(html ?? '', this.sanitizeOptions()));
     // Whitespace between blocks (from formatted HTML) is not content.
     for (const parent of [
       this.el,
@@ -1038,7 +1039,7 @@ export class Yahe {
 
   private buildToolbar(): void {
     this.popups.closeAll();
-    this.toolbarEl.innerHTML = '';
+    this.toolbarEl.replaceChildren();
     let first = true;
     for (const group of toolbarGroups(this.opts.toolbarButtons)) {
       const groupEl = h('div', { class: 'yahe-group', role: 'group' });
@@ -1083,12 +1084,12 @@ export class Yahe {
     });
     const icon = Yahe.ICONS[def.icon ?? name] ?? (def.icon && /<\w/.test(def.icon) ? def.icon : undefined);
     if (icon && !def.label) {
-      btn.innerHTML = iconSvg(icon);
+      btn.innerHTML = trustedHtml(iconSvg(icon));
     } else {
       btn.appendChild(h('span', { class: 'yahe-btn-label' }, this.t(def.label ?? def.title)));
     }
     if (def.type === 'dropdown') {
-      btn.insertAdjacentHTML('beforeend', iconSvg(Yahe.ICONS.caret, 'yahe-caret'));
+      btn.insertAdjacentHTML('beforeend', trustedHtml(iconSvg(Yahe.ICONS.caret, 'yahe-caret')));
     }
     btn.addEventListener('mousedown', (e) => e.preventDefault());
     btn.addEventListener('click', () => {
@@ -1210,7 +1211,7 @@ export class Yahe {
       if (name === 'html') btn.setAttribute('aria-pressed', String(this.codeViewActive));
       if (name === 'fullscreen') {
         btn.setAttribute('aria-pressed', String(this.fullscreenActive));
-        btn.innerHTML = iconSvg(Yahe.ICONS[this.fullscreenActive ? 'fullscreenExit' : 'fullscreen']);
+        btn.innerHTML = trustedHtml(iconSvg(Yahe.ICONS[this.fullscreenActive ? 'fullscreenExit' : 'fullscreen']));
       }
     }
     // The toolbar's single tab stop must be on a button that can take the focus.
@@ -1827,7 +1828,7 @@ export class Yahe {
       this.source.value = html;
       this.source.style.display = this.sourceDisplay;
     } else {
-      this.source.innerHTML = html;
+      this.source.innerHTML = trustedHtml(html);
     }
     instances.delete(this.source);
     this.handlers.clear();

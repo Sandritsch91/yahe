@@ -60,6 +60,36 @@ new Yahe('#comment', {
 
 This list has no `iframe`, so it also removes video embeds. Remove the buttons whose output your rules drop, so users don't format text that disappears on save.
 
+## Content Security Policy and Trusted Types
+
+yahe needs no `'unsafe-eval'` and no inline scripts. A policy such as this one works:
+
+```
+default-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com;
+style-src 'self'; style-src-attr 'unsafe-inline'
+```
+
+- `img-src data:` is only needed for images embedded as data URLs (no `imageUploadURL`, or pasted images).
+- `frame-src` is only needed for video embeds (`videoAllowedProviders`).
+- `style-src-attr 'unsafe-inline'` lets the browser apply the `style` attributes of the content: colours, font
+  sizes, image widths and alignment. The editor's own interface does not need it. Without it the attributes are
+  still kept and saved, but some browsers do not show them while editing.
+
+**Trusted Types.** On a page that enforces Trusted Types (`require-trusted-types-for 'script'`), yahe writes HTML
+through its own policy named `yahe`. Allow it in the `trusted-types` directive:
+
+```
+require-trusted-types-for 'script'; trusted-types yahe
+```
+
+If yahe is loaded more than once on the page (two bundles), add `'allow-duplicates'`. If the policy cannot be
+created, yahe logs a warning and the browser blocks the editor's HTML writes.
+
+The policy passes HTML through unchanged and is not exposed: yahe only writes sanitized content, its own
+snapshots of the content for undo, and markup built from icons and escaped text. Untrusted HTML is parsed only in
+an inert document, by the sanitizer. Icons registered with `Yahe.defineIcon()` and the HTML a plugin builds are
+trusted as code: don't build them from user input.
+
 ## What yahe cannot do for you
 
 **Always sanitize on the server.** The editor runs in the user's browser; anyone can send any HTML to your

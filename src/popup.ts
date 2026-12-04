@@ -4,6 +4,7 @@
  * editor container, below their anchor.
  */
 import { h } from './dom';
+import { trustedHtml } from './trusted';
 
 export type PopupSlot = 'menu' | 'context';
 
@@ -162,7 +163,7 @@ export function buildMenu(
       title: entry.title,
       tabindex: '-1',
     });
-    item.innerHTML = entry.html ?? '';
+    item.innerHTML = trustedHtml(entry.html ?? '');
     if (!entry.html) {
       item.textContent = entry.label;
     }

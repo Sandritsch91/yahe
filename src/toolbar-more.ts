@@ -4,6 +4,7 @@
  */
 import { h } from './dom';
 import { iconSvg } from './icons';
+import { trustedHtml } from './trusted';
 
 export class ToolbarMore {
   /** The "More" button. */
@@ -28,7 +29,7 @@ export class ToolbarMore {
       'aria-controls': id,
       tabindex: '-1',
     });
-    this.button.innerHTML = iconSvg(icon);
+    this.button.innerHTML = trustedHtml(iconSvg(icon));
     this.button.addEventListener('click', () => this.toggle());
     this.group = h('div', { class: 'yahe-group yahe-group--more', hidden: true }, this.button);
     this.row = h('div', {

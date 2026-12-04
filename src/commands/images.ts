@@ -8,6 +8,7 @@ import { isSafeUrl } from '../sanitize';
 import { caretInto, setRange } from '../selection';
 import { Yahe } from '../yahe';
 import { act } from './shared';
+import { trustedHtml } from '../trusted';
 
 // ------------------------------------------------------------------ images
 
@@ -58,7 +59,9 @@ function imagePopup(editor: Yahe, close: () => void): HTMLElement {
       multiple: !replacing,
     });
     const drop = h('label', { class: 'yahe-drop', for: file.id });
-    drop.innerHTML = `${iconSvg(Yahe.ICONS.upload)}<span>${escapeHtml(editor.t('Drop image or click'))}</span>`;
+    drop.innerHTML = trustedHtml(
+      `${iconSvg(Yahe.ICONS.upload)}<span>${escapeHtml(editor.t('Drop image or click'))}</span>`,
+    );
     const pick = (files: File[]): void => {
       if (!files.length) return;
       close();

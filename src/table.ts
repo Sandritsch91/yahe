@@ -301,7 +301,7 @@ function appendContent(target: Cell, source: Cell): void {
     return;
   }
   if (!hasText(target)) {
-    target.innerHTML = '';
+    target.replaceChildren();
   } else {
     target.appendChild(target.ownerDocument.createElement('br'));
   }

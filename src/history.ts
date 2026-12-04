@@ -1,5 +1,6 @@
 import { unmarkedHtml } from './dom';
 import { type SavedSelection, restoreSelection, saveSelection } from './selection';
+import { trustedHtml } from './trusted';
 
 interface Step {
   html: string;
@@ -82,7 +83,7 @@ export class History {
   }
 
   private apply(step: Step): void {
-    this.root.innerHTML = step.html;
+    this.root.innerHTML = trustedHtml(step.html);
     restoreSelection(this.root, step.selection);
   }
 }

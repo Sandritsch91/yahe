@@ -20,6 +20,7 @@ import { arrowNavigation } from '../popup';
 import { caretInto } from '../selection';
 import { Yahe } from '../yahe';
 import { ALIGNMENTS, act, blockEnter } from './shared';
+import { trustedHtml } from '../trusted';
 
 // ------------------------------------------------------------------ inline formats
 
@@ -302,7 +303,7 @@ function colorPopup(
       tabindex: '-1',
     });
     if (remove) {
-      swatch.innerHTML = iconSvg(Yahe.ICONS.remove);
+      swatch.innerHTML = trustedHtml(iconSvg(Yahe.ICONS.remove));
     } else {
       swatch.style.background = color;
     }

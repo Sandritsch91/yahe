@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Videos can be resized with a handle, like images (option `videoResize`). The new size is kept in the video's
   `width` and `height` attributes, with the aspect ratio unchanged.
+- Works on pages that enforce Trusted Types: the editor writes HTML through its own policy, `yahe`, which the
+  page allows with `trusted-types yahe`. See [Security](docs/security.md#content-security-policy-and-trusted-types)
+  for the Content Security Policy the editor needs.
 
 ### Fixed
 

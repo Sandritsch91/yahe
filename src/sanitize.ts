@@ -3,6 +3,7 @@
  * tree with allowlists for tags, attributes, CSS properties and URL schemes. Used for every way HTML gets
  * into the editor: initial content, html.set(), html.insert(), paste, drop and the code view.
  */
+import { trustedHtml } from './trusted';
 
 export interface SanitizeOptions {
   /** Tags kept. Others are unwrapped: the element goes, its children stay. */
@@ -43,7 +44,10 @@ const STYLE_VALUE_DENY = /url\s*\(|expression\s*\(|javascript:|@import|behaviou?
 
 /** Parses HTML into an inert document's body. */
 export function parseHtml(html: string): HTMLElement {
-  const doc = new DOMParser().parseFromString(`<!doctype html><html><body>${html}</body></html>`, 'text/html');
+  const doc = new DOMParser().parseFromString(
+    trustedHtml(`<!doctype html><html><body>${html}</body></html>`),
+    'text/html',
+  );
   return doc.body;
 }
 
