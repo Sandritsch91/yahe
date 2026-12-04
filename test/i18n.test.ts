@@ -32,7 +32,11 @@ describe('languages', () => {
       /'(Insert (?:row|column) \w+|Delete (?:row|column)|Merge \w+|Split cell|Align \w+|Heading \d)'/g,
     ))
       used.add(m[1]);
-    for (const m of src.matchAll(/imageError\(\d, '([^']+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/imageError\((?:\w+, )?\d, '([^']+)'/g)) used.add(m[1]);
+    // The patterns above must keep finding strings, or this test would pass without checking anything.
+    for (const sample of ['Restore', 'Undo', 'Insert row above', 'Upload failed.', 'The image URL is not allowed.']) {
+      expect(used).toContain(sample);
+    }
     const missing = [...used].filter((s) => !(s in en.translation));
     expect(missing).toEqual([]);
   });

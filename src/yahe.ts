@@ -28,6 +28,7 @@ import {
   setRange,
 } from './selection';
 import { beautify } from './beautify';
+import { imageError, uploadImages } from './image-upload';
 import { figureDelete, insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
 import { moveToCell } from './table';
 
@@ -1833,86 +1834,13 @@ export class Yahe {
 
   /** @internal Validates, uploads (or embeds) and inserts image files. */
   uploadImages(files: File[]): void {
-    const allowed = this.opts.imageAllowedTypes.map((t) => t.toLowerCase());
-    for (const file of files) {
-      const ext = (file.name.split('.').pop() ?? '').toLowerCase();
-      const sub = (file.type.split('/')[1] ?? '').toLowerCase();
-      if (!file.type.startsWith('image/') || !(allowed.includes(ext) || allowed.includes(sub))) {
-        this.imageError(1, 'File type is not allowed.', file);
-        continue;
-      }
-      if (file.size > this.opts.imageMaxSize) {
-        this.imageError(2, 'The file is too large.', file);
-        continue;
-      }
-      if (this.events.trigger('image.beforeUpload', [file]) === false) {
-        continue;
-      }
-      const range = this.range().cloneRange();
-      if (this.opts.imageUploadURL) {
-        void this.sendImage(file, range);
-      } else {
-        const reader = new FileReader();
-        reader.onload = () => this.insertImage(String(reader.result), { alt: '' }, range);
-        reader.onerror = () => this.imageError(3, 'The file could not be read.', file);
-        reader.readAsDataURL(file);
-      }
-    }
-  }
-
-  private async sendImage(file: File, range: Range): Promise<void> {
-    const body = new FormData();
-    body.append(this.opts.imageUploadParam, file, file.name);
-    for (const [k, v] of Object.entries(this.opts.imageUploadParams)) {
-      body.append(k, v);
-    }
-    this.box.classList.add('yahe--uploading');
-    try {
-      const res = await fetch(this.opts.imageUploadURL!, {
-        method: this.opts.imageUploadMethod,
-        headers: this.opts.imageUploadHeaders,
-        body,
-        credentials: 'same-origin',
-      });
-      const text = await res.text();
-      if (!res.ok) {
-        this.imageError(4, 'Upload failed.', file, text, res.status);
-        return;
-      }
-      let json: { link?: string } | null = null;
-      try {
-        json = JSON.parse(text);
-      } catch {
-        json = null;
-      }
-      if (this.events.trigger('image.uploaded', text, json) === false) {
-        return;
-      }
-      if (!json?.link || !isSafeUrl(json.link, this.opts.htmlAllowedSchemes)) {
-        this.imageError(5, 'The server response has no valid "link".', file, text);
-        return;
-      }
-      this.insertImage(json.link, { alt: '' }, range);
-    } catch (err) {
-      this.imageError(4, 'Upload failed.', file, String(err));
-    } finally {
-      this.box.classList.remove('yahe--uploading');
-    }
-  }
-
-  private imageError(code: number, message: string, file?: File, response?: string, status?: number): void {
-    this.events.trigger(
-      'image.error',
-      { code, message: this.t(message) + (status ? ` (HTTP ${status})` : ''), status },
-      file,
-      response,
-    );
+    uploadImages(this, files);
   }
 
   /** Inserts an image at the caret (or at `range`), or replaces the selected image's source. */
   insertImage(src: string, attrs: { alt?: string; width?: string } = {}, range?: Range): HTMLImageElement | null {
     if (!isSafeUrl(src, this.opts.htmlAllowedSchemes, true)) {
-      this.imageError(6, 'The image URL is not allowed.');
+      imageError(this, 6, 'The image URL is not allowed.');
       return null;
     }
     this.flushTyping();
