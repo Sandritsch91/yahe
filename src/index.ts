@@ -1,5 +1,6 @@
 import './yahe.css';
 import './commands';
+import './autoformat';
 
 export { Yahe } from './yahe';
 export type { CommandDefinition, PluginFactory } from './yahe';

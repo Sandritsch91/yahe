@@ -43,7 +43,8 @@ Options named as in Froala (check [Options](options.md) for the value types yahe
 
 Options of yahe's own: `tabIndent`, `codeBeautifier` (a switch; Froala configures its beautifier with
 `codeBeautifierOptions`), `theme`, `undoLimit`, `indentStep`, `tableDefaultWidth`, `htmlAllowedSchemes`,
-`linkTargetCheckbox`. `specialCharactersSets` has its own shape here: `[{ title, chars: ['€', '£', ...] }]`.
+`linkTargetCheckbox`, `markdownShortcuts`, `linkAutoDetect` (both on by default: typing `# ` makes a heading,
+a typed URL becomes a link). `specialCharactersSets` has its own shape here: `[{ title, chars: ['€', '£', ...] }]`.
 
 Commands with the same names: `bold`, `italic`, `underline`, `strikeThrough`, `subscript`, `superscript`,
 `paragraphFormat`, `align`, `formatOL`, `formatUL`, `outdent`, `indent`, `quote`, `fontSize`, `fontFamily`,

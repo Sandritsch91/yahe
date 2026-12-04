@@ -184,6 +184,15 @@ export interface YaheOptions {
   // --- Code view ---
   /** Indent the HTML shown in code view. */
   codeBeautifier: boolean;
+
+  // --- Typing shortcuts (plugin `autoformat`) ---
+  /**
+   * Markdown-style shortcuts while typing: `# ` to `###### ` headings, `- ` / `1. ` lists, `> ` quote,
+   * `---` + Enter horizontal line, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``.
+   */
+  markdownShortcuts: boolean;
+  /** Turn URLs (`https://…`, `www.…`) and e-mail addresses into links when a space or Enter follows them. */
+  linkAutoDetect: boolean;
 }
 
 export const ALL_TAGS = [
@@ -328,4 +337,7 @@ export const DEFAULTS: YaheOptions = {
   specialCharactersSets: DEFAULT_SPECIAL_CHARACTERS,
 
   codeBeautifier: true,
+
+  markdownShortcuts: true,
+  linkAutoDetect: true,
 };

@@ -144,3 +144,12 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `specialCharactersSets` | `{title, chars}[]` | Latin, Greek, Mathematical, Currency, Arrows | Character sets of the special characters popup. |
+
+## Typing shortcuts
+
+Plugin `autoformat`; see [Typing shortcuts](keyboard-and-accessibility.md#typing-shortcuts).
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `markdownShortcuts` | `boolean` | `true` | Markdown-style shortcuts while typing: `# ` headings, `- ` / `1. ` lists, `> ` quote, `---` + Enter horizontal line, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``. **Live.** |
+| `linkAutoDetect` | `boolean` | `true` | Turn URLs (`https://…`, `www.…`) and e-mail addresses into links when a space or Enter follows them. Needs the `link` plugin. **Live.** |

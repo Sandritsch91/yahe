@@ -1473,6 +1473,9 @@ export class Yahe {
       e.preventDefault();
       return;
     }
+    if (e.defaultPrevented) {
+      return; // handled by a plugin (e.g. autoformat)
+    }
     if (this.composing || e.isComposing) {
       // Composition input cannot be cancelled; the content is normalized at compositionend.
       return;

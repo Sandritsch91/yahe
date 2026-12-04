@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Typing shortcuts (plugin `autoformat`): markdown-style `# ` headings, `- ` / `1. ` lists, `> ` quotes,
+  `---` + Enter horizontal lines, `**bold**`, `*italic*`, `~~strike~~` and `` `code` `` (option
+  `markdownShortcuts`), and links for typed URLs and e-mail addresses (option `linkAutoDetect`). Both are on by
+  default; Ctrl+Z right after a shortcut brings back the typed text.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security

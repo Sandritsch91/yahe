@@ -73,8 +73,9 @@ Unknown names and buttons of disabled plugins are left out. Change the toolbar l
 ## Plugins
 
 Each feature group belongs to a plugin: `paragraphFormat`, `align`, `lists`, `quote`, `fontSize`, `fontFamily`,
-`colors`, `link`, `image`, `table`, `specialCharacters`, `codeView`, `fullscreen`. Disabling a plugin removes its
-buttons, shortcuts and popups:
+`colors`, `link`, `image`, `table`, `specialCharacters`, `codeView`, `fullscreen`, and `autoformat` (the
+[typing shortcuts](keyboard-and-accessibility.md#typing-shortcuts)). Disabling a plugin removes its buttons,
+shortcuts and popups:
 
 ```js
 new Yahe('#a', { pluginsEnabled: ['lists', 'link'] });   // only these (plus the basic commands)

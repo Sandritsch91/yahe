@@ -25,6 +25,29 @@ list of command names (`shortcutsEnabled: ['bold', 'italic']`).
 The browser's own undo/redo and formatting input (for example from the Edit menu or a touch keyboard's
 formatting bar) go through yahe's history and commands too.
 
+## Typing shortcuts
+
+Typed at the start of a paragraph and followed by a space:
+
+| Type | Result |
+|---|---|
+| `# ` … `###### ` | Heading 1 … 6 (if it is in `paragraphFormat`) |
+| `- `, `* `, `+ ` | Bulleted list |
+| `1. `, `1) ` | Numbered list |
+| `> ` | Quote |
+| `---`, `***` or `___`, then Enter | Horizontal line |
+
+Typed anywhere, the closing marker formats the text: `**bold**` or `__bold__`, `*italic*` or `_italic_`,
+`~~strikethrough~~`, `` `code` ``. The opening marker must follow a space or start the line, so `2*3*4` and
+`snake_case_name` stay as typed.
+
+URLs (`https://…`, `www.…`) and e-mail addresses become links when you type a space or Enter after them; trailing
+punctuation such as a full stop stays outside the link. The link options (`linkAlwaysBlank`, `linkNoOpener`, ...)
+and the `link.beforeInsert` event apply.
+
+Ctrl+Z right after a shortcut brings back what you typed. Switch them off with `markdownShortcuts: false`,
+`linkAutoDetect: false`, or `pluginsDisabled: ['autoformat']`.
+
 ## Toolbar
 
 The toolbar is one tab stop (`role="toolbar"`). Inside it:
