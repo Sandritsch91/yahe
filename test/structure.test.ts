@@ -31,4 +31,27 @@ describe('package structure', () => {
     expect(Object.keys(api.Yahe.PLUGINS)).toEqual(registry.plugins);
     expect(Object.keys(api.Yahe.ICONS)).toHaveLength(registry.icons);
   });
+
+  // Each feature module, imported alone, registers only its own commands and plugins: no feature pulls in another
+  // through an import (shared lookups such as linkAt or videoAt live in modules that register nothing).
+  it.each([
+    ['commands/basic', () => import('../src/commands/basic'), [], 28],
+    ['commands/links', () => import('../src/commands/links'), [], 4],
+    ['commands/images', () => import('../src/commands/images'), [], 7],
+    ['commands/tables', () => import('../src/commands/tables'), [], 10],
+    ['commands/characters', () => import('../src/commands/characters'), [], 1],
+    ['commands/video', () => import('../src/commands/video'), ['video'], 3],
+    ['commands/context-bars', () => import('../src/commands/context-bars'), ['contextBars'], 1],
+    ['commands/media-resize', () => import('../src/commands/media-resize'), ['imageResize'], 0],
+    ['autoformat', () => import('../src/autoformat'), ['autoformat'], 0],
+    ['find', () => import('../src/find'), [], 1],
+    ['autosave', () => import('../src/autosave'), ['autosave'], 0],
+    ['inline', () => import('../src/inline'), ['inlineToolbar'], 0],
+  ] as const)('%s registers only its own commands and plugins', async (_, load, plugins, commands) => {
+    vi.resetModules();
+    await load();
+    const { Yahe } = await import('../src/yahe');
+    expect(Object.keys(Yahe.PLUGINS)).toEqual(plugins);
+    expect(Object.keys(Yahe.COMMANDS)).toHaveLength(commands);
+  });
 });

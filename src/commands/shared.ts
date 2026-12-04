@@ -14,3 +14,11 @@ export function act(editor: Yahe, fn: (range: Range) => void): void {
 }
 
 export const blockEnter = (editor: Yahe): 'p' | 'div' | 'br' => editor.opts.enter;
+
+/** The alignments of the `align` command and the table cell alignment. */
+export const ALIGNMENTS: Record<string, string> = {
+  left: 'Align Left',
+  center: 'Align Center',
+  right: 'Align Right',
+  justify: 'Align Justify',
+};

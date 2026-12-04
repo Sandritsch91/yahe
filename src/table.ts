@@ -2,10 +2,20 @@
  * Table operations. Tables are handled through a grid model that resolves colspan/rowspan, so inserting
  * and deleting rows and columns keeps merged cells intact.
  */
-import { fillEmpty } from './dom';
+import { closest, fillEmpty } from './dom';
 import { caretInto } from './selection';
+import type { Yahe } from './yahe';
 
 type Cell = HTMLTableCellElement;
+
+/** The table cell at the caret, or null. */
+export function currentCell(editor: Yahe): HTMLTableCellElement | null {
+  return closest(
+    editor.range().startContainer,
+    editor.el,
+    (el) => el.tagName === 'TD' || el.tagName === 'TH',
+  ) as HTMLTableCellElement | null;
+}
 
 /** Grid model: grid[row][col] is the cell covering that slot (merged cells appear in several slots). */
 export function tableGrid(table: HTMLTableElement): Cell[][] {

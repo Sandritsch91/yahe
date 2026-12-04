@@ -3,10 +3,10 @@
  */
 import { h } from '../dom';
 import { arrowNavigation } from '../popup';
+import { linkAt } from '../links';
+import { currentCell } from '../table';
 import { videoAt } from '../video';
 import { Yahe } from '../yahe';
-import { linkAt } from './links';
-import { currentCell } from './tables';
 
 // ------------------------------------------------------------------ context bars (link, image, table)
 

@@ -2,13 +2,14 @@
  * Tables: insert grid and table bar commands.
  */
 import { lineOf } from '../blocks';
-import { closest, h, hasContent, isElement } from '../dom';
+import { h, hasContent, isElement } from '../dom';
 import { arrowNavigation } from '../popup';
 import { caretInto } from '../selection';
 import {
   cellHorizontalAlign,
   cellVerticalAlign,
   createTable,
+  currentCell,
   deleteColumn,
   deleteRow,
   insertColumn,
@@ -18,18 +19,9 @@ import {
   toggleHeader,
 } from '../table';
 import { Yahe } from '../yahe';
-import { ALIGNMENTS } from './basic';
-import { act, type Def } from './shared';
+import { ALIGNMENTS, act, type Def } from './shared';
 
 // ------------------------------------------------------------------ tables
-
-export function currentCell(editor: Yahe): HTMLTableCellElement | null {
-  return closest(
-    editor.range().startContainer,
-    editor.el,
-    (el) => el.tagName === 'TD' || el.tagName === 'TH',
-  ) as HTMLTableCellElement | null;
-}
 
 function currentTable(editor: Yahe): HTMLTableElement | null {
   return currentCell(editor)?.closest('table') ?? null;

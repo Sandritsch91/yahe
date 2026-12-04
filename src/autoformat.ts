@@ -7,7 +7,7 @@
  * Every conversion is its own undo step: Ctrl+Z brings back the typed characters.
  */
 import { lineOf, setParagraphFormat, toggleList, toggleQuote } from './blocks';
-import { insertLink } from './commands';
+import { insertLink } from './links';
 import { ZWSP, closest, fillEmpty, isText } from './dom';
 import { INLINE_FORMATS } from './format';
 import { setRange } from './selection';

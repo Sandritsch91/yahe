@@ -19,7 +19,7 @@ import { iconSvg } from '../icons';
 import { arrowNavigation } from '../popup';
 import { caretInto } from '../selection';
 import { Yahe } from '../yahe';
-import { act, blockEnter } from './shared';
+import { ALIGNMENTS, act, blockEnter } from './shared';
 
 // ------------------------------------------------------------------ inline formats
 
@@ -179,13 +179,6 @@ Yahe.registerCommand('paragraphFormat', {
     setParagraphFormat(this.el, this.range(true), value ?? 'N', blockEnter(this));
   },
 });
-
-export const ALIGNMENTS: Record<string, string> = {
-  left: 'Align Left',
-  center: 'Align Center',
-  right: 'Align Right',
-  justify: 'Align Justify',
-};
 
 Yahe.registerCommand('align', {
   title: 'Align',
