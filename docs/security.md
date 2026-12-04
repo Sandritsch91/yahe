@@ -106,7 +106,8 @@ iframe host allowlist for this.
 
 Also:
 
-- Serve uploaded images from a domain or path that cannot run scripts, check their type on the server, and
-  don't trust the file name.
+- Serve uploaded images and files from a domain or path that cannot run scripts, check their type and size on
+  the server (`fileAllowedTypes` allows any file by default), and don't
+  trust the file name.
 - Add a Content Security Policy to pages that show user content.
 - `html.insert(html, false)` skips the sanitizer: only use it with HTML you built yourself.

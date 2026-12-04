@@ -18,6 +18,9 @@ export interface UploadResult {
   json: { link?: string } | null;
 }
 
+/** Uploads running per editor: the uploading state lasts until the last one ends. */
+const running = new WeakMap<Yahe, number>();
+
 /** Sends a file; the editor shows its uploading state meanwhile. Rejects on network errors. */
 export async function postFile(editor: Yahe, file: File, cfg: UploadConfig): Promise<UploadResult> {
   const body = new FormData();
@@ -25,6 +28,7 @@ export async function postFile(editor: Yahe, file: File, cfg: UploadConfig): Pro
   for (const [k, v] of Object.entries(cfg.params)) {
     body.append(k, v);
   }
+  running.set(editor, (running.get(editor) ?? 0) + 1);
   editor.box.classList.add('yahe--uploading');
   try {
     const res = await fetch(cfg.url, {
@@ -42,6 +46,8 @@ export async function postFile(editor: Yahe, file: File, cfg: UploadConfig): Pro
     }
     return { ok: res.ok, status: res.status, text, json };
   } finally {
-    editor.box.classList.remove('yahe--uploading');
+    const left = (running.get(editor) ?? 1) - 1;
+    running.set(editor, left);
+    if (!left) editor.box.classList.remove('yahe--uploading');
   }
 }

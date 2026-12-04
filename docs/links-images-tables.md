@@ -78,8 +78,12 @@ new Yahe('#editor', {
 
 The request and the answer are the same as for images (`multipart/form-data`, field `fileUploadParam`, answer
 `{"link": "/files/report.pdf"}`). With `fileUploadURL` set, files other than images that are pasted or dropped
-onto the content are uploaded too; images keep going to the image upload. Failures fire `file.error`, see
-[Events](events.md#files).
+onto the content are uploaded too; images go to the image upload, or are attached as files when the image
+upload is off (plugin `image` disabled, `imageUpload: false`, or `imagePaste: false` for pastes). Failures fire
+`file.error`, see [Events](events.md#files).
+
+`fileAllowedTypes` defaults to any file. Check type and size on the server as well: the client checks are for the
+user's convenience only.
 
 ### Captions
 

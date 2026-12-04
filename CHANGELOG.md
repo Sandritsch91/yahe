@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images and videos can be moved by dragging them (options `imageMove`, `videoMove`; events `image.moved`,
   `video.moved`). A captioned image moves with its figure, a video with its paragraph.
 - File attachments: the `insertFile` command (plugin `file`) uploads files to `fileUploadURL` and inserts each
-  as a link named after it. Pasted and dropped files other than images are uploaded too. Options
+  as a link named after it. Pasted and dropped files other than images (and images, when the image upload is off) are uploaded too. Options
   `fileUploadParam`, `fileUploadParams`, `fileUploadMethod`, `fileUploadHeaders`, `fileMaxSize`,
   `fileAllowedTypes`; events `file.beforeUpload`, `file.uploaded`, `file.inserted`, `file.error`.
 - Markdown output: `editor.markdown.get()` and the named export `toMarkdown(html)` (CommonMark with GitHub's tables

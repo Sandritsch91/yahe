@@ -2,7 +2,7 @@
  * File attachments (plugin `file`): files from the file picker, paste or drop are uploaded to `fileUploadURL` and
  * inserted as links named after the file.
  */
-import { insertLink } from './links';
+import { insertLink, linkAt } from './links';
 import { isSafeUrl } from './sanitize';
 import { postFile } from './upload';
 import type { Yahe } from './yahe';
@@ -90,6 +90,13 @@ function insertFileLink(editor: Yahe, file: File, href: string, range: Range, fi
   const doc = editor.el.ownerDocument;
   let target = editor.el.contains(range.startContainer) ? range : editor.range(true);
   editor.undo.saveStep();
+  // Inside a link the file's link goes after it (insertLink would change the existing link instead).
+  const existing = linkAt(editor, target);
+  if (existing) {
+    target = doc.createRange();
+    target.setStartAfter(existing);
+    target.collapse(true);
+  }
   if (!first) {
     // Links of one batch are separated by a space.
     const space = doc.createTextNode(' ');

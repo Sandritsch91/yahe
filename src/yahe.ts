@@ -1655,13 +1655,12 @@ export class Yahe {
       return;
     }
     e.preventDefault();
-    const all = Array.from(data.files ?? []);
-    const files = all.filter((f) => f.type.startsWith('image/'));
-    const others = filesEnabled(this) ? all.filter((f) => !f.type.startsWith('image/')) : [];
+    const images = this.opts.imagePaste && this.pluginEnabled('image');
+    const { files, others } = this.splitFiles(Array.from(data.files ?? []), images);
     const html = data.getData('text/html');
     const text = data.getData('text/plain');
     if ((files.length || others.length) && !html) {
-      if (files.length && this.opts.imagePaste && this.pluginEnabled('image')) {
+      if (files.length) {
         this.events.trigger('image.paste', files);
         this.uploadImages(files);
       }
@@ -1709,9 +1708,10 @@ export class Yahe {
     if (!data || this.disabled) {
       return;
     }
-    const all = Array.from(data.files ?? []);
-    const files = all.filter((f) => f.type.startsWith('image/'));
-    const others = filesEnabled(this) ? all.filter((f) => !f.type.startsWith('image/')) : [];
+    const { files, others } = this.splitFiles(
+      Array.from(data.files ?? []),
+      this.pluginEnabled('image') && this.opts.imageUpload,
+    );
     const html = data.getData('text/html');
     const external = !this.draggingInside;
     if (!files.length && !others.length && !(html && external)) {
@@ -1722,7 +1722,7 @@ export class Yahe {
     e.preventDefault();
     this.placeCaretAt(e.clientX, e.clientY);
     if (files.length || others.length) {
-      if (files.length && this.pluginEnabled('image') && this.opts.imageUpload) {
+      if (files.length) {
         this.uploadImages(files);
       }
       uploadFiles(this, others);
@@ -1732,6 +1732,15 @@ export class Yahe {
     this.historyStack.save();
     this.insertHtml(sanitize(cleanOfficeHtml(html), this.sanitizeOptions(true)));
     this.contentChanged();
+  }
+
+  /**
+   * Splits pasted or dropped files into images for the image upload and others for the file upload (if
+   * `fileUploadURL` is set). Images go to the file upload when the image upload does not take them.
+   */
+  private splitFiles(all: File[], images: boolean): { files: File[]; others: File[] } {
+    const isImage = (f: File): boolean => images && f.type.startsWith('image/');
+    return { files: all.filter(isImage), others: filesEnabled(this) ? all.filter((f) => !isImage(f)) : [] };
   }
 
   private placeCaretAt(x: number, y: number): void {

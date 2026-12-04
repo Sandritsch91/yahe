@@ -146,3 +146,42 @@ describe('file attachments', () => {
     }
   });
 });
+
+describe('file attachments next to links and images', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('puts the link after a link the caret is in, instead of changing it', async () => {
+    respond({ link: '/f.pdf' });
+    const ed = make('<p><a href="/x">old</a></p>', { fileUploadURL: '/upload' });
+    caret(ed, 'ol');
+    drop(ed, [pdf('f.pdf')]);
+    await vi.waitFor(() => expect(ed.el.querySelectorAll('a')).toHaveLength(2));
+    expect(ed.html.get()).toBe('<p><a href="/x">old</a><a href="/f.pdf">f.pdf</a></p>');
+  });
+
+  it('attaches images as files when the image upload is off, and keeps uploading until the last one ends', async () => {
+    let finish: (() => void)[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) =>
+            finish.push(() => resolve(new Response(JSON.stringify({ link: '/i.png' }), { status: 200 }))),
+          ),
+      ),
+    );
+    const ed = make('<p>a</p>', { fileUploadURL: '/upload', imageUpload: false });
+    caret(ed, 'a');
+    drop(ed, [new File(['x'], 'i.png', { type: 'image/png' }), pdf()]);
+    await vi.waitFor(() => expect(finish).toHaveLength(2));
+    expect(ed.box.classList.contains('yahe--uploading')).toBe(true);
+    finish[0]();
+    await tick(10);
+    expect(ed.box.classList.contains('yahe--uploading')).toBe(true);
+    finish[1]();
+    await vi.waitFor(() => expect(ed.box.classList.contains('yahe--uploading')).toBe(false));
+    await vi.waitFor(() => expect(ed.el.querySelectorAll('a')).toHaveLength(2));
+    expect(ed.el.querySelector('img')).toBeNull();
+    finish = [];
+  });
+});
