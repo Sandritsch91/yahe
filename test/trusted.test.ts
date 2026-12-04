@@ -28,7 +28,7 @@ describe('Trusted Types', () => {
       }
     }
     expect(found).toEqual([]);
-    expect(checked).toBeGreaterThan(10); // the scan still finds the sinks it is about
+    expect(checked).toBeGreaterThan(5); // the scan still finds the sinks it is about
   });
 
   it('passes strings through where Trusted Types do not exist', async () => {

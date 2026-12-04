@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Works on pages that enforce Trusted Types: the editor writes HTML through its own policy, `yahe`, which the
   page allows with `trusted-types yahe`. See [Security](docs/security.md#content-security-policy-and-trusted-types)
   for the Content Security Policy the editor needs.
+- On pages whose Content Security Policy forbids inline styles, the content's styles (colours, sizes, alignment)
+  now show while editing. No `'unsafe-inline'` is needed.
 
 ### Fixed
 

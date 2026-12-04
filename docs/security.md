@@ -66,14 +66,15 @@ yahe needs no `'unsafe-eval'` and no inline scripts. A policy such as this one w
 
 ```
 default-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com;
-style-src 'self'; style-src-attr 'unsafe-inline'
+style-src 'self'
 ```
 
 - `img-src data:` is only needed for images embedded as data URLs (no `imageUploadURL`, or pasted images).
 - `frame-src` is only needed for video embeds (`videoAllowedProviders`).
-- `style-src-attr 'unsafe-inline'` lets the browser apply the `style` attributes of the content: colours, font
-  sizes, image widths and alignment. The editor's own interface does not need it. Without it the attributes are
-  still kept and saved, but some browsers do not show them while editing.
+- No `'unsafe-inline'` is needed for styles. The `style` attributes of the content (colours, font sizes, image
+  widths, alignment) still show while editing: yahe parses HTML in an inert document and moves the nodes into the
+  editor, so the page's policy does not apply to them. Safari logs a "Refused to apply a stylesheet" message for
+  such attributes all the same; the styles do show.
 
 **Trusted Types.** On a page that enforces Trusted Types (`require-trusted-types-for 'script'`), yahe writes HTML
 through its own policy named `yahe`. Allow it in the `trusted-types` directive:

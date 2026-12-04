@@ -18,7 +18,7 @@ import { History } from './history';
 import { ICONS, iconSvg } from './icons';
 import { DEFAULTS, type EnterMode, type EventHandler, type Language, type YaheOptions } from './options';
 import { PopupManager, arrowNavigation, buildMenu } from './popup';
-import { cleanOfficeHtml, isSafeUrl, parseHtml, sanitize, type SanitizeOptions } from './sanitize';
+import { cleanOfficeHtml, isSafeUrl, parseHtml, sanitize, setHtml, type SanitizeOptions } from './sanitize';
 import {
   type SavedSelection,
   caretInto,
@@ -406,7 +406,7 @@ export class Yahe {
   }
 
   private setContent(html: string): void {
-    this.el.innerHTML = trustedHtml(sanitize(html ?? '', this.sanitizeOptions()));
+    setHtml(this.el, sanitize(html ?? '', this.sanitizeOptions()));
     // Whitespace between blocks (from formatted HTML) is not content.
     for (const parent of [
       this.el,

@@ -51,6 +51,16 @@ export function parseHtml(html: string): HTMLElement {
   return doc.body;
 }
 
+/**
+ * Replaces the content of `el` with `html`. The HTML is parsed in an inert document and the nodes are imported,
+ * not assigned to `innerHTML`: on a page whose Content Security Policy forbids style attributes in markup, the
+ * styles of the content still show.
+ */
+export function setHtml(el: Element, html: string): void {
+  const doc = el.ownerDocument;
+  el.replaceChildren(...Array.from(parseHtml(html).childNodes, (node) => doc.importNode(node, true)));
+}
+
 /** True if a URL is safe to keep in an href/src attribute. */
 export function isSafeUrl(value: string, schemes: string[], allowDataImage = false): boolean {
   // Browsers ignore control characters and whitespace inside the scheme ("java\tscript:").
