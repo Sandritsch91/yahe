@@ -117,7 +117,7 @@ Typing is grouped into one undo step until the user pauses for half a second or 
 ```js
 import {
   Yahe, DEFAULTS, sanitize, isSafeUrl, cleanOfficeHtml, insertLink, removeLink, insertTable, normalizeUrl,
-  findMatches, replaceRange, clearDraft, readDraft,
+  findMatches, replaceRange, clearDraft, readDraft, videoEmbedUrl,
 } from '@sandritsch91/yahe';
 ```
 
@@ -134,6 +134,7 @@ import {
 | `replaceRange(range, text)` | Replaces the text of a range (e.g. a match), keeping the formatting where it starts. Wrap changes in `editor.undo.saveStep()` / `editor.contentChanged()`. |
 | `clearDraft(editor)` | Removes the autosaved draft of an editor (`autosaveKey`), e.g. after your code saved the content. |
 | `readDraft(editor)` | The autosaved draft, `{html, time}`, or `null`. |
+| `videoEmbedUrl(url, providers)` | The canonical embed URL for a YouTube/Vimeo page or embed URL (`providers`: e.g. `['youtube', 'vimeo']`), or `null`. |
 
 Types: `YaheOptions`, `Language`, `EventHandler`, `CommandDefinition`, `PluginFactory`, `LinkData`,
 `LinkListItem`, `ToolbarButtons`, `EnterMode`, `SanitizeOptions`, `SavedSelection`, `FindOptions`, `Draft`.

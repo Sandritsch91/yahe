@@ -98,6 +98,13 @@ Error codes of `image.error`:
 
 `message` is translated into the editor's language.
 
+## Videos
+
+| Event | Arguments | Description |
+|---|---|---|
+| `video.inserted` | `HTMLIFrameElement` | A video was inserted with `insertVideo`. |
+| `video.removed` | `HTMLIFrameElement` | A video was removed with the video bar or Backspace/Delete. |
+
 ## Tables
 
 | Event | Arguments | Description |

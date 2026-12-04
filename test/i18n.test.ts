@@ -19,7 +19,7 @@ describe('languages', () => {
   });
 
   it('every UI string used by the source is in the English list', () => {
-    const src = ['yahe.ts', 'commands.ts', 'options.ts', 'find.ts', 'autoformat.ts', 'autosave.ts'].map((f) => readFileSync(`src/${f}`, 'utf8')).join('\n');
+    const src = ['yahe.ts', 'commands.ts', 'options.ts', 'find.ts', 'autoformat.ts', 'autosave.ts', 'video.ts'].map((f) => readFileSync(`src/${f}`, 'utf8')).join('\n');
     const used = new Set<string>();
     for (const m of src.matchAll(/\bt\('([^']+)'\)/g)) used.add(m[1]);
     for (const m of src.matchAll(/\btitle: '([^']+)'/g)) used.add(m[1]);

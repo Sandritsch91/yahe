@@ -426,6 +426,11 @@
   font-size: 0.875em;
 }
 
+.yahe-view iframe {
+  max-width: 100%;
+  border: 0;
+}
+
 .yahe-view hr {
   border: 0;
   border-top: 1px solid var(--yahe-border, #d0d7de);
@@ -442,6 +447,12 @@
   padding-inline-start: 1.6em;
 }
 
+/* A video takes no clicks while editing: a click selects it (see the video plugin). */
+.yahe-element[contenteditable="true"] iframe {
+  pointer-events: none;
+}
+
+.yahe-element iframe.yahe-video-selected,
 .yahe-element img.yahe-img-selected {
   outline: 2px solid var(--yahe-accent);
   outline-offset: 1px;

@@ -160,6 +160,13 @@ export interface YaheOptions {
   imageMaxSize: number;
   /** Allowed file types (extensions / MIME subtypes). */
   imageAllowedTypes: string[];
+
+  // --- Videos ---
+  /**
+   * Providers whose videos can be embedded (plugin `video`): `'youtube'`, `'vimeo'`. Their `<iframe>` embeds
+   * are kept in the content (rebuilt with a canonical URL); every other iframe is removed. `[]`: no videos.
+   */
+  videoAllowedProviders: string[];
   /** Default width of inserted images: a CSS length, a number of px (as in Froala), or `''` for the natural size. */
   imageDefaultWidth: string | number;
   /** Show a resize handle on a selected image. */
@@ -232,7 +239,7 @@ export const DEFAULTS: YaheOptions = {
     'bold', 'italic', 'underline', 'strikeThrough', 'subscript', 'superscript', '|',
     'textColor', 'backgroundColor', '|',
     'align', 'formatOL', 'formatUL', 'outdent', 'indent', 'quote', '|',
-    'insertLink', 'insertImage', 'insertTable', 'specialCharacters', 'insertHR', '|',
+    'insertLink', 'insertImage', 'insertVideo', 'insertTable', 'specialCharacters', 'insertHR', '|',
     'clearFormatting', 'findReplace', 'html', 'fullscreen',
   ],
   toolbarSticky: false,
@@ -333,6 +340,7 @@ export const DEFAULTS: YaheOptions = {
   imageUploadHeaders: {},
   imageMaxSize: 10 * 1024 * 1024,
   imageAllowedTypes: ['jpeg', 'jpg', 'png', 'gif', 'webp'],
+  videoAllowedProviders: ['youtube', 'vimeo'],
   imageDefaultWidth: '',
   imageResize: true,
 

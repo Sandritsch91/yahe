@@ -40,10 +40,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `autosave.beforeRestore`, `autosave.restored`.
 - Image captions: the caption button of the image bar (`imageCaption`) wraps the image in `<figure>` with an
   editable `<figcaption>`; alignment moves to the figure, and removing the image removes the figure.
+- Video embeds (plugin `video`, `insertVideo` in the default toolbar): YouTube and Vimeo links or embed code,
+  with a video bar (align, remove) on click. YouTube videos are embedded from youtube-nocookie.com. Option
+  `videoAllowedProviders`, events `video.inserted` and `video.removed`, export `videoEmbedUrl`.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security
 
+- Iframes of YouTube and Vimeo embeds are now kept by default (`videoAllowedProviders: ['youtube', 'vimeo']`).
+  They are rebuilt from the video ID with a fixed set of attributes, never filtered or unwrapped; every other
+  iframe is still removed. Set `videoAllowedProviders: []` to remove all iframes as before, and allow the same
+  embed URLs in your server-side sanitizer if you keep videos.
 - `srcset` (and `imagesrcset`) is checked URL by URL when it is added to `htmlAllowedAttrs`; `xlink:href` is
   checked like `href`.
 

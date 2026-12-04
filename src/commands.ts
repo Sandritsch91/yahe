@@ -2,7 +2,7 @@
  * The built-in commands (toolbar buttons) and the popups they open.
  */
 import { align, alignAt, inQuote, indent, lineOf, listTypeAt, paragraphFormatAt, setParagraphFormat, toggleList, toggleQuote } from './blocks';
-import { closest, escapeHtml, fillEmpty, h, hasContent, isElement } from './dom';
+import { alignmentOf, closest, escapeHtml, fillEmpty, h, hasContent, isElement, setAlignment } from './dom';
 import {
   INLINE_FORMATS, applyInline, applyStyle, clearFormatting, isFormatted, removeInline, styleAt, tagMatcher, toggleInline,
 } from './format';
@@ -14,6 +14,7 @@ import {
   cellHorizontalAlign, cellVerticalAlign, createTable, deleteColumn, deleteRow, insertColumn, insertRow, mergeCells,
   splitCell, toggleHeader,
 } from './table';
+import { videoAt } from './video';
 import { type CommandDefinition, Yahe } from './yahe';
 
 type Def = CommandDefinition;
@@ -797,30 +798,6 @@ function alignTarget(img: HTMLImageElement): HTMLElement {
   return figureOf(img) ?? img;
 }
 
-function alignmentOf(el: HTMLElement): string {
-  if (el.style.float === 'left' || el.style.float === 'right') return el.style.float;
-  if (el.tagName === 'FIGURE') return el.style.textAlign === 'center' ? 'center' : '';
-  return el.style.display === 'block' ? 'center' : '';
-}
-
-function setAlignment(el: HTMLElement, value: string): void {
-  for (const prop of ['float', 'display', 'margin', 'margin-left', 'margin-right', 'text-align']) {
-    el.style.removeProperty(prop);
-  }
-  if (value === 'left' || value === 'right') {
-    el.style.float = value;
-    el.style.margin = value === 'left' ? '0 1em 1em 0' : '0 0 1em 1em';
-  } else if (value === 'center') {
-    if (el.tagName === 'FIGURE') {
-      el.style.textAlign = 'center';
-    } else {
-      el.style.display = 'block';
-      el.style.margin = '0 auto';
-    }
-  }
-  if (!el.getAttribute('style')) el.removeAttribute('style');
-}
-
 const CAPTION_BLOCKS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'ADDRESS']);
 
 /** Wraps the image in a <figure> with an empty <figcaption> and puts the caret into the caption. */
@@ -1259,6 +1236,9 @@ Yahe.registerPlugin('contextBars', (editor) => {
     if (editor.selectedImage && editor.pluginEnabled('image')) {
       next = editor.selectedImage;
       kind = 'image';
+    } else if (inEditor && editor.pluginEnabled('video') && videoAt(editor, range)) {
+      next = videoAt(editor, range);
+      kind = 'video';
     } else if (inEditor && editor.pluginEnabled('link') && linkAt(editor, range)) {
       next = linkAt(editor, range);
       kind = 'link';
@@ -1281,10 +1261,12 @@ Yahe.registerPlugin('contextBars', (editor) => {
     }
     const buttons = kind === 'image'
       ? ['imageReplace', 'imageAlign', 'imageCaption', 'imageAlt', 'imageSize', '|', 'imageRemove']
-      : kind === 'link'
-        ? ['linkOpen', 'linkEdit', 'linkStyle', 'linkRemove']
-        : editor.opts.tableEditButtons;
-    const el = bar(buttons, kind === 'image' ? 'Image' : kind === 'link' ? 'Link' : 'Table');
+      : kind === 'video'
+        ? ['videoAlign', '|', 'videoRemove']
+        : kind === 'link'
+          ? ['linkOpen', 'linkEdit', 'linkStyle', 'linkRemove']
+          : editor.opts.tableEditButtons;
+    const el = bar(buttons, { image: 'Image', video: 'Video', link: 'Link' }[kind] ?? 'Table');
     const shown = next;
     // The table bar goes below the table, not the cell, so it does not cover the next row.
     const anchor = kind === 'table' ? next.closest('table') ?? next : next;

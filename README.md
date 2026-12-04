@@ -9,11 +9,12 @@ A dependency-free WYSIWYG HTML editor written in TypeScript, with an API modelle
 
 - Formatting, headings, lists, quotes, alignment, indentation, colours, fonts
 - Links with styles and predefined lists; images with upload, paste, drop, alignment, captions and resizing
+- YouTube and Vimeo videos, from a link or embed code
 - Tables with header rows, merged cells, row/column/cell operations and styles
 - Find and replace, word and character counters, autosave of drafts
 - Markdown-style typing shortcuts (`# `, `- `, `**bold**`, ...) and automatic links for typed URLs
 - Its own editing engine (no `document.execCommand`) and its own undo history
-- An allowlist sanitizer for everything that enters the editor, with cleanup for Word and Google Docs pastes
+- An allowlist sanitizer for everything that enters the editor (iframes only for rebuilt video embeds), with cleanup for Word and Google Docs pastes
 - Keyboard accessible toolbar and popups, ARIA roles, translated UI (de, fr, it, es)
 - Light, dark and auto colour modes; a Bootstrap 5 theme
 

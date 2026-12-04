@@ -34,6 +34,7 @@ export const ICONS: Record<string, string> = {
   insertImage: `<rect ${S} x="3" y="4" width="18" height="16" rx="2"/><circle ${S} cx="9" cy="9.5" r="1.8"/><path ${S} d="M21 16l-5-5-9 9"/>`,
   imageRemove: `<path ${S} d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>`,
   imageAlt: `<path ${S} d="M4 19l4.5-12h1L14 19M5.8 15h6.4M16 7h4M16 11h4M16 15h4M16 19h4"/>`,
+  insertVideo: `<rect ${S} x="3" y="5" width="18" height="14" rx="2"/><path ${S} d="M10 9.5v5l4.5-2.5z"/>`,
   imageCaption: `<rect ${S} x="4" y="3" width="16" height="11" rx="1"/><path ${S} d="M4 18h16M7 21h10"/>`,
   imageAlignLeft: `<rect ${S} x="3" y="5" width="9" height="8" rx="1"/><path ${S} d="M15 6h6M15 10h6M3 17h18M3 20h12"/>`,
   imageAlignCenter: `<rect ${S} x="7.5" y="4" width="9" height="8" rx="1"/><path ${S} d="M3 16h18M6 20h12"/>`,

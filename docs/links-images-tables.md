@@ -76,6 +76,18 @@ through its `<figure>` (float, or `text-align: center`), so the caption moves wi
 removes the caption and puts the image back into a paragraph of its own; removing the image removes the whole
 figure.
 
+## Videos
+
+`insertVideo` takes a YouTube or Vimeo link (`youtube.com/watch?v=...`, `youtu.be/...`, Shorts, `vimeo.com/...`,
+also with a start time such as `?t=1m30s`) or the embed code the site offers, and inserts the video in a paragraph
+of its own. YouTube videos are embedded from `youtube-nocookie.com`, which sets no cookies until the video plays.
+
+While editing, a video does not play: a click selects it and shows the video bar (align left/right/center,
+remove); Backspace or Delete removes a selected video. In read-only mode the videos play.
+
+Only providers in `videoAllowedProviders` are accepted, and their iframes are rebuilt by the sanitizer, see
+[Security](security.md).
+
 ## Tables
 
 `insertTable` shows a size grid (up to `tableInsertMaxSize`, keyboard: arrow keys and Enter). New tables get

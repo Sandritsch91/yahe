@@ -349,3 +349,29 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   }
   return el;
 }
+
+/** The alignment of an image, video or figure set by `setAlignment`: `left`, `right`, `center` or `''`. */
+export function alignmentOf(el: HTMLElement): string {
+  if (el.style.float === 'left' || el.style.float === 'right') return el.style.float;
+  if (el.tagName === 'FIGURE') return el.style.textAlign === 'center' ? 'center' : '';
+  return el.style.display === 'block' ? 'center' : '';
+}
+
+/** Floats an image, video or figure left/right, centers it, or (`''`) removes the alignment. */
+export function setAlignment(el: HTMLElement, value: string): void {
+  for (const prop of ['float', 'display', 'margin', 'margin-left', 'margin-right', 'text-align']) {
+    el.style.removeProperty(prop);
+  }
+  if (value === 'left' || value === 'right') {
+    el.style.float = value;
+    el.style.margin = value === 'left' ? '0 1em 1em 0' : '0 0 1em 1em';
+  } else if (value === 'center') {
+    if (el.tagName === 'FIGURE') {
+      el.style.textAlign = 'center';
+    } else {
+      el.style.display = 'block';
+      el.style.margin = '0 auto';
+    }
+  }
+  if (!el.getAttribute('style')) el.removeAttribute('style');
+}

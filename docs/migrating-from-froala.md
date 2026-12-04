@@ -64,10 +64,13 @@ arguments, which are plain DOM objects instead of jQuery objects.
 - **Icons** are SVG markup, not Font Awesome names or templates.
 - **No "more" toolbar menus.** Every group is shown; the toolbar wraps on narrow screens.
 - **Upload response:** yahe expects `{"link": "..."}` from the server, like Froala.
-- **Not included:** inline/toolbar-on-selection mode, video and file insert, emoticons, the font awesome plugin,
+- **Videos:** `insertVideo` embeds YouTube and Vimeo links or embed code. `videoAllowedProviders` takes provider
+  names (`'youtube'`, `'vimeo'`), not regular expressions; other providers, video upload and `<video>` files are
+  not supported.
+- **Not included:** inline/toolbar-on-selection mode, file insert, emoticons, the font awesome plugin,
   image manager, spell checker, track changes, markdown mode, Word paste options dialog, `iframe` mode,
   `toolbarButtonsXS`/`SM`/`MD` breakpoints and the licensing key options.
-- **Stricter by default:** `iframe`, `form` elements and `style` blocks are removed; `data:` URLs are only
+- **Stricter by default:** `iframe`s (except YouTube/Vimeo embeds), `form` elements and `style` blocks are removed; `data:` URLs are only
   allowed for raster images. Unknown options are ignored.
 
 Check your app's flows (paste from Word, upload, links) after switching, and keep server-side sanitizing in

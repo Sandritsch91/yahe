@@ -17,6 +17,11 @@ export interface SanitizeOptions {
   allowedSchemes: string[];
   /** Attributes always removed (applied after allowedAttrs). */
   deniedAttrs?: string[];
+  /**
+   * Video providers whose embeds (`<iframe>`) are kept: `'youtube'`, `'vimeo'`. Every other iframe is removed.
+   * A kept iframe is rebuilt from scratch with a canonical embed URL and a fixed set of attributes.
+   */
+  videoProviders?: string[];
 }
 
 const URL_ATTRS = new Set(['href', 'xlink:href', 'src', 'cite', 'action', 'formaction', 'background', 'poster', 'longdesc']);
@@ -53,6 +58,111 @@ export function isSafeUrl(value: string, schemes: string[], allowDataImage = fal
  */
 export function isSafeSrcset(value: string, schemes: string[]): boolean {
   return value.split(',').every((candidate) => isSafeUrl(candidate.trim().split(/\s+/)[0] ?? '', schemes));
+}
+
+const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com']);
+const VIMEO_HOSTS = new Set(['vimeo.com', 'www.vimeo.com', 'player.vimeo.com']);
+
+/** Seconds of a start time: `90`, `90s`, `1m30s`, `1h2m3s`. */
+function startSeconds(value: string | null): number {
+  const m = /^(?:(\d{1,2})h)?(?:(\d{1,4})m)?(?:(\d{1,6})s?)?$/.exec(value ?? '');
+  return m ? (Number(m[1] ?? 0) * 3600) + (Number(m[2] ?? 0) * 60) + Number(m[3] ?? 0) : 0;
+}
+
+/**
+ * The embed URL for a video page or embed URL of an allowed provider (`'youtube'`, `'vimeo'`), or `null`.
+ * The URL is rebuilt from the video's ID (plus a start time, or Vimeo's privacy hash); nothing else of the input
+ * is kept. YouTube videos are embedded from youtube-nocookie.com unless the input already was a youtube.com embed.
+ */
+export function videoEmbedUrl(input: string, providers: string[]): string | null {
+  let value = input.trim();
+  // The URL parser drops tabs and newlines; such input is not a URL someone typed or copied.
+  if (!value || /[\u0000- \u007f-\u009f]/.test(value)) {
+    return null;
+  }
+  if (value.startsWith('//')) {
+    value = `https:${value}`;
+  }
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if ((url.protocol !== 'https:' && url.protocol !== 'http:') || url.username || url.password || url.port) {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  const parts = url.pathname.split('/').filter(Boolean);
+  if (providers.includes('youtube') && (host === 'youtu.be' || YOUTUBE_HOSTS.has(host))) {
+    let id: string | null = null;
+    if (host === 'youtu.be') {
+      id = parts.length === 1 ? parts[0] : null;
+    } else if (parts.length === 1 && parts[0] === 'watch') {
+      id = url.searchParams.get('v');
+    } else if (parts.length === 2 && ['embed', 'shorts', 'live', 'v'].includes(parts[0])) {
+      id = parts[1];
+    }
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) {
+      return null;
+    }
+    const start = startSeconds(url.searchParams.get('start') ?? url.searchParams.get('t'));
+    const base = host.endsWith('.youtube.com') || host === 'youtube.com'
+      ? (parts[0] === 'embed' ? 'https://www.youtube.com/embed/' : 'https://www.youtube-nocookie.com/embed/')
+      : 'https://www.youtube-nocookie.com/embed/';
+    return `${base}${id}${start ? `?start=${start}` : ''}`;
+  }
+  if (providers.includes('vimeo') && VIMEO_HOSTS.has(host)) {
+    let id: string | undefined;
+    let hash: string | null = url.searchParams.get('h');
+    if (host === 'player.vimeo.com') {
+      id = parts.length === 2 && parts[0] === 'video' ? parts[1] : undefined;
+    } else {
+      // vimeo.com/123, vimeo.com/123/abcdef (unlisted), vimeo.com/channels/x/123, vimeo.com/groups/x/videos/123
+      const i = parts.findIndex((p) => /^\d+$/.test(p));
+      const prefixOk = i === 0 || (i === 2 && parts[0] === 'channels') || (i === 3 && parts[0] === 'groups' && parts[2] === 'videos');
+      if (i >= 0 && prefixOk && parts.length <= i + 2) {
+        id = parts[i];
+        hash = parts[i + 1] ?? hash;
+      }
+    }
+    if (!id || !/^\d{1,12}$/.test(id)) {
+      return null;
+    }
+    return `https://player.vimeo.com/video/${id}${hash && /^[0-9a-f]{6,20}$/.test(hash) ? `?h=${hash}` : ''}`;
+  }
+  return null;
+}
+
+/** A width/height attribute: 1–4000 pixels (or a percentage for the width), else the fallback. */
+function frameSize(value: string | null | undefined, fallback: number, percent: boolean): string {
+  const v = (value ?? '').trim();
+  if (/^\d{1,4}$/.test(v) && Number(v) >= 1 && Number(v) <= 4000) {
+    return v;
+  }
+  return percent && /^\d{1,3}%$/.test(v) && Number(v.slice(0, -1)) <= 100 ? v : String(fallback);
+}
+
+/**
+ * A new video iframe for an embed URL from `videoEmbedUrl()`, with a fixed set of attributes. `from` is the
+ * iframe being replaced: only its size, title and (sanitized) style are taken over.
+ */
+export function videoFrame(doc: Document, src: string, from?: Element | null, allowedStyleProps: string[] = []): HTMLIFrameElement {
+  const frame = doc.createElement('iframe');
+  frame.setAttribute('src', src);
+  frame.setAttribute('width', frameSize(from?.getAttribute('width'), 560, true));
+  frame.setAttribute('height', frameSize(from?.getAttribute('height'), 315, false));
+  frame.setAttribute('title', from?.getAttribute('title')?.trim().slice(0, 200) || 'Video');
+  frame.setAttribute('frameborder', '0');
+  frame.setAttribute('allow', 'clipboard-write; encrypted-media; picture-in-picture; web-share');
+  frame.setAttribute('allowfullscreen', '');
+  frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  frame.setAttribute('loading', 'lazy');
+  const style = sanitizeStyle(from?.getAttribute('style') ?? '', allowedStyleProps);
+  if (style) {
+    frame.setAttribute('style', style);
+  }
+  return frame;
 }
 
 function attrAllowed(name: string, list: string[]): boolean {
@@ -123,7 +233,15 @@ export function sanitizeNode(root: Node, opts: SanitizeOptions): void {
       if (child.nodeType === Node.ELEMENT_NODE) {
         const el = child as Element;
         const tag = el.tagName.toLowerCase();
-        if (remove.has(tag)) {
+        if (tag === 'iframe') {
+          // Never unwrapped: only a rebuilt embed of an allowed video provider stays.
+          const src = opts.videoProviders?.length ? videoEmbedUrl(el.getAttribute('src') ?? '', opts.videoProviders) : null;
+          if (src) {
+            el.replaceWith(videoFrame(el.ownerDocument, src, el, opts.allowedStyleProps));
+          } else {
+            el.remove();
+          }
+        } else if (remove.has(tag)) {
           el.remove();
         } else if (!allowed.has(tag)) {
           // Unwrap: keep the content, drop the element. Sanitize the children first, then move them up.

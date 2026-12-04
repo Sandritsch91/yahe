@@ -343,6 +343,7 @@ export class Yahe {
       removeTags: paste ? [...o.htmlRemoveTags, ...o.pasteDeniedTags] : o.htmlRemoveTags,
       allowedSchemes: o.htmlAllowedSchemes,
       deniedAttrs: paste ? o.pasteDeniedAttrs : [],
+      videoProviders: this.pluginEnabled('video') ? o.videoAllowedProviders : [],
     };
   }
 
@@ -397,8 +398,8 @@ export class Yahe {
   private getHtml(): string {
     const clone = this.el.cloneNode(true) as HTMLElement;
     cleanZwsp(clone);
-    for (const el of Array.from(clone.querySelectorAll('.yahe-img-selected'))) {
-      el.classList.remove('yahe-img-selected');
+    for (const el of Array.from(clone.querySelectorAll('.yahe-img-selected, .yahe-video-selected'))) {
+      el.classList.remove('yahe-img-selected', 'yahe-video-selected');
       if (!el.getAttribute('class')) {
         el.removeAttribute('class');
       }

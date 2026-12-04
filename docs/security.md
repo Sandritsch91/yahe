@@ -19,6 +19,13 @@ filtered with allowlists:
   `expression(`, `javascript:`, `@import`, `behavior` or `-moz-binding`.
 - `target` must be `_blank`, `_self`, `_parent` or `_top`; links with `target="_blank"` get `rel="noopener"`.
 - Comments are removed, and so are `<span>`s left without attributes.
+- **Iframes** are removed with their content, except video embeds of the providers in `videoAllowedProviders`
+  (YouTube and Vimeo by default; plugin `video`). Those are not filtered but rebuilt: the video ID is taken
+  from the URL (exact host names, `https`, no user, password or port), a new canonical embed URL is made from
+  it (`https://www.youtube-nocookie.com/embed/<id>`, `https://player.vimeo.com/video/<id>`), and a new
+  `<iframe>` gets a fixed set of attributes; only the size, the title and allowed styles are taken over.
+  `srcdoc`, `sandbox`, `name`, event handlers and anything inside the iframe never survive. Set
+  `videoAllowedProviders: []` or disable the `video` plugin to remove all iframes again.
 
 Pasted HTML is filtered once more with `pasteDeniedTags`, `pasteDeniedAttrs` and `pasteAllowedStyleProps`,
 after Office markup has been cleaned.
@@ -34,6 +41,7 @@ const clean = sanitize(html, {
   allowedStyleProps: DEFAULTS.htmlAllowedStyleProps,
   removeTags: DEFAULTS.htmlRemoveTags,
   allowedSchemes: DEFAULTS.htmlAllowedSchemes,
+  videoProviders: ['youtube', 'vimeo'], // optional: without it, all iframes are removed
 });
 ```
 
@@ -57,6 +65,11 @@ Remove the buttons whose output your rules drop, so users don't format text that
 endpoint without it. Clean the HTML on the server with a maintained library for your platform (e.g.
 HTML Purifier for PHP, `bleach`/`nh3` for Python, `sanitize-html` or DOMPurify for Node, OWASP Java HTML
 Sanitizer, `Ganss.Xss` for .NET), with rules at least as strict as the editor's.
+
+If you allow videos, your server must allow the same iframes, and only those: `src` starting with
+`https://www.youtube-nocookie.com/embed/`, `https://www.youtube.com/embed/` or `https://player.vimeo.com/video/`
+followed by the ID (and optionally `?start=<seconds>` / `?h=<hash>`). Most server-side sanitizers have an
+iframe host allowlist for this.
 
 Also:
 

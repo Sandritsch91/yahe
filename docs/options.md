@@ -64,7 +64,7 @@ See [Security and HTML filtering](security.md).
 | `htmlAllowedTags` | `string[]` | text, list, table and section tags | Tags kept. Others are unwrapped: their content stays. |
 | `htmlAllowedAttrs` | `string[]` | `href`, `src`, `alt`, `class`, `style`, `colspan`, ... | Attributes kept. A trailing `*` matches a prefix (`'data-*'`). |
 | `htmlAllowedStyleProps` | `string[]` | `color`, `background-color`, `text-align`, `font-size`, ... | CSS properties kept in `style`. |
-| `htmlRemoveTags` | `string[]` | `script`, `style`, `iframe`, `object`, `form`, `svg`, ... | Tags removed together with their content. |
+| `htmlRemoveTags` | `string[]` | `script`, `style`, `iframe`, `object`, `form`, `svg`, ... | Tags removed together with their content. Video embeds are kept through `videoAllowedProviders`, whatever this list says. |
 | `htmlAllowedSchemes` | `string[]` | `['http', 'https', 'mailto', 'tel']` | URL schemes allowed in `href`/`src`, besides relative URLs. |
 
 ## Paste
@@ -128,6 +128,12 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 | `imageAllowedTypes` | `string[]` | `['jpeg', 'jpg', 'png', 'gif', 'webp']` | Allowed types (MIME subtype or extension). |
 | `imageDefaultWidth` | `string \| number` | `''` | Width of inserted images: a CSS length, a number of px, or `''` for the natural size. |
 | `imageResize` | `boolean` | `true` | Show a resize handle on the selected image. |
+
+## Videos
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `videoAllowedProviders` | `string[]` | `['youtube', 'vimeo']` | Providers whose embeds (`<iframe>`) are kept and can be inserted with `insertVideo` (plugin `video`). Every other iframe is removed; `[]` removes all. See [Security](security.md). |
 
 ## Tables
 
