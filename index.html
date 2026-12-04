@@ -61,6 +61,12 @@
   </section>
 
   <section>
+    <h2>Inline toolbar</h2>
+    <div id="inline"><p>Select some of this text: the toolbar appears above the selection.</p><p>Nothing selected, no toolbar.</p></div>
+    <p><code>{ toolbarInline: true, toolbarButtons: [['bold', 'italic', 'underline'], ['paragraphFormat', 'formatUL', 'quote'], ['insertLink', 'clearFormatting']] }</code></p>
+  </section>
+
+  <section>
     <h2>Read-only</h2>
     <div id="readonly"><p>This editor is <strong>read-only</strong>. <button type="button" id="toggle-ro">Toggle edit mode</button></p></div>
   </section>
@@ -116,6 +122,11 @@
       charCounterMax: 200,
       toolbarSticky: true,
       toolbarButtons: [['bold', 'italic'], ['formatUL', 'formatOL'], ['undo', 'redo']],
+    });
+
+    new Yahe('#inline', {
+      toolbarInline: true,
+      toolbarButtons: [['bold', 'italic', 'underline'], ['paragraphFormat', 'formatUL', 'quote'], ['insertLink', 'clearFormatting']],
     });
 
     const ro = new Yahe('#readonly', { readOnly: true, toolbarButtons: ['bold', 'italic', 'fullscreen'] });

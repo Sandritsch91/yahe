@@ -112,6 +112,28 @@
   display: none;
 }
 
+/* Inline mode: the toolbar floats over the selection. */
+.yahe--inline .yahe-toolbar {
+  position: absolute;
+  z-index: 20;
+  max-width: min(calc(100% - 8px), 520px);
+  border: 1px solid var(--yahe-border);
+  border-radius: var(--yahe-radius);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.yahe--inline .yahe-toolbar:not(.yahe-toolbar--shown) {
+  display: none;
+}
+
+.yahe--inline.yahe--code-view .yahe-toolbar {
+  position: static;
+  max-width: none;
+  border-width: 0 0 1px;
+  border-radius: var(--yahe-radius) var(--yahe-radius) 0 0;
+  box-shadow: none;
+}
+
 .yahe--toolbar-bottom .yahe-toolbar {
   order: 3;
   border-top: 1px solid var(--yahe-border);

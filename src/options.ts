@@ -34,6 +34,13 @@ export interface YaheOptions {
   toolbarStickyOffset: number;
   /** Show the toolbar at the bottom of the editor instead of at the top. */
   toolbarBottom: boolean;
+  /**
+   * Inline mode: the toolbar floats over the selected text instead of sitting above the content, and is hidden
+   * while nothing is selected. Set when the editor is created.
+   */
+  toolbarInline: boolean;
+  /** Inline mode: show the toolbar at the caret too, not only for a selection. */
+  toolbarVisibleWithoutSelection: boolean;
   /** Text shown while the editor is empty. */
   placeholderText: string;
   /** Fixed height of the editing area in px (`null`: grow with the content). */
@@ -245,6 +252,8 @@ export const DEFAULTS: YaheOptions = {
   toolbarSticky: false,
   toolbarStickyOffset: 0,
   toolbarBottom: false,
+  toolbarInline: false,
+  toolbarVisibleWithoutSelection: false,
   placeholderText: 'Type something',
   height: null,
   heightMin: null,

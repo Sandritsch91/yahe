@@ -20,6 +20,8 @@ each time they are used (for example the link options when the link popup opens)
 | `toolbarSticky` | `boolean` | `false` | Keep the toolbar at the top of the viewport while scrolling a long editor. |
 | `toolbarStickyOffset` | `number` | `0` | Distance in px from the top of the viewport for the sticky toolbar (height of a fixed navbar). |
 | `toolbarBottom` | `boolean` | `false` | Show the toolbar below the content. |
+| `toolbarInline` | `boolean` | `false` | Inline mode: the toolbar floats above the selected text (below it near the top of the window) and is hidden while nothing is selected. Escape hides it, Alt+F10 shows it and moves into it. In the code view it sits at the top. Set when the editor is created. |
+| `toolbarVisibleWithoutSelection` | `boolean` | `false` | Inline mode: show the toolbar at the caret too. |
 | `placeholderText` | `string` | `'Type something'` | Text shown while the editor is empty (translated). **Live.** |
 | `height` | `number \| null` | `null` | Fixed height of the editing area in px. **Live.** |
 | `heightMin` | `number \| null` | `null` | Minimum height in px. **Live.** |

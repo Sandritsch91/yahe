@@ -43,6 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Video embeds (plugin `video`, `insertVideo` in the default toolbar): YouTube and Vimeo links or embed code,
   with a video bar (align, remove) on click. YouTube videos are embedded from youtube-nocookie.com. Option
   `videoAllowedProviders`, events `video.inserted` and `video.removed`, export `videoEmbedUrl`.
+- Inline toolbar (`toolbarInline`): the toolbar floats above the selected text and hides when nothing is selected;
+  `toolbarVisibleWithoutSelection` also shows it at the caret. Escape hides it, Alt+F10 moves into it.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security

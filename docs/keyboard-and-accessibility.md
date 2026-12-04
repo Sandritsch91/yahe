@@ -20,8 +20,8 @@ list of command names (`shortcutsEnabled: ['bold', 'italic']`).
 | Shift+Enter | Line break |
 | Tab / Shift+Tab | In a list: indent / outdent. In a table: next / previous cell (Tab in the last cell adds a row). Elsewhere: moves the focus out of the editor. |
 | Delete / Backspace | Removes the selected image or video |
-| Alt+F10 | Moves the focus to the toolbar |
-| Escape | Closes a popup; in the toolbar, returns to the content; leaves fullscreen |
+| Alt+F10 | Moves the focus to the toolbar (in inline mode, shows it at the caret first) |
+| Escape | Closes a popup; in the toolbar, returns to the content; hides the inline toolbar; leaves fullscreen |
 
 The browser's own undo/redo and formatting input (for example from the Edit menu or a touch keyboard's
 formatting bar) go through yahe's history and commands too.

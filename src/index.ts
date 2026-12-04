@@ -4,6 +4,7 @@ import './autoformat';
 import './find';
 import './autosave';
 import './video';
+import './inline';
 
 export { Yahe } from './yahe';
 export type { CommandDefinition, PluginFactory } from './yahe';

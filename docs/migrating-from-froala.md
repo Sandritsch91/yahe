@@ -31,7 +31,7 @@ Check the differences below.
 | `editor.destroy()` | the same |
 
 Options named as in Froala (check [Options](options.md) for the value types yahe accepts): `toolbarButtons`
-(also the object form), `toolbarSticky`, `toolbarStickyOffset`, `toolbarBottom`, `placeholderText`, `height`,
+(also the object form), `toolbarSticky`, `toolbarStickyOffset`, `toolbarBottom`, `toolbarInline`, `toolbarVisibleWithoutSelection`, `placeholderText`, `height`,
 `heightMin`, `heightMax`, `width`, `enter`, `language`, `direction`, `pluginsEnabled`, `spellcheck`, `tabIndex`,
 `shortcutsEnabled` (`true`/`false` or a list of commands), `editorClass`, `events`, `htmlAllowedTags`, `htmlAllowedAttrs`, `htmlAllowedStyleProps`, `htmlRemoveTags`,
 `pastePlain`, `pasteDeniedTags`, `pasteDeniedAttrs`, `pasteAllowedStyleProps`, `charCounterCount`,
@@ -67,7 +67,7 @@ arguments, which are plain DOM objects instead of jQuery objects.
 - **Videos:** `insertVideo` embeds YouTube and Vimeo links or embed code. `videoAllowedProviders` takes provider
   names (`'youtube'`, `'vimeo'`), not regular expressions; other providers, video upload and `<video>` files are
   not supported.
-- **Not included:** inline/toolbar-on-selection mode, file insert, emoticons, the font awesome plugin,
+- **Not included:** file insert, emoticons, the font awesome plugin,
   image manager, spell checker, track changes, markdown mode, Word paste options dialog, `iframe` mode,
   `toolbarButtonsXS`/`SM`/`MD` breakpoints and the licensing key options.
 - **Stricter by default:** `iframe`s (except YouTube/Vimeo embeds), `form` elements and `style` blocks are removed; `data:` URLs are only
