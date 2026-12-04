@@ -10,6 +10,7 @@ A dependency-free WYSIWYG HTML editor written in TypeScript, with an API modelle
 - Formatting, headings, lists, quotes, alignment, indentation, colours, fonts
 - Links with styles and predefined lists; images with upload, paste, drop, alignment and resizing
 - Tables with header rows, merged cells, row/column/cell operations and styles
+- Find and replace, word and character counters
 - Markdown-style typing shortcuts (`# `, `- `, `**bold**`, ...) and automatic links for typed URLs
 - Its own editing engine (no `document.execCommand`) and its own undo history
 - An allowlist sanitizer for everything that enters the editor, with cleanup for Word and Google Docs pastes

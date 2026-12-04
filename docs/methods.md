@@ -115,8 +115,10 @@ Typing is grouped into one undo step until the user pauses for half a second or 
 ## Named exports
 
 ```js
-import { Yahe, DEFAULTS, sanitize, isSafeUrl, cleanOfficeHtml, insertLink, removeLink, insertTable, normalizeUrl }
-  from '@sandritsch91/yahe';
+import {
+  Yahe, DEFAULTS, sanitize, isSafeUrl, cleanOfficeHtml, insertLink, removeLink, insertTable, normalizeUrl,
+  findMatches, replaceRange,
+} from '@sandritsch91/yahe';
 ```
 
 | Export | Description |
@@ -128,6 +130,8 @@ import { Yahe, DEFAULTS, sanitize, isSafeUrl, cleanOfficeHtml, insertLink, remov
 | `removeLink(editor)` | Unwraps the link at the caret. |
 | `insertTable(editor, rows, cols)` | Inserts a table at the caret; returns it. |
 | `normalizeUrl(editor, url)` | Applies `linkAutoPrefix` and the scheme check; returns `null` for unsafe URLs. |
+| `findMatches(editor.el, query, {matchCase?, wholeWord?})` | Ranges of every occurrence of `query`, in document order. Matches can span inline markup, not blocks. |
+| `replaceRange(range, text)` | Replaces the text of a range (e.g. a match), keeping the formatting where it starts. Wrap changes in `editor.undo.saveStep()` / `editor.contentChanged()`. |
 
 Types: `YaheOptions`, `Language`, `EventHandler`, `CommandDefinition`, `PluginFactory`, `LinkData`,
-`LinkListItem`, `ToolbarButtons`, `EnterMode`, `SanitizeOptions`, `SavedSelection`.
+`LinkListItem`, `ToolbarButtons`, `EnterMode`, `SanitizeOptions`, `SavedSelection`, `FindOptions`.

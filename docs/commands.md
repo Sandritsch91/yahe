@@ -34,6 +34,7 @@ Use these names in `toolbarButtons` and with `editor.commands.exec(name, value)`
 | `tableCellHorizontalAlign` | `table` | `left`, `center`, `right`, `justify` | |
 | `tableStyle`, `tableCellStyle` | `table` | a class from `tableStyles` / `tableCellStyles` | Toggle a class. |
 | `specialCharacters` | `specialCharacters` | | Character picker. |
+| `findReplace` | `findReplace` | | Find and replace popup (Ctrl+F): match case, whole words, previous/next, replace one or all. Works in read-only mode (find only). |
 | `html` | `codeView` | | Toggles the HTML source view. |
 | `fullscreen` | `fullscreen` | | Toggles fullscreen. |
 
@@ -73,7 +74,7 @@ Unknown names and buttons of disabled plugins are left out. Change the toolbar l
 ## Plugins
 
 Each feature group belongs to a plugin: `paragraphFormat`, `align`, `lists`, `quote`, `fontSize`, `fontFamily`,
-`colors`, `link`, `image`, `table`, `specialCharacters`, `codeView`, `fullscreen`, `charCounter`,
+`colors`, `link`, `image`, `table`, `specialCharacters`, `findReplace`, `codeView`, `fullscreen`, `charCounter`,
 `wordCounter`, and `autoformat` (the
 [typing shortcuts](keyboard-and-accessibility.md#typing-shortcuts)). Disabling a plugin removes its buttons,
 shortcuts and popups:

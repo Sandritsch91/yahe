@@ -224,7 +224,7 @@ export const DEFAULTS: YaheOptions = {
     'textColor', 'backgroundColor', '|',
     'align', 'formatOL', 'formatUL', 'outdent', 'indent', 'quote', '|',
     'insertLink', 'insertImage', 'insertTable', 'specialCharacters', 'insertHR', '|',
-    'clearFormatting', 'html', 'fullscreen',
+    'clearFormatting', 'findReplace', 'html', 'fullscreen',
   ],
   toolbarSticky: false,
   toolbarStickyOffset: 0,

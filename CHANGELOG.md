@@ -31,6 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Word counter: `wordCounterCount` shows the number of words in the status bar (off by default);
   `editor.wordCounter.count()` / `wordCount()` return it. Uses `Intl.Segmenter`, so Chinese, Japanese and Thai
   text is counted in words.
+- Find and replace (`findReplace`, Ctrl+F, in the default toolbar): match case, whole words, previous/next,
+  replace one or all (one undo step each), find-only in read-only mode. Matches are highlighted with the CSS
+  Custom Highlight API, without changing the content. New exports `findMatches` and `replaceRange`, event
+  `findReplace.replaced`.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security

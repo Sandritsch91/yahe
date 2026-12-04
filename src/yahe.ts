@@ -1134,7 +1134,8 @@ export class Yahe {
       }
     });
     this.popups.show('menu', wrapperEl, btn, name, () => {
-      // Back to the content if the focus was in the popup.
+      // Lets the popup's content clean up (e.g. find's highlights).
+      content.dispatchEvent(new Event('yahe:close'));
     });
     // Focus the most useful element: a field, the current choice, else the first item.
     const focusTarget = ['[autofocus]', 'input:not([type=file]), select', '[aria-checked="true"]', '[tabindex="0"]', 'button']
@@ -1412,7 +1413,7 @@ export class Yahe {
     const key = e.key.toLowerCase();
     if (mod && !e.altKey) {
       const map: Record<string, string> = {
-        b: 'bold', i: 'italic', u: 'underline', k: 'insertLink', z: e.shiftKey ? 'redo' : 'undo', y: 'redo',
+        b: 'bold', i: 'italic', u: 'underline', k: 'insertLink', f: 'findReplace', z: e.shiftKey ? 'redo' : 'undo', y: 'redo',
         '\\': 'clearFormatting', ',': 'subscript', '.': 'superscript',
       };
       let cmd: string | undefined;
@@ -1427,10 +1428,10 @@ export class Yahe {
       }
       if (cmd && this.shortcutAllowed(cmd)) {
         e.preventDefault();
-        if (cmd === 'insertLink') {
-          const btn = this.toolbarEl.querySelector<HTMLElement>('[data-cmd="insertLink"]');
-          if (btn && this.commandEnabled('insertLink')) {
-            this.toggleDropdown('insertLink', btn);
+        if (cmd === 'insertLink' || cmd === 'findReplace') {
+          const btn = this.toolbarEl.querySelector<HTMLElement>(`[data-cmd="${cmd}"]`);
+          if (btn && this.commandEnabled(cmd)) {
+            this.toggleDropdown(cmd, btn);
           }
         } else {
           this.exec(cmd);

@@ -35,6 +35,7 @@ Every colour and size is a CSS custom property. yahe declares them inside `:wher
 | `--yahe-selected` | Outline of the selected image and highlighted grid cells. |
 | `--yahe-code-bg`, `--yahe-quote-border`, `--yahe-table-border` | Content: code, quotes, tables. |
 | `--yahe-error` | Validation errors and the exceeded counter. |
+| `--yahe-find-match`, `--yahe-find-current` | Highlight of find matches and of the current match (needs the CSS Custom Highlight API). |
 | `--yahe-padding`, `--yahe-min-height` | Padding and minimum height of the content. |
 | `--yahe-btn` | Toolbar button size. |
 | `--yahe-z` | z-index of popups (and the fullscreen editor). |

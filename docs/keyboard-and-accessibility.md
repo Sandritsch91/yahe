@@ -11,6 +11,7 @@ list of command names (`shortcutsEnabled: ['bold', 'italic']`).
 | Ctrl+Shift+S | Strikethrough |
 | Ctrl+, / Ctrl+. | Subscript / superscript |
 | Ctrl+K | Insert or edit a link |
+| Ctrl+F | Find and replace (Enter / Shift+Enter: next / previous match; Escape: back to the content with the match selected) |
 | Ctrl+Shift+7 / Ctrl+Shift+8 | Numbered / bulleted list |
 | Ctrl+\ | Clear formatting |
 | Ctrl+Z | Undo |

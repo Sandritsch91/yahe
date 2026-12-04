@@ -115,5 +115,17 @@ export const en: Language = {
 
     // Status bar
     Words: 'Words',
+
+    // Find and replace
+    'Find and Replace': 'Find and Replace',
+    Find: 'Find',
+    'Replace with': 'Replace with',
+    'Match case': 'Match case',
+    'Whole words': 'Whole words',
+    Previous: 'Previous',
+    Next: 'Next',
+    'Replace all': 'Replace all',
+    'No results': 'No results',
+    Replaced: 'Replaced',
   },
 };
