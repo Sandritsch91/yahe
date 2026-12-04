@@ -112,5 +112,8 @@ export const en: Language = {
     Mathematical: 'Mathematical',
     Currency: 'Currency',
     Arrows: 'Arrows',
+
+    // Status bar
+    Words: 'Words',
   },
 };

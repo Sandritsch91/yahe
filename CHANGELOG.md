@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `---` + Enter horizontal lines, `**bold**`, `*italic*`, `~~strike~~` and `` `code` `` (option
   `markdownShortcuts`), and links for typed URLs and e-mail addresses (option `linkAutoDetect`). Both are on by
   default; Ctrl+Z right after a shortcut brings back the typed text.
+- Word counter: `wordCounterCount` shows the number of words in the status bar (off by default);
+  `editor.wordCounter.count()` / `wordCount()` return it. Uses `Intl.Segmenter`, so Chinese, Japanese and Thai
+  text is counted in words.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security

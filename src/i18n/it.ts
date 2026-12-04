@@ -103,5 +103,6 @@ export const it: Language = {
     Mathematical: 'Matematici',
     Currency: 'Valute',
     Arrows: 'Frecce',
+    Words: 'Parole',
   },
 };

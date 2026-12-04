@@ -675,6 +675,49 @@ describe('character counter', () => {
   });
 });
 
+describe('word counter', () => {
+  const words = (ed: ReturnType<typeof make>): HTMLElement => ed.box.querySelector<HTMLElement>('.yahe-word-counter')!;
+
+  it('counts words across blocks, line breaks and inline markup', () => {
+    const ed = make('<p>one two</p><p>three<br>four <strong>fi</strong>ve</p><ul><li>six</li></ul>');
+    expect(ed.wordCounter.count()).toBe(6);
+    expect(ed.wordCounter.wordCount()).toBe(6);
+    expect(make('').wordCounter.count()).toBe(0);
+    expect(make('<p>it\'s a well-known e-mail, 3.5 times!</p>').wordCounter.count()).toBe(6);
+  });
+
+  it('counts words in scripts written without spaces', () => {
+    // Intl.Segmenter splits Japanese into words; without it the run counts as one.
+    const n = make('<p>私は学生です</p>').wordCounter.count();
+    expect(n).toBeGreaterThanOrEqual(1);
+    if ('Segmenter' in Intl) {
+      expect(n).toBeGreaterThan(1);
+    }
+  });
+
+  it('is hidden by default and shown with wordCounterCount, also live', () => {
+    const ed = make('<p>a b</p>', { charCounterCount: false });
+    const bar = ed.box.querySelector<HTMLElement>('.yahe-statusbar')!;
+    expect(bar.hidden).toBe(true);
+    ed.option('wordCounterCount', true);
+    expect(bar.hidden).toBe(false);
+    expect(words(ed).hidden).toBe(false);
+    expect(ed.box.querySelector<HTMLElement>('.yahe-counter')!.hidden).toBe(true);
+    expect(words(ed).textContent).toBe('Words: 2');
+    ed.option('pluginsDisabled', ['wordCounter']);
+    expect(bar.hidden).toBe(true);
+  });
+
+  it('updates while typing and is translated', () => {
+    const ed = make('<p>a</p>', { wordCounterCount: true, language: 'de' });
+    caret(ed, 'a');
+    type(ed, ' b');
+    ed.updateUi();
+    expect(words(ed).textContent).toBe('Wörter: 2');
+    expect(ed.box.querySelector('.yahe-counter')!.textContent).toBe('3');
+  });
+});
+
 describe('paste', () => {
   it('cleans pasted HTML', () => {
     const ed = make('<p>ab</p>');

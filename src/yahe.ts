@@ -1,5 +1,6 @@
 import {
-  ZWSP, closest, escapeHtml, h, hasContent, isBlock, isElement, isText, isTextBlock, stripEditorStyles,
+  ZWSP, closest, countWords, escapeHtml, h, hasContent, isBlock, isElement, isText, isTextBlock, plainText,
+  stripEditorStyles,
 } from './dom';
 import { cleanZwsp } from './format';
 import { History } from './history';
@@ -129,6 +130,7 @@ export class Yahe {
   private readonly codeArea: HTMLTextAreaElement;
   private readonly statusBar: HTMLElement;
   private readonly counterEl: HTMLElement;
+  private readonly wordCounterEl: HTMLElement;
   private readonly placeholderEl: HTMLElement;
   private readonly handlers = new Map<string, Set<EventHandler>>();
   private readonly cleanups: Array<() => void> = [];
@@ -245,8 +247,9 @@ export class Yahe {
     this.placeholderEl = h('div', { class: 'yahe-placeholder', 'aria-hidden': 'true' }, this.t(this.opts.placeholderText));
     this.el.setAttribute('aria-placeholder', this.t(this.opts.placeholderText));
     this.codeArea = h('textarea', { class: 'yahe-code', spellcheck: 'false', 'aria-label': this.t('Code View'), hidden: true });
+    this.wordCounterEl = h('span', { class: 'yahe-word-counter' });
     this.counterEl = h('span', { class: 'yahe-counter', 'aria-live': 'polite' });
-    this.statusBar = h('div', { class: 'yahe-statusbar' }, this.counterEl);
+    this.statusBar = h('div', { class: 'yahe-statusbar' }, this.wordCounterEl, this.counterEl);
     this.wrapper.append(this.placeholderEl, this.el);
     this.box.append(this.toolbarEl, this.wrapper, this.codeArea, this.statusBar);
     if (this.opts.height) this.wrapper.style.height = `${this.opts.height}px`;
@@ -276,7 +279,7 @@ export class Yahe {
     this.lastHtml = this.html.get();
     this.buildToolbar();
     this.bindEvents();
-    this.statusBar.hidden = !(this.opts.charCounterCount && this.pluginEnabled('charCounter'));
+    this.updateStatusBar();
     this.updateUi();
 
     for (const [name, factory] of Object.entries(Yahe.PLUGINS)) {
@@ -766,6 +769,21 @@ export class Yahe {
     count: (): number => (this.el.textContent ?? '').replace(new RegExp(ZWSP, 'g'), '').length,
   };
 
+  /** Number of words of the content. `wordCount()` is the name Froala uses. */
+  readonly wordCounter = {
+    count: (): number => countWords(plainText(this.el)),
+    wordCount: (): number => this.wordCounter.count(),
+  };
+
+  /** Shows the character and word counters that are switched on, and the status bar if any is. */
+  private updateStatusBar(): void {
+    const chars = !!this.opts.charCounterCount && this.pluginEnabled('charCounter');
+    const words = !!this.opts.wordCounterCount && this.pluginEnabled('wordCounter');
+    this.counterEl.hidden = !chars;
+    this.wordCounterEl.hidden = !words;
+    this.statusBar.hidden = !chars && !words;
+  }
+
   // ---------------------------------------------------------------- edit mode, focus
 
   /** Read-only mode: `editor.edit.off()`, `editor.edit.on()`. */
@@ -972,6 +990,7 @@ export class Yahe {
       case 'pluginsEnabled':
       case 'pluginsDisabled':
         this.buildToolbar();
+        this.updateStatusBar();
         break;
       case 'placeholderText':
         this.placeholderEl.textContent = this.t(String(value));
@@ -1001,7 +1020,8 @@ export class Yahe {
         this.el.setAttribute('spellcheck', value ? 'true' : 'false');
         break;
       case 'charCounterCount':
-        this.statusBar.hidden = !value;
+      case 'wordCounterCount':
+        this.updateStatusBar();
         break;
     }
     this.updateUi();
@@ -1135,6 +1155,9 @@ export class Yahe {
     const max = this.opts.charCounterMax;
     this.counterEl.textContent = max > 0 ? `${count} / ${max}` : String(count);
     this.counterEl.classList.toggle('yahe-counter--over', max > 0 && count > max);
+    if (!this.wordCounterEl.hidden) {
+      this.wordCounterEl.textContent = `${this.t('Words')}: ${this.wordCounter.count()}`;
+    }
     const toolbarDisabled = this.toolbarEl.classList.contains('yahe-toolbar--disabled');
     // Before the user has put the caret into the content, no format is "active".
     const hasSelection = !!this.lastRange || !!getRange(this.el);

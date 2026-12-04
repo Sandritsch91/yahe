@@ -103,5 +103,6 @@ export const fr: Language = {
     Mathematical: 'Mathématiques',
     Currency: 'Devises',
     Arrows: 'Flèches',
+    Words: 'Mots',
   },
 };

@@ -103,5 +103,6 @@ export const de: Language = {
     Mathematical: 'Mathematisch',
     Currency: 'Währungen',
     Arrows: 'Pfeile',
+    Words: 'Wörter',
   },
 };

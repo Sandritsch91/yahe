@@ -76,6 +76,7 @@ Typing is grouped into one undo step until the user pauses for half a second or 
 | `fullscreen.toggle()` / `fullscreen.isActive()` | Fullscreen mode. |
 | `toolbar.show()` / `toolbar.hide()` / `toolbar.enable()` / `toolbar.disable()` | The toolbar. |
 | `charCounter.count()` | Number of characters, as the counter shows it. |
+| `wordCounter.count()` | Number of words (also `wordCounter.wordCount()`, Froala's name). Works whether or not the word counter is shown. |
 | `focus()` | Focuses the content and restores the last selection. |
 | `option(name)` / `option(name, value)` | Reads or changes an option, see [Options](options.md). |
 | `insertImage(src, {alt, width}?)` | Inserts an image at the caret (or replaces the selected image's source). |

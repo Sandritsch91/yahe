@@ -86,6 +86,7 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 |---|---|---|---|
 | `charCounterCount` | `boolean` | `true` | Show the character count in the status bar. **Live.** |
 | `charCounterMax` | `number` | `-1` | Maximum number of characters (`-1`: no limit). Typing and pasting beyond it is blocked and `charCounter.exceeded` fires. |
+| `wordCounterCount` | `boolean` | `false` | Show the number of words in the status bar (plugin `wordCounter`). Words joined by a hyphen count once; text in scripts without spaces (Chinese, Japanese, Thai) is split into words where the browser supports `Intl.Segmenter`. **Live.** |
 
 ## Paragraph format, fonts and colours
 

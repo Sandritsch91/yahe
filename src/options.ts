@@ -102,6 +102,8 @@ export interface YaheOptions {
   charCounterCount: boolean;
   /** Maximum number of characters (-1: no limit). */
   charCounterMax: number;
+  /** Show the number of words in the status bar (plugin `wordCounter`). */
+  wordCounterCount: boolean;
 
   // --- Paragraph format, fonts, colours ---
   /** Entries of the paragraph format dropdown: tag (or `N` for normal) → label. */
@@ -271,6 +273,7 @@ export const DEFAULTS: YaheOptions = {
 
   charCounterCount: true,
   charCounterMax: -1,
+  wordCounterCount: false,
 
   paragraphFormat: {
     N: 'Normal',

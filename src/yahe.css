@@ -273,6 +273,10 @@
   display: none;
 }
 
+.yahe-statusbar {
+  gap: 16px;
+}
+
 .yahe-counter--over {
   color: var(--yahe-error);
   font-weight: 600;

@@ -20,6 +20,7 @@ Check the differences below.
 | `editor.fullscreen.toggle()` / `isActive()` | the same |
 | `editor.toolbar.show()` / `hide()` / `enable()` / `disable()` | the same |
 | `editor.charCounter.count()` | the same |
+| `editor.wordCounter.wordCount()` | the same (also `wordCounter.count()`) |
 | `editor.selection.text()` / `save()` / `restore()` | the same (`save()` returns the saved selection) |
 | `editor.opts.x = y` | `editor.option('x', y)` (applies it) |
 | `FroalaEditor.DEFAULTS` | `Yahe.DEFAULTS` / `Yahe.setDefaults()` |
@@ -34,7 +35,7 @@ Options named as in Froala (check [Options](options.md) for the value types yahe
 `heightMin`, `heightMax`, `width`, `enter`, `language`, `direction`, `pluginsEnabled`, `spellcheck`, `tabIndex`,
 `shortcutsEnabled` (`true`/`false` or a list of commands), `editorClass`, `events`, `htmlAllowedTags`, `htmlAllowedAttrs`, `htmlAllowedStyleProps`, `htmlRemoveTags`,
 `pastePlain`, `pasteDeniedTags`, `pasteDeniedAttrs`, `pasteAllowedStyleProps`, `charCounterCount`,
-`charCounterMax`, `paragraphFormat`, `fontSize`, `fontFamily`, `colorsText`, `colorsBackground`,
+`charCounterMax`, `wordCounterCount` (off by default here; `wordCounterMax` is not supported), `paragraphFormat`, `fontSize`, `fontFamily`, `colorsText`, `colorsBackground`,
 `colorsHEXInput`, `linkAutoPrefix`, `linkStyles`, `linkMultipleStyles`, `linkList`, `linkAlwaysBlank`,
 `linkNoOpener`, `linkNoReferrer`, `linkAlwaysNoFollow`, `imagePaste`, `imageUpload`, `imageUploadURL`,
 `imageUploadParam`, `imageUploadParams`, `imageUploadMethod`, `imageMaxSize`, `imageAllowedTypes`,

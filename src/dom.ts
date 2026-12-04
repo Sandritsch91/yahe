@@ -126,6 +126,67 @@ export function fillEmpty(block: HTMLElement): void {
   }
 }
 
+/**
+ * The text of `root` with a line break between blocks and for each <br> (textContent runs the text of two
+ * paragraphs together). Editor markers (zero-width spaces) are left out.
+ */
+export function plainText(root: Node): string {
+  let out = '';
+  const walk = (node: Node): void => {
+    for (let child = node.firstChild; child; child = child.nextSibling) {
+      if (isText(child)) {
+        out += child.data.replace(new RegExp(ZWSP, 'g'), '');
+      } else if (isElement(child)) {
+        if (child.tagName === 'BR') {
+          out += '\n';
+        } else if (isBlock(child)) {
+          out += '\n';
+          walk(child);
+          out += '\n';
+        } else {
+          walk(child);
+        }
+      }
+    }
+  };
+  walk(root);
+  return out;
+}
+
+type WordSegmenter = { segment(text: string): Iterable<{ segment: string; isWordLike?: boolean }> };
+let segmenter: WordSegmenter | null | undefined;
+
+/**
+ * Number of words in a text. Uses Intl.Segmenter where available, which also counts words in scripts written
+ * without spaces (Chinese, Japanese, Thai); otherwise counts runs of letters and digits.
+ */
+export function countWords(text: string): number {
+  if (segmenter === undefined) {
+    const Segmenter = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: string }) => WordSegmenter }).Segmenter;
+    segmenter = Segmenter ? new Segmenter(undefined, { granularity: 'word' }) : null;
+  }
+  if (segmenter) {
+    // Words joined by a hyphen or an apostrophe ("well-known", "e-mail") count once, as in word processors.
+    let n = 0;
+    let afterWord = false;
+    let joined = false;
+    for (const s of segmenter.segment(text)) {
+      if (s.isWordLike) {
+        if (!joined) {
+          n++;
+        }
+        afterWord = true;
+        joined = false;
+      } else {
+        joined = afterWord && /^[-‐'’]$/.test(s.segment);
+        afterWord = false;
+      }
+    }
+    return n;
+  }
+  return text.match(/[\p{L}\p{N}]+(?:['’\-.][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+}
+
 /** Text nodes of `root` in document order. */
 export function textNodes(root: Node): Text[] {
   const out: Text[] = [];

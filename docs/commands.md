@@ -73,7 +73,8 @@ Unknown names and buttons of disabled plugins are left out. Change the toolbar l
 ## Plugins
 
 Each feature group belongs to a plugin: `paragraphFormat`, `align`, `lists`, `quote`, `fontSize`, `fontFamily`,
-`colors`, `link`, `image`, `table`, `specialCharacters`, `codeView`, `fullscreen`, and `autoformat` (the
+`colors`, `link`, `image`, `table`, `specialCharacters`, `codeView`, `fullscreen`, `charCounter`,
+`wordCounter`, and `autoformat` (the
 [typing shortcuts](keyboard-and-accessibility.md#typing-shortcuts)). Disabling a plugin removes its buttons,
 shortcuts and popups:
 

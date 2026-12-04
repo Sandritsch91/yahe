@@ -103,5 +103,6 @@ export const es: Language = {
     Mathematical: 'Matemáticos',
     Currency: 'Monedas',
     Arrows: 'Flechas',
+    Words: 'Palabras',
   },
 };
