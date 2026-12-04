@@ -53,6 +53,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
+    "size": "node scripts/check-size.mjs",
     "lint": "biome check",
     "lint:fix": "biome check --write"
   },

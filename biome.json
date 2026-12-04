@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**/*.ts", "test/**/*.ts", "e2e/**/*.ts", "*.ts", "*.json", "!package-lock.json"]
+    "includes": ["src/**/*.ts", "test/**/*.ts", "e2e/**/*.ts", "scripts/**/*.mjs", "*.ts", "*.json", "!package-lock.json"]
   },
   "formatter": {
     "enabled": true,
