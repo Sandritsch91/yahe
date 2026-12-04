@@ -14,6 +14,7 @@ const editor = new Yahe('#editor', options);
 | `html.set(html)` | Replaces the content. The HTML is sanitized. Records an undo step and fires `html.set`. |
 | `html.insert(html, clean = true)` | Inserts HTML at the caret, replacing the selection. Sanitized unless `clean` is `false`; only pass `false` for HTML you built yourself. |
 | `html.getSelected()` | The selected content as HTML. |
+| `markdown.get()` | The content as Markdown, see `toMarkdown()` below. |
 
 ### Selection: `editor.selection`
 
@@ -117,7 +118,7 @@ Typing is grouped into one undo step until the user pauses for half a second or 
 ```js
 import {
   Yahe, DEFAULTS, sanitize, isSafeUrl, cleanOfficeHtml, insertLink, removeLink, insertTable, normalizeUrl,
-  findMatches, replaceRange, clearDraft, readDraft, videoEmbedUrl,
+  findMatches, replaceRange, clearDraft, readDraft, videoEmbedUrl, toMarkdown,
 } from '@sandritsch91/yahe';
 ```
 
@@ -134,6 +135,7 @@ import {
 | `replaceRange(range, text)` | Replaces the text of a range (e.g. a match), keeping the formatting where it starts. Wrap changes in `editor.undo.saveStep()` / `editor.contentChanged()`. |
 | `clearDraft(editor)` | Removes the autosaved draft of an editor (`autosaveKey`), e.g. after your code saved the content. |
 | `readDraft(editor)` | The autosaved draft, `{html, time}`, or `null`. |
+| `toMarkdown(html)` | Converts HTML to Markdown: CommonMark with GitHub's tables and strikethrough. Headings, paragraphs, line breaks, bold, italic, strikethrough, inline code, links, images, lists, quotes, code blocks, horizontal lines and tables convert; underline, sub- and superscript stay as inline HTML; colours, fonts, alignment and merged cells are dropped (a merged cell becomes a cell followed by empty ones). Captions become an italic line below the image, videos a link. Text that would read as Markdown is escaped. |
 | `videoEmbedUrl(url, providers)` | The canonical embed URL for a YouTube/Vimeo page or embed URL (`providers`: e.g. `['youtube', 'vimeo']`), or `null`. |
 
 Types: `YaheOptions`, `Language`, `EventHandler`, `CommandDefinition`, `PluginFactory`, `LinkData`,

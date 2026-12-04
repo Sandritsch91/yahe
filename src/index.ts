@@ -9,6 +9,7 @@ export { Yahe } from './yahe';
 export type { CommandDefinition, PluginFactory } from './yahe';
 export type { EnterMode, EventHandler, Language, LinkListItem, ToolbarButtons, YaheOptions } from './options';
 export { DEFAULTS } from './options';
+export { toMarkdown } from './markdown';
 export { sanitize, isSafeUrl, cleanOfficeHtml, videoEmbedUrl } from './sanitize';
 export type { SanitizeOptions } from './sanitize';
 export { insertTable } from './commands';

@@ -20,6 +20,7 @@ describe('package structure', () => {
       'removeLink',
       'replaceRange',
       'sanitize',
+      'toMarkdown',
       'videoEmbedUrl',
     ]);
     expect(Object.keys(i18n).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'ja', 'languages', 'nl', 'pl', 'pt', 'zh']);

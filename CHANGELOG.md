@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Table columns can be resized by dragging the border between two columns (option `tableResize`).
 - Images and videos can be moved by dragging them (options `imageMove`, `videoMove`; events `image.moved`,
   `video.moved`). A captioned image moves with its figure, a video with its paragraph.
+- Markdown output: `editor.markdown.get()` and the named export `toMarkdown(html)` (CommonMark with GitHub's tables
+  and strikethrough).
 - Works on pages that enforce Trusted Types: the editor writes HTML through its own policy, `yahe`, which the
   page allows with `trusted-types yahe`. See [Security](docs/security.md#content-security-policy-and-trusted-types)
   for the Content Security Policy the editor needs.

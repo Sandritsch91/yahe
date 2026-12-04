@@ -29,6 +29,7 @@ import {
   setRange,
 } from './selection';
 import { beautify } from './beautify';
+import { toMarkdown } from './markdown';
 import { imageError, uploadImages } from './image-upload';
 import { figureDelete, insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
 import { moveToCell } from './table';
@@ -512,6 +513,11 @@ export class Yahe {
       div.appendChild(range.cloneContents());
       return div.innerHTML;
     },
+  };
+
+  /** The content as Markdown (CommonMark with GitHub's tables and strikethrough), see toMarkdown(). */
+  readonly markdown = {
+    get: (): string => toMarkdown(this.getHtml()),
   };
 
   /** @internal Inserts (already sanitized) HTML at the current range. */
