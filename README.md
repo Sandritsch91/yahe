@@ -7,6 +7,8 @@ A dependency-free WYSIWYG HTML editor written in TypeScript, with an API modelle
 [Froala Editor](https://froala.com/wysiwyg-editor/)'s: `editor.html.get()`, `editor.events.on()`,
 `toolbarButtons`, `pluginsEnabled` and so on. yahe is an independent project and has no connection with Froala.
 
+**[Try the demo](https://sandritsch91.github.io/yahe/)**
+
 - Formatting, headings, lists, quotes, alignment, indentation, colours, fonts
 - Links with styles and predefined lists; images with upload, paste, drop, alignment, captions and resizing
 - YouTube and Vimeo videos, from a link or embed code
@@ -126,6 +128,7 @@ Current versions of Chrome, Edge, Firefox and Safari.
 ```bash
 npm install
 npm run dev      # demo page at http://localhost:5173 (also /demo/bootstrap5.html)
+npm run build:pages      # the demo site in site/, as published on GitHub Pages
 npm test
 npm run test:coverage
 npm run lint     # Biome: lint and formatting (npm run lint:fix applies the fixes)

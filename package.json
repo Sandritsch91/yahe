@@ -51,6 +51,7 @@
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
     "size": "node scripts/check-size.mjs",
+    "build:pages": "npm run build && vite build --mode pages && node scripts/pages.mjs",
     "check:build": "node scripts/check-build.mjs",
     "lint": "biome check",
     "lint:fix": "biome check --write"

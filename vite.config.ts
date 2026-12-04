@@ -41,9 +41,18 @@ const builds: Record<string, UserConfig['build']> = {
       fileName: () => 'yahe-i18n.umd.js',
     },
   },
+  // vite build --mode pages: the demo pages as a static site in site/ (GitHub Pages, see .github/workflows/pages.yml).
+  pages: {
+    outDir: 'site',
+    rollupOptions: {
+      input: { index: 'index.html', bootstrap5: 'demo/bootstrap5.html' },
+    },
+  },
 };
 
 export default defineConfig(({ mode }) => ({
+  // The demo site works under any path (https://<user>.github.io/yahe/).
+  base: mode === 'pages' ? './' : '/',
   build: builds[mode] ?? builds.production,
   test: {
     environment: 'jsdom',
