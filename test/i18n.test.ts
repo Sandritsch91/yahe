@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { Yahe } from '../src/index';
 import { en, languages } from '../src/i18n/index';
 
@@ -19,7 +19,10 @@ describe('languages', () => {
   });
 
   it('every UI string used by the source is in the English list', () => {
-    const src = ['yahe.ts', 'commands.ts', 'options.ts', 'find.ts', 'autoformat.ts', 'autosave.ts', 'video.ts']
+    // Every source file except the languages, so strings stay checked when code moves between files.
+    const src = readdirSync('src', { recursive: true, encoding: 'utf8' })
+      .map((f) => f.replace(/\\/g, '/'))
+      .filter((f) => f.endsWith('.ts') && !f.startsWith('i18n/'))
       .map((f) => readFileSync(`src/${f}`, 'utf8'))
       .join('\n');
     const used = new Set<string>();
