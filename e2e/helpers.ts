@@ -93,11 +93,10 @@ export async function paste(page: Page, data: Record<string, string>): Promise<v
     for (const [type, value] of Object.entries(items)) {
       transfer.setData(type, value);
     }
-    const event = new ClipboardEvent('paste', { clipboardData: transfer, bubbles: true, cancelable: true });
-    // Some engines ignore clipboardData in the constructor.
-    if (!event.clipboardData) {
-      Object.defineProperty(event, 'clipboardData', { value: transfer });
-    }
+    // Not `new ClipboardEvent('paste', { clipboardData })`: Firefox gives a script-made paste event an empty
+    // clipboardData, so the page's own (readable) DataTransfer is put on the event directly.
+    const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'clipboardData', { value: transfer });
     window.editor.el.dispatchEvent(event);
   }, data);
 }
