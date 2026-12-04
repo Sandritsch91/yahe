@@ -152,3 +152,22 @@ describe('setStyleAttribute', () => {
     expect(el.style.getPropertyPriority('width')).toBe('important');
   });
 });
+
+describe('importHtml', () => {
+  it('sets the styles again when the import empties style attributes (Firefox under a strict CSP)', async () => {
+    const { importHtml } = await import('../src/sanitize');
+    const importNode = document.importNode.bind(document);
+    const spy = vi.spyOn(document, 'importNode').mockImplementation((node, deep) => {
+      const copy = importNode(node, deep) as Element;
+      for (const el of [copy, ...Array.from(copy.querySelectorAll?.('[style]') ?? [])]) {
+        if (el.hasAttribute?.('style')) el.setAttribute('style', '');
+      }
+      return copy;
+    });
+    const [p, text] = importHtml(document, '<p style="text-align: center">a <b style="color: red">b</b></p>x');
+    spy.mockRestore();
+    expect((p as HTMLElement).style.textAlign).toBe('center');
+    expect((p as HTMLElement).querySelector('b')!.style.color).toBe('red');
+    expect(text.textContent).toBe('x');
+  });
+});

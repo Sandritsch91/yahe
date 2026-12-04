@@ -454,8 +454,8 @@ export function unmarkedHtml(root: HTMLElement): string {
 }
 
 /**
- * Sets CSS declarations through the CSSOM, one property at a time. A page whose Content Security Policy forbids
- * style attributes makes Firefox block `setAttribute('style')` and `cssText`, but not `setProperty`.
+ * Sets CSS declarations through the CSSOM, one property at a time, which a Content Security Policy that forbids
+ * style attributes allows.
  */
 export function applyCss(style: CSSStyleDeclaration, css: string): void {
   for (const declaration of css.split(';')) {
@@ -473,7 +473,7 @@ export function applyCss(style: CSSStyleDeclaration, css: string): void {
 
 /**
  * Sets a style attribute, but only if it changes. Where the page's Content Security Policy makes the browser
- * block the write (Firefox, also in an inert document), the style is set through the CSSOM instead.
+ * block the write (Firefox empties the attribute), the style is set through the CSSOM instead.
  */
 export function setStyleAttribute(el: Element, css: string): void {
   if (el.getAttribute('style') === css) return;

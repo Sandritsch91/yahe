@@ -55,22 +55,29 @@ export function parseHtml(html: string): HTMLElement {
 /**
  * Parses HTML into nodes of `doc`, keeping the styles of the content visible on a page whose Content Security
  * Policy forbids style attributes in markup. The HTML is parsed in an inert document and the nodes are imported,
- * which Chromium and Safari accept; where the policy blocked a style anyway (Firefox applies it to the inert
- * document too), the style is set again through the CSSOM, which the policy allows
- * (property by property: Firefox also blocks assigning `cssText`).
+ * which Chromium and Safari accept. Firefox blocks the styles when the nodes are imported and empties their style
+ * attributes; there the styles are set again through the CSSOM, which the policy allows.
  */
 export function importHtml(doc: Document, html: string): Node[] {
-  const nodes = Array.from(parseHtml(html).childNodes, (node) => doc.importNode(node, true));
-  for (const node of nodes) {
-    if (node.nodeType !== Node.ELEMENT_NODE) continue;
-    const el = node as Element;
-    for (const styled of [el, ...Array.from(el.querySelectorAll('[style]'))]) {
-      const css = styled.getAttribute('style');
-      const style = (styled as HTMLElement).style;
+  const source = Array.from(parseHtml(html).childNodes);
+  const styled = (node: Node): Element[] =>
+    node.nodeType === Node.ELEMENT_NODE
+      ? [node as Element, ...Array.from((node as Element).querySelectorAll('[style]'))].filter((el) =>
+          el.hasAttribute('style'),
+        )
+      : [];
+  return source.map((node) => {
+    const copy = doc.importNode(node, true);
+    // The CSS is read from the parsed node: Firefox empties the attribute of the imported one.
+    const from = styled(node);
+    const to = styled(copy);
+    for (const [i, el] of to.entries()) {
+      const css = from[i]?.getAttribute('style');
+      const style = (el as HTMLElement).style;
       if (css?.trim() && style && !style.length) applyCss(style, css);
     }
-  }
-  return nodes;
+    return copy;
+  });
 }
 
 /** Replaces the content of `el` with `html` (see importHtml). */
