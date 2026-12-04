@@ -27,6 +27,8 @@ test('the inline toolbar appears above a mouse selection and formats it', async 
 test('near the top of the window it goes below the selection', async ({ page }) => {
   const editor = await setup(page, '<p>hello world</p>', { toolbarInline: true });
   await editor.getByText('hello world').dblclick({ position: { x: 60, y: 5 } });
+  // The toolbar appears after the selection settles: wait for it before measuring.
+  await expect(page.locator('.yahe-toolbar')).toBeVisible();
   const bar = (await page.locator('.yahe-toolbar').boundingBox())!;
   const line = (await editor.getByText('hello world').boundingBox())!;
   expect(bar.y).toBeGreaterThanOrEqual(line.y + line.height - 1);
