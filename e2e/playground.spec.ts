@@ -1,0 +1,43 @@
+import { expect, test } from '@playwright/test';
+
+// The options playground (demo/playground.html): options from docs/options.md, a live editor and the
+// configuration to copy, kept in the URL.
+test('options rebuild the editor, show up in the configuration and in the URL', async ({ page }) => {
+  await page.goto('/demo/playground.html');
+  const editor = page.locator('.yahe');
+  await expect(editor).toBeVisible();
+  await expect(page.locator('#config')).toHaveText("new Yahe('#editor', {});");
+
+  await page.getByRole('searchbox', { name: 'Search options' }).fill('toolbar bottom');
+  await expect(page.locator('.option:not([hidden])')).toHaveCount(1);
+  await page.getByLabel(/^toolbarBottom/).check();
+  await expect(editor).toHaveClass(/yahe--toolbar-bottom/);
+
+  await page.getByRole('searchbox', { name: 'Search options' }).fill('');
+  // The content survives the rebuild.
+  await page.locator('[contenteditable="true"] li').first().fill('Edited');
+  await page.getByLabel(/^language/).selectOption('de');
+  await expect(page.getByRole('toolbar', { name: 'Editor-Werkzeugleiste' })).toBeVisible();
+  await expect(page.locator('[contenteditable="true"] li').first()).toHaveText('Edited');
+
+  await expect(page.locator('#config')).toHaveText(
+    'new Yahe(\'#editor\', {\n  toolbarBottom: true,\n  language: "de"\n});',
+  );
+  await page.reload();
+  await expect(page.getByLabel(/^toolbarBottom/)).toBeChecked();
+  await expect(page.getByRole('toolbar', { name: 'Editor-Werkzeugleiste' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Reset all' }).click();
+  await expect(page.locator('#config')).toHaveText("new Yahe('#editor', {});");
+  expect(new URL(page.url()).hash).toBe('');
+});
+
+test('a JSON option is checked before it is used', async ({ page }) => {
+  await page.goto('/demo/playground.html');
+  const field = page.getByLabel(/^pasteDeniedTags/);
+  await field.fill('["img"');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await field.fill('["img"]');
+  await expect(field).not.toHaveAttribute('aria-invalid');
+  await expect(page.locator('#config')).toContainText('pasteDeniedTags');
+});

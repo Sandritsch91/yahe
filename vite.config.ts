@@ -45,7 +45,7 @@ const builds: Record<string, UserConfig['build']> = {
   pages: {
     outDir: 'site',
     rollupOptions: {
-      input: { index: 'index.html', bootstrap5: 'demo/bootstrap5.html' },
+      input: { index: 'index.html', bootstrap5: 'demo/bootstrap5.html', playground: 'demo/playground.html' },
     },
   },
 };

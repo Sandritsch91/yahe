@@ -7,4 +7,4 @@ for (const file of ['yahe.css', 'yahe.umd.js', 'yahe-i18n.umd.js']) {
   copyFileSync(`dist/${file}`, `site/dist/${file}`);
 }
 copyFileSync('demo/umd.html', 'site/demo/umd.html');
-console.log('✓ site/: index.html, demo/bootstrap5.html, demo/umd.html');
+console.log('✓ site/: index.html, demo/bootstrap5.html, demo/playground.html, demo/umd.html');
