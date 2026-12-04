@@ -80,6 +80,7 @@ editor.events.on('paste.afterCleanup', (html) => html.replace(/<h1>/g, '<h2>').r
 | `image.beforeUpload` | `File[]` | **cancel**: before a file is uploaded (or embedded). Called once per file. |
 | `image.uploaded` | `responseText, json` | The server answered an upload. |
 | `image.inserted` | `HTMLImageElement` | An image was inserted. |
+| `image.moved` | `HTMLImageElement` | An image was moved by dragging it (`imageMove`). |
 | `image.replaced` | `HTMLImageElement` | The source of the selected image was replaced. |
 | `image.removed` | `HTMLImageElement` | An image was removed with the image bar. |
 | `image.selected` / `image.deselected` | `HTMLImageElement` | An image was clicked / lost the selection. |
@@ -104,6 +105,7 @@ Error codes of `image.error`:
 |---|---|---|
 | `video.inserted` | `HTMLIFrameElement` | A video was inserted with `insertVideo`. |
 | `video.removed` | `HTMLIFrameElement` | A video was removed with the video bar or Backspace/Delete. |
+| `video.moved` | `HTMLIFrameElement` | A video was moved by dragging it (`videoMove`). |
 
 ## Tables
 

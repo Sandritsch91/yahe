@@ -58,7 +58,8 @@ user's convenience only.
 
 Clicking an image selects it and shows the image bar: replace, align (left/right float, centered block, none),
 caption, alternative text, width, remove. Drag the handle at the bottom-right corner to resize; Delete or Backspace
-removes a selected image.
+removes a selected image. Drag an image to move it (`imageMove`): an image in text goes where the caret line
+shows, a captioned image moves with its figure between blocks.
 
 ### Captions
 
@@ -87,7 +88,7 @@ of its own. YouTube videos are embedded from `youtube-nocookie.com`, which sets 
 
 While editing, a video does not play: a click selects it and shows the video bar (align left/right/center,
 remove) and a resize handle at the bottom-right corner (`videoResize`), which keeps the aspect ratio and writes the
-new size to the `width` and `height` attributes. Backspace or Delete removes a selected video. In read-only mode the
+new size to the `width` and `height` attributes. Drag a selected video to move it between blocks (`videoMove`). Backspace or Delete removes a selected video. In read-only mode the
 videos play.
 
 Only providers in `videoAllowedProviders` are accepted, and their iframes are rebuilt by the sanitizer, see

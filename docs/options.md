@@ -131,12 +131,14 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 | `imageAllowedTypes` | `string[]` | `['jpeg', 'jpg', 'png', 'gif', 'webp']` | Allowed types (MIME subtype or extension). |
 | `imageDefaultWidth` | `string \| number` | `''` | Width of inserted images: a CSS length, a number of px, or `''` for the natural size. |
 | `imageResize` | `boolean` | `true` | Show a resize handle on the selected image. |
+| `imageMove` | `boolean` | `true` | Move images by dragging them with the mouse or a pen. A captioned image moves with its `<figure>`. `false` leaves dragging to the browser. |
 
 ## Videos
 
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `videoAllowedProviders` | `string[]` | `['youtube', 'vimeo']` | Providers whose embeds (`<iframe>`) are kept and can be inserted with `insertVideo` (plugin `video`). Every other iframe is removed; `[]` removes all, and so does leaving `iframe` out of `htmlAllowedTags` (or adding it to `pasteDeniedTags`, for pastes). See [Security](security.md). |
+| `videoMove` | `boolean` | `true` | Move the selected video by dragging it with the mouse or a pen, together with the paragraph it stands in. |
 | `videoResize` | `boolean` | `true` | Show a resize handle on the selected video. It changes the video's `width` and `height` attributes and keeps its aspect ratio. |
 
 ## Tables

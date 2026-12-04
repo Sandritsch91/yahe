@@ -61,6 +61,7 @@
     "contextBars",
     "imageResize",
     "tableResize",
+    "mediaMove",
     "autoformat",
     "autosave",
     "inlineToolbar"

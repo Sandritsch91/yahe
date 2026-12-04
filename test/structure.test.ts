@@ -44,6 +44,7 @@ describe('package structure', () => {
     ['commands/context-bars', () => import('../src/commands/context-bars'), ['contextBars'], 1],
     ['commands/media-resize', () => import('../src/commands/media-resize'), ['imageResize'], 0],
     ['commands/table-resize', () => import('../src/commands/table-resize'), ['tableResize'], 0],
+    ['commands/media-move', () => import('../src/commands/media-move'), ['mediaMove'], 0],
     ['autoformat', () => import('../src/autoformat'), ['autoformat'], 0],
     ['find', () => import('../src/find'), [], 1],
     ['autosave', () => import('../src/autosave'), ['autosave'], 0],

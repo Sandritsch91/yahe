@@ -870,6 +870,31 @@
   display: none;
 }
 
+/* Where a dragged image or video will go (plugin mediaMove): a caret line, or a line between blocks. */
+.yahe-drop-marker {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--yahe-accent);
+}
+
+.yahe-drop-marker--caret {
+  width: 2px;
+}
+
+.yahe-drop-marker--block {
+  height: 2px;
+}
+
+.yahe-drop-marker[hidden] {
+  display: none;
+}
+
+.yahe--moving,
+.yahe--moving * {
+  cursor: grabbing !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .yahe-btn,
   .yahe-menu-item,

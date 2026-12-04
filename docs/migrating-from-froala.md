@@ -39,8 +39,8 @@ Options named as in Froala (check [Options](options.md) for the value types yahe
 `colorsHEXInput`, `linkAutoPrefix`, `linkStyles`, `linkMultipleStyles`, `linkList`, `linkAlwaysBlank`,
 `linkNoOpener`, `linkNoReferrer`, `linkAlwaysNoFollow`, `imagePaste`, `imageUpload`, `imageUploadURL`,
 `imageUploadParam`, `imageUploadParams`, `imageUploadMethod`, `imageMaxSize`, `imageAllowedTypes`,
-`imageDefaultWidth` (a number of px or a CSS length), `imageResize`, `videoResize`, `tableInsertMaxSize`,
-`tableResize`, `tableStyles`, `tableMultipleStyles`, `tableCellStyles`, `tableEditButtons`.
+`imageDefaultWidth` (a number of px or a CSS length), `imageResize`, `imageMove`, `videoResize`, `videoMove`,
+`tableInsertMaxSize`, `tableResize`, `tableStyles`, `tableMultipleStyles`, `tableCellStyles`, `tableEditButtons`.
 
 Options of yahe's own: `tabIndent`, `codeBeautifier` (a switch; Froala configures its beautifier with
 `codeBeautifierOptions`), `theme`, `undoLimit`, `indentStep`, `tableDefaultWidth`, `htmlAllowedSchemes`,

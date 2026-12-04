@@ -182,10 +182,14 @@ export interface YaheOptions {
   videoAllowedProviders: string[];
   /** Show a resize handle on a selected video. */
   videoResize: boolean;
+  /** Move videos by dragging them. */
+  videoMove: boolean;
   /** Default width of inserted images: a CSS length, a number of px (as in Froala), or `''` for the natural size. */
   imageDefaultWidth: string | number;
   /** Show a resize handle on a selected image. */
   imageResize: boolean;
+  /** Move images by dragging them. */
+  imageMove: boolean;
 
   // --- Tables ---
   /** Largest table offered by the insert grid (columns × rows). */
@@ -535,8 +539,10 @@ export const DEFAULTS: YaheOptions = {
   imageAllowedTypes: ['jpeg', 'jpg', 'png', 'gif', 'webp'],
   videoAllowedProviders: ['youtube', 'vimeo'],
   videoResize: true,
+  videoMove: true,
   imageDefaultWidth: '',
   imageResize: true,
+  imageMove: true,
 
   tableInsertMaxSize: 10,
   tableStyles: {},
