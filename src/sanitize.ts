@@ -3,6 +3,7 @@
  * tree with allowlists for tags, attributes, CSS properties and URL schemes. Used for every way HTML gets
  * into the editor: initial content, html.set(), html.insert(), paste, drop and the code view.
  */
+import { setStyleAttribute } from './dom';
 import { trustedHtml } from './trusted';
 
 export interface SanitizeOptions {
@@ -231,7 +232,7 @@ export function videoFrame(
   frame.setAttribute('loading', 'lazy');
   const style = sanitizeStyle(from?.getAttribute('style') ?? '', allowedStyleProps);
   if (style) {
-    frame.setAttribute('style', style);
+    setStyleAttribute(frame, style);
   }
   return frame;
 }
@@ -277,7 +278,7 @@ function cleanElement(el: Element, opts: SanitizeOptions): void {
     } else if (name === 'style') {
       const style = sanitizeStyle(attr.value, opts.allowedStyleProps);
       if (style) {
-        el.setAttribute('style', style);
+        setStyleAttribute(el, style);
       } else {
         el.removeAttribute('style');
       }
@@ -371,7 +372,7 @@ export function cleanOfficeHtml(html: string): string {
       .filter((d) => d.trim() && !/^\s*mso-/i.test(d))
       .join(';');
     if (style.trim()) {
-      el.setAttribute('style', style);
+      setStyleAttribute(el, style);
     } else {
       el.removeAttribute('style');
     }

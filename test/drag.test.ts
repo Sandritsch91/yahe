@@ -80,7 +80,7 @@ describe('table column resizing', () => {
 });
 
 describe('moving images and videos', () => {
-  const doc = document as Document & { caretPositionFromPoint?: unknown };
+  const doc = document as unknown as { caretPositionFromPoint?: unknown };
   let caretAt: { offsetNode: Node; offset: number } | null = null;
 
   beforeEach(() => {
@@ -89,7 +89,7 @@ describe('moving images and videos', () => {
   });
   afterEach(() => {
     delete doc.caretPositionFromPoint;
-    delete (Range.prototype as Partial<Range>).getClientRects;
+    delete (Range.prototype as { getClientRects?: unknown }).getClientRects;
   });
 
   async function drag(ed: ReturnType<typeof make>, from: Element, x: number, y: number): Promise<void> {

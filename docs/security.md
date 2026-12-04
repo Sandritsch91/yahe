@@ -73,7 +73,8 @@ style-src 'self'
 - `frame-src` is only needed for video embeds (`videoAllowedProviders`).
 - No `'unsafe-inline'` is needed for styles. The `style` attributes of the content (colours, font sizes, image
   widths, alignment) still show while editing: yahe parses HTML in an inert document, moves the nodes into the
-  editor, and sets a style the policy blocked again through the CSSOM, which the policy allows. Browsers may still
+  editor, and sets a style the policy blocked again through the CSSOM, which the policy allows (Firefox applies the
+  policy to the inert document too, and to the sanitizer's own style writes). Browsers may still
   log a CSP message for such attributes (Safari: "Refused to apply a stylesheet"); the styles do show.
 
 **Trusted Types.** On a page that enforces Trusted Types (`require-trusted-types-for 'script'`), yahe writes HTML

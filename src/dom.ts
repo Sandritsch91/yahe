@@ -141,7 +141,7 @@ export function stripEditorStyles(root: HTMLElement): void {
       .join(';')
       .trim();
     if (style) {
-      el.setAttribute('style', style);
+      setStyleAttribute(el, style);
     } else {
       el.removeAttribute('style');
     }
@@ -451,4 +451,16 @@ export function unmarkedHtml(root: HTMLElement): string {
   const clone = root.cloneNode(true) as HTMLElement;
   removeSelectionMarks(clone);
   return clone.innerHTML;
+}
+
+/**
+ * Sets a style attribute, but only if it changes. A page whose Content Security Policy forbids style attributes
+ * makes Firefox empty the attribute on `setAttribute` (also in an inert document); the CSSOM is allowed, so the
+ * style is then set through it.
+ */
+export function setStyleAttribute(el: Element, css: string): void {
+  if (el.getAttribute('style') === css) return;
+  el.setAttribute('style', css);
+  const style = (el as HTMLElement).style;
+  if (el.getAttribute('style') !== css && style) style.cssText = css;
 }

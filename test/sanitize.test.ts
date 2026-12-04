@@ -134,3 +134,20 @@ describe('cleanOfficeHtml', () => {
     expect(out).not.toMatch(/font-weight|font-style/);
   });
 });
+
+describe('setStyleAttribute', () => {
+  it('leaves an unchanged style alone, and falls back to the CSSOM when the attribute write is blocked', async () => {
+    const { setStyleAttribute } = await import('../src/dom');
+    const el = document.createElement('span');
+    el.setAttribute('style', 'color: red');
+    const spy = vi.spyOn(el, 'setAttribute');
+    setStyleAttribute(el, 'color: red');
+    expect(spy).not.toHaveBeenCalled();
+    // Firefox under a policy that forbids style attributes: the write leaves the attribute empty.
+    spy.mockImplementation(function (this: Element) {
+      Element.prototype.setAttribute.call(this, 'style', '');
+    });
+    setStyleAttribute(el, 'color: blue');
+    expect(el.style.color).toBe('blue');
+  });
+});
