@@ -780,9 +780,15 @@ Yahe.registerCommand('imageAlign', {
   },
 });
 
+/** The image, or the link around it when the link holds nothing else: what goes into a <figure>. */
+function imageUnit(img: HTMLImageElement): HTMLElement {
+  const parent = img.parentElement;
+  return parent?.tagName === 'A' && !Array.from(parent.childNodes).some((n) => n !== img && hasContent(n)) ? parent : img;
+}
+
 /** The <figure> of a captioned image. */
 function figureOf(img: HTMLImageElement): HTMLElement | null {
-  const parent = img.parentElement;
+  const parent = imageUnit(img).parentElement;
   return parent?.tagName === 'FIGURE' && parent.querySelector(':scope > figcaption') ? parent : null;
 }
 
@@ -822,30 +828,31 @@ function addCaption(editor: Yahe, img: HTMLImageElement): void {
   const doc = editor.el.ownerDocument;
   const caption = doc.createElement('figcaption');
   caption.appendChild(doc.createElement('br'));
-  if (img.parentElement?.tagName === 'FIGURE') {
+  const unit = imageUnit(img);
+  if (unit.parentElement?.tagName === 'FIGURE') {
     // A <figure> without a caption (pasted, or from html.set) only needs the caption.
-    img.parentElement.appendChild(caption);
+    unit.parentElement.appendChild(caption);
     editor.deselectImage();
     caretInto(caption);
     return;
   }
   const figure = doc.createElement('figure');
-  const block = closest(img, editor.el, (el) => isElement(el) && CAPTION_BLOCKS.has(el.tagName));
+  const block = closest(unit, editor.el, (el) => isElement(el) && CAPTION_BLOCKS.has(el.tagName));
   const alignment = alignmentOf(img);
-  if (block && block.parentElement && !Array.from(block.childNodes).some((n) => n !== img && hasContent(n))) {
+  if (block && block.parentElement && !Array.from(block.childNodes).some((n) => n !== unit && hasContent(n))) {
     // The image is alone in its paragraph: the figure takes the paragraph's place.
     block.replaceWith(figure);
   } else if (block && block.parentElement) {
     // Text around the image stays in the paragraph; the figure follows it.
     block.after(figure);
-    img.remove();
+    unit.remove();
     fillEmpty(block);
   } else {
     // In a list item, a table cell or directly in the content (enter mode br): the figure stays in place.
-    img.replaceWith(figure);
+    unit.replaceWith(figure);
   }
   setAlignment(img, '');
-  figure.append(img, caption);
+  figure.append(unit, caption);
   setAlignment(figure, alignment);
   editor.deselectImage();
   caretInto(caption);
@@ -855,10 +862,11 @@ function addCaption(editor: Yahe, img: HTMLImageElement): void {
 function removeCaption(editor: Yahe, figure: HTMLElement, img: HTMLImageElement): void {
   const alignment = alignmentOf(figure);
   const mode = editor.opts.enter;
-  let target: HTMLElement | HTMLImageElement = img;
+  const unit = imageUnit(img);
+  let target = unit;
   if (mode !== 'br' && !closest(figure, editor.el, (el) => ['LI', 'TD', 'TH'].includes(el.tagName))) {
     target = editor.el.ownerDocument.createElement(mode);
-    target.appendChild(img);
+    target.appendChild(unit);
   }
   figure.replaceWith(target);
   setAlignment(img, alignment);

@@ -39,6 +39,28 @@ describe('image captions', () => {
     expect(ed.el.querySelectorAll('figure')[1].innerHTML).toBe('<img src="/y.png" alt=""><figcaption><br></figcaption>');
   });
 
+  it('keeps the link around a linked image', () => {
+    const ed = make('<p><a href="/a"><img src="/x.png" alt=""></a></p>');
+    const img = ed.el.querySelector('img')!;
+    ed.selectImage(img);
+    ed.commands.exec('imageCaption');
+    expect(ed.html.get()).toBe('<figure><a href="/a"><img src="/x.png" alt=""></a><figcaption><br></figcaption></figure>');
+    ed.selectImage(img);
+    expect(ed.commands.isActive('imageCaption')).toBe(true);
+    ed.commands.exec('imageCaption');
+    expect(ed.html.get()).toBe('<p><a href="/a"><img src="/x.png" alt=""></a></p>');
+  });
+
+  it('leaves block commands and markdown shortcuts alone in a caption', () => {
+    const ed = make('<figure><img src="/x.png" alt=""><figcaption><br></figcaption></figure>');
+    caretIn(ed.el.querySelector('figcaption')!);
+    for (const [cmd, v] of [['paragraphFormat', 'H2'], ['formatUL'], ['quote']]) {
+      ed.commands.exec(cmd, v);
+    }
+    type(ed, '# x');
+    expect(ed.html.get()).toBe('<figure><img src="/x.png" alt=""><figcaption># x</figcaption></figure>');
+  });
+
   it('removes the caption again, keeping the alignment', () => {
     const ed = make('<figure style="float: right; margin: 0px 0px 1em 1em;"><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');
     const img = ed.el.querySelector('img')!;
