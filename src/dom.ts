@@ -76,6 +76,29 @@ export function unwrap(el: Element): void {
   parent.removeChild(el);
 }
 
+/**
+ * Removes inline styles copied from the editor's own CSS. When WebKit joins blocks (Backspace/Delete at a block
+ * boundary, typing over a selection across blocks) it keeps their look by wrapping the moved text in
+ * `<span style="font-family: var(--yahe-content-font); ...">`. Spans left without attributes are unwrapped.
+ */
+export function stripEditorStyles(root: HTMLElement): void {
+  for (const el of Array.from(root.querySelectorAll<HTMLElement>('[style*="--yahe-"]'))) {
+    const style = (el.getAttribute('style') ?? '')
+      .split(';')
+      .filter((d) => d.trim() && !d.includes('--yahe-'))
+      .join(';')
+      .trim();
+    if (style) {
+      el.setAttribute('style', style);
+    } else {
+      el.removeAttribute('style');
+    }
+    if (el.tagName === 'SPAN' && !el.attributes.length) {
+      unwrap(el);
+    }
+  }
+}
+
 /** Wraps `node` in `wrapper` (which takes its place). */
 export function wrap(node: Node, wrapper: HTMLElement): HTMLElement {
   node.parentNode!.insertBefore(wrapper, node);

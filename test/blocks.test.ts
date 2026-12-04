@@ -307,6 +307,24 @@ describe('Enter', () => {
     expect(ed.html.get()).toBe('<p>にほ</p>');
   });
 
+  it('removes the editor styles WebKit copies onto joined text', () => {
+    const ed = make('<p>ab</p>');
+    ed.el.firstElementChild!.insertAdjacentHTML('beforeend', '<span style="font-family: var(--yahe-content-font); font-size: var(--yahe-font-size);">cd</span><span style="color: red; font-size: var(--yahe-font-size)">e</span>');
+    caret(ed, 'cd', 1);
+    type(ed, 'X');
+    expect(ed.html.get()).toBe('<p>abcXd<span style="color: red">e</span></p>');
+  });
+
+  it('moves a caret left on the root into the paragraph', () => {
+    const ed = make('');
+    caretIn(ed.el);
+    expect(getSelection()!.getRangeAt(0).startContainer).toBe(ed.el);
+    ed.el.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(getSelection()!.getRangeAt(0).startContainer).toBe(ed.el.firstChild);
+    type(ed, 'b');
+    expect(ed.html.get()).toBe('<p>b</p>');
+  });
+
   it('wraps text typed directly into the empty editor in a paragraph', () => {
     const ed = make('');
     expect(ed.el.innerHTML).toBe('<p><br></p>');

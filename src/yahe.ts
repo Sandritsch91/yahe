@@ -1,5 +1,5 @@
 import {
-  ZWSP, closest, escapeHtml, h, hasContent, isBlock, isElement, isText,
+  ZWSP, closest, escapeHtml, h, hasContent, isBlock, isElement, isText, isTextBlock, stripEditorStyles,
 } from './dom';
 import { cleanZwsp } from './format';
 import { History } from './history';
@@ -359,20 +359,33 @@ export class Yahe {
   /** @internal Wraps loose inline content into blocks and makes the empty editor editable. */
   normalize(): void {
     const mode = this.opts.enter;
+    // Keep the caret where it is while cleaning up and wrapping.
+    const range = getRange(this.el);
+    const node = range?.startContainer;
+    const offset = range?.startOffset ?? 0;
+    stripEditorStyles(this.el);
     if (mode !== 'br') {
-      // Keep the caret where it is while wrapping.
-      const range = getRange(this.el);
-      const node = range?.startContainer;
-      const offset = range?.startOffset ?? 0;
       normalizeRoot(this.el, mode);
       if (!this.el.firstChild) {
         const p = this.el.ownerDocument.createElement(mode);
         p.appendChild(this.el.ownerDocument.createElement('br'));
         this.el.appendChild(p);
       }
-      const now = getRange(this.el);
-      if (node?.isConnected && (!now || now.startContainer !== node)) {
-        setCaret(node, offset);
+    }
+    const now = getRange(this.el);
+    if (node?.isConnected && (!now || now.startContainer !== node)) {
+      setCaret(node, offset);
+    }
+    // A caret right on the root (after Backspace removed the last block) types outside the blocks in WebKit:
+    // move it into the neighbouring text block.
+    const caretNow = getRange(this.el);
+    if (mode !== 'br' && caretNow?.collapsed && caretNow.startContainer === this.el) {
+      const after = this.el.childNodes[caretNow.startOffset];
+      const before = this.el.childNodes[caretNow.startOffset - 1];
+      if (isTextBlock(after)) {
+        caretInto(after);
+      } else if (isTextBlock(before)) {
+        caretInto(before, true);
       }
     }
   }
