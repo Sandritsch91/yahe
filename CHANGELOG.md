@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-04
+
 ### Fixed
 
 - The built package was missing the typing shortcuts (`autoformat`) and the inline toolbar (`toolbarInline`):
@@ -51,5 +53,6 @@ First release: a dependency-free WYSIWYG HTML editor with a Froala-like API.
 - Light, dark and auto colour modes; Bootstrap 5 theme.
 - Builds: ES module, CommonJS, UMD (`window.yahe`), per-language modules and `yahe-i18n.umd.js`.
 
-[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Sandritsch91/yahe/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Sandritsch91/yahe/releases/tag/v0.1.0

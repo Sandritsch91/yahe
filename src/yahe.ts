@@ -126,7 +126,7 @@ export class Yahe {
   static readonly ENTER_DIV = 'div' as const;
   static readonly ENTER_BR = 'br' as const;
   /** The package version (kept equal to package.json by a test). */
-  static readonly version = '0.1.0';
+  static readonly version = '0.1.1';
 
   /** The element the editor was created for. */
   readonly source: HTMLElement;
