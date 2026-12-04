@@ -137,6 +137,7 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `videoAllowedProviders` | `string[]` | `['youtube', 'vimeo']` | Providers whose embeds (`<iframe>`) are kept and can be inserted with `insertVideo` (plugin `video`). Every other iframe is removed; `[]` removes all, and so does leaving `iframe` out of `htmlAllowedTags` (or adding it to `pasteDeniedTags`, for pastes). See [Security](security.md). |
+| `videoResize` | `boolean` | `true` | Show a resize handle on the selected video. It changes the video's `width` and `height` attributes and keeps its aspect ratio. |
 
 ## Tables
 

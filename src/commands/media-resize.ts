@@ -1,7 +1,8 @@
 /**
- * The resize handle of the selected image.
+ * The resize handle of the selected image or video.
  */
 import { h } from '../dom';
+import { videoAt } from '../video';
 import { Yahe } from '../yahe';
 
 // ------------------------------------------------------------------ resize handle
@@ -14,14 +15,41 @@ function resizeImage(img: HTMLImageElement, width: number): void {
   img.style.removeProperty('height');
 }
 
+/**
+ * Gives a video a new width in px and the height of the same aspect ratio. Both go into the attributes, which the
+ * sanitizer keeps (a size in the style would be dropped unless `htmlAllowedStyleProps` allows it).
+ */
+function resizeVideo(frame: HTMLIFrameElement, width: number, ratio: number): void {
+  frame.setAttribute('width', String(width));
+  frame.setAttribute('height', String(Math.round(width * ratio)));
+  frame.style.removeProperty('width');
+  frame.style.removeProperty('height');
+  if (!frame.getAttribute('style')) frame.removeAttribute('style');
+}
+
+/** Height ÷ width of a video: as shown, else from its attributes, else 16:9. */
+function aspectRatio(frame: HTMLIFrameElement): number {
+  const r = frame.getBoundingClientRect();
+  if (r.width > 0 && r.height > 0) return r.height / r.width;
+  const w = Number(frame.getAttribute('width'));
+  const h = Number(frame.getAttribute('height'));
+  return w > 0 && h > 0 ? h / w : 9 / 16;
+}
+
 Yahe.registerPlugin(
   'imageResize',
   (editor) => {
-    if (!editor.opts.imageResize || !editor.pluginEnabled('image')) {
+    const images = editor.opts.imageResize && editor.pluginEnabled('image');
+    const videos = editor.opts.videoResize && editor.pluginEnabled('video');
+    if (!images && !videos) {
       return;
     }
-    /** The element the handle resizes. */
-    const target = (): HTMLImageElement | null => (editor.selectedImage?.isConnected ? editor.selectedImage : null);
+    /** The element the handle resizes: the selected image, else the selected video. */
+    const target = (): HTMLImageElement | HTMLIFrameElement | null => {
+      if (images && editor.selectedImage?.isConnected) return editor.selectedImage;
+      if (!videos || editor.edit.isDisabled() || editor.codeView.isActive()) return null;
+      return videoAt(editor);
+    };
     const handle = h('span', { class: 'yahe-resize-handle', 'aria-hidden': 'true', hidden: true });
     editor.box.appendChild(handle);
     const place = (): void => {
@@ -42,12 +70,18 @@ Yahe.registerPlugin(
       e.preventDefault();
       handle.setPointerCapture?.(e.pointerId);
       const startX = e.clientX;
-      const startW = el.getBoundingClientRect().width;
+      const startW = el.getBoundingClientRect().width || Number(el.getAttribute('width')) || 0;
+      const ratio = el.tagName === 'IFRAME' ? aspectRatio(el as HTMLIFrameElement) : 0;
       const maxW = editor.el.clientWidth || Infinity;
       editor.undo.saveStep();
       const move = (ev: PointerEvent): void => {
         const dir = editor.box.getAttribute('dir') === 'rtl' ? -1 : 1;
-        resizeImage(el, Math.round(Math.max(20, Math.min(maxW, startW + (ev.clientX - startX) * dir))));
+        const width = Math.round(Math.max(20, Math.min(maxW, startW + (ev.clientX - startX) * dir)));
+        if (el.tagName === 'IFRAME') {
+          resizeVideo(el as HTMLIFrameElement, width, ratio);
+        } else {
+          resizeImage(el as HTMLImageElement, width);
+        }
         place();
         editor.popups.position('context');
       };

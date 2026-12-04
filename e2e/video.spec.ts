@@ -38,3 +38,30 @@ test('the video bar aligns the video', async ({ page }) => {
   await expect(editor.locator('iframe')).toHaveAttribute('style', 'float: right; margin: 0px 0px 1em 1em;');
   expect(await html(page)).not.toContain('yahe-video-selected');
 });
+
+test('the handle resizes the selected video and keeps its aspect ratio', async ({ page }) => {
+  const editor = await setup(
+    page,
+    '<p>a</p><p><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" width="320" height="180"></iframe></p>',
+  );
+  const frame = editor.locator('iframe');
+  await frame.click({ force: true });
+  const handle = page.locator('.yahe-resize-handle');
+  await expect(handle).toBeVisible();
+  const start = (await handle.boundingBox())!;
+  const x = start.x + start.width / 2;
+  const y = start.y + start.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 80, y, { steps: 4 });
+  await page.mouse.up();
+  await expect(frame).toHaveAttribute('width', '240');
+  await expect(frame).toHaveAttribute('height', '135');
+  // The handle follows the video's corner.
+  const box = (await frame.boundingBox())!;
+  const moved = (await handle.boundingBox())!;
+  expect(Math.abs(moved.x + moved.width / 2 - (box.x + box.width))).toBeLessThan(3);
+  expect(Math.abs(moved.y + moved.height / 2 - (box.y + box.height))).toBeLessThan(3);
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(frame).toHaveAttribute('width', '320');
+});

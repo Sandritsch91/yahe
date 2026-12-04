@@ -83,7 +83,9 @@ also with a start time such as `?t=1m30s`) or the embed code the site offers, an
 of its own. YouTube videos are embedded from `youtube-nocookie.com`, which sets no cookies until the video plays.
 
 While editing, a video does not play: a click selects it and shows the video bar (align left/right/center,
-remove); Backspace or Delete removes a selected video. In read-only mode the videos play.
+remove) and a resize handle at the bottom-right corner (`videoResize`), which keeps the aspect ratio and writes the
+new size to the `width` and `height` attributes. Backspace or Delete removes a selected video. In read-only mode the
+videos play.
 
 Only providers in `videoAllowedProviders` are accepted, and their iframes are rebuilt by the sanitizer, see
 [Security](security.md).

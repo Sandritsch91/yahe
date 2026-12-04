@@ -180,6 +180,8 @@ export interface YaheOptions {
    * are kept in the content (rebuilt with a canonical URL); every other iframe is removed. `[]`: no videos.
    */
   videoAllowedProviders: string[];
+  /** Show a resize handle on a selected video. */
+  videoResize: boolean;
   /** Default width of inserted images: a CSS length, a number of px (as in Froala), or `''` for the natural size. */
   imageDefaultWidth: string | number;
   /** Show a resize handle on a selected image. */
@@ -530,6 +532,7 @@ export const DEFAULTS: YaheOptions = {
   imageMaxSize: 10 * 1024 * 1024,
   imageAllowedTypes: ['jpeg', 'jpg', 'png', 'gif', 'webp'],
   videoAllowedProviders: ['youtube', 'vimeo'],
+  videoResize: true,
   imageDefaultWidth: '',
   imageResize: true,
 

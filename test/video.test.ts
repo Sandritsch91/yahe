@@ -180,6 +180,40 @@ describe('video plugin', () => {
     expect(ed.html.get()).toBe(`<p>a</p>${VIDEO}`);
   });
 
+  it('resizes the selected video with the handle, keeping its aspect ratio in the attributes', () => {
+    const ed = make(`<p>a</p><p>${FRAME(YT, '560', '315', ' style="width: 600px"')}</p>`, {
+      htmlAllowedStyleProps: [...DEFAULTS.htmlAllowedStyleProps, 'width'],
+    });
+    const frame = ed.el.querySelector('iframe')!;
+    ed.el.focus();
+    click(frame);
+    const handle = ed.box.querySelector<HTMLElement>('.yahe-resize-handle')!;
+    expect(handle.hidden).toBe(false);
+    // jsdom has no layout: the size comes from the attributes.
+    handle.dispatchEvent(new MouseEvent('pointerdown', { clientX: 560, bubbles: true }) as PointerEvent);
+    handle.dispatchEvent(new MouseEvent('pointermove', { clientX: 400 }) as PointerEvent);
+    handle.dispatchEvent(new MouseEvent('pointerup'));
+    const resized = `<p>a</p><p>${FRAME(YT, '400', '225')}</p>`;
+    expect(ed.html.get()).toBe(resized);
+    ed.undo.run();
+    expect(ed.html.get()).toBe(`<p>a</p><p>${FRAME(YT, '560', '315', ' style="width: 600px"')}</p>`);
+    // The new size survives the sanitizer.
+    ed.html.set(resized);
+    expect(ed.html.get()).toBe(resized);
+  });
+
+  it('shows no handle for videos with videoResize off or when the editor is read-only', () => {
+    const ed = make(`<p>a</p>${VIDEO}`, { videoResize: false });
+    ed.el.focus();
+    click(ed.el.querySelector('iframe')!);
+    expect(ed.box.querySelector<HTMLElement>('.yahe-resize-handle')?.hidden ?? true).toBe(true);
+    const ro = make(`<p>a</p>${VIDEO}`);
+    ro.el.focus();
+    click(ro.el.querySelector('iframe')!);
+    ro.edit.off();
+    expect(ro.box.querySelector<HTMLElement>('.yahe-resize-handle')!.hidden).toBe(true);
+  });
+
   it('survives the code view and keeps the source textarea in sync', () => {
     const ed = make(`<p>a</p>${VIDEO}`);
     ed.codeView.toggle();
