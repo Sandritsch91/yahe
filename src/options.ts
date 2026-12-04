@@ -10,6 +10,7 @@ export interface Language {
 }
 
 /** An event handler; `this` is the editor. Returning `false` from a `*.before` event cancels the action. */
+// biome-ignore lint/suspicious/noExplicitAny: each event passes different arguments
 export type EventHandler = (this: Yahe, ...args: any[]) => unknown;
 
 /** An entry of {@link YaheOptions.linkList}: a predefined link offered in the link popup. */

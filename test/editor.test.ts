@@ -60,7 +60,9 @@ describe('creating an editor', () => {
     expect(document.querySelectorAll('.yahe')).toHaveLength(1);
     const many = Yahe.attach('.many');
     expect(many).toHaveLength(2);
-    [b, ...many].forEach((e) => e.destroy());
+    for (const e of [b, ...many]) {
+      e.destroy();
+    }
     expect(() => new Yahe('#missing')).toThrow(/no element/);
   });
 

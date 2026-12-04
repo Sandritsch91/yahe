@@ -128,6 +128,7 @@ npm install
 npm run dev      # demo page at http://localhost:5173 (also /demo/bootstrap5.html)
 npm test
 npm run test:coverage
+npm run lint     # Biome: lint and formatting (npm run lint:fix applies the fixes)
 npx playwright install   # once: the browsers for the end-to-end tests
 npm run test:e2e         # real typing in Chromium, Firefox and WebKit (e2e/)
 npm run build    # dist/: ESM, CJS, UMD, CSS, languages, .d.ts

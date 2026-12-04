@@ -574,7 +574,9 @@ function linkPopup(editor: Yahe, close: () => void): HTMLElement {
       { class: 'yahe-input', 'aria-label': editor.t('Choose Link') },
       h('option', { value: '' }, editor.t('Choose Link')),
     );
-    o.linkList.forEach((item, i) => select.appendChild(h('option', { value: String(i) }, item.text)));
+    for (const [i, item] of o.linkList.entries()) {
+      select.appendChild(h('option', { value: String(i) }, item.text));
+    }
     select.addEventListener('change', () => {
       const item = o.linkList[Number(select.value)];
       if (item) {
@@ -941,10 +943,10 @@ function addCaption(editor: Yahe, img: HTMLImageElement): void {
   const figure = doc.createElement('figure');
   const block = closest(unit, editor.el, (el) => isElement(el) && CAPTION_BLOCKS.has(el.tagName));
   const alignment = alignmentOf(img);
-  if (block && block.parentElement && !Array.from(block.childNodes).some((n) => n !== unit && hasContent(n))) {
+  if (block?.parentElement && !Array.from(block.childNodes).some((n) => n !== unit && hasContent(n))) {
     // The image is alone in its paragraph: the figure takes the paragraph's place.
     block.replaceWith(figure);
-  } else if (block && block.parentElement) {
+  } else if (block?.parentElement) {
     // Text around the image stays in the paragraph; the figure follows it.
     block.after(figure);
     unit.remove();
@@ -1305,7 +1307,9 @@ function charsPopup(editor: Yahe, close: () => void): HTMLElement {
   const sets = editor.opts.specialCharactersSets;
   const range = editor.range().cloneRange();
   const select = h('select', { class: 'yahe-input', 'aria-label': editor.t('Special Characters') });
-  sets.forEach((s, i) => select.appendChild(h('option', { value: String(i) }, editor.t(s.title))));
+  for (const [i, s] of sets.entries()) {
+    select.appendChild(h('option', { value: String(i) }, editor.t(s.title)));
+  }
   const grid = h('div', { class: 'yahe-chars', role: 'grid', 'aria-label': editor.t('Special Characters') });
   const show = (i: number): void => {
     grid.innerHTML = '';
@@ -1496,7 +1500,7 @@ Yahe.registerPlugin(
     editor.box.appendChild(handle);
     const place = (): void => {
       const img = editor.selectedImage;
-      if (!img || !img.isConnected) {
+      if (!img?.isConnected) {
         handle.hidden = true;
         return;
       }

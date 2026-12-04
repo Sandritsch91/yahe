@@ -6,13 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "src/**",
-      "test/**",
-      "e2e/**",
-      "*.ts",
-      "!**/*.css"
-    ]
+    "includes": ["src/**/*.ts", "test/**/*.ts", "e2e/**/*.ts", "*.ts", "*.json", "!package-lock.json"]
   },
   "formatter": {
     "enabled": true,
@@ -31,18 +25,13 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noNonNullAssertion": "off"
       }
     }
   },
   "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
+    "enabled": false
   }
 }

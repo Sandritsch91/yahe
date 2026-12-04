@@ -67,6 +67,7 @@ export interface CommandDefinition {
 }
 
 /** A plugin: a function called with the editor when it is created. */
+// biome-ignore lint/suspicious/noConfusingVoidType: a plugin may return nothing
 export type PluginFactory = (editor: Yahe) => { init?: () => void; destroy?: () => void } | void;
 
 type Target = string | HTMLElement;
@@ -530,8 +531,7 @@ export class Yahe {
     let last: Node;
     if (
       hasBlocks &&
-      line &&
-      line.parentNode &&
+      line?.parentNode &&
       (line.parentNode === this.el || ['BLOCKQUOTE', 'DIV'].includes((line.parentNode as HTMLElement).tagName)) &&
       !['LI', 'TD', 'TH'].includes(line.tagName)
     ) {
@@ -1073,7 +1073,9 @@ export class Yahe {
   /** Reads an option, or changes it (options affecting the toolbar rebuild it). */
   option<K extends keyof YaheOptions>(name: K): YaheOptions[K];
   option<K extends keyof YaheOptions>(name: K, value: YaheOptions[K]): void;
+  // biome-ignore lint/suspicious/noConfusingVoidType: the overload returns nothing when setting
   option<K extends keyof YaheOptions>(name: K, value?: YaheOptions[K]): YaheOptions[K] | void {
+    // biome-ignore lint/complexity/noArguments: option(name) and option(name, undefined) must differ
     if (arguments.length < 2) {
       return this.opts[name];
     }
@@ -1453,6 +1455,7 @@ export class Yahe {
   private listen<K extends keyof HTMLElementEventMap>(
     target: EventTarget,
     type: K | string,
+    // biome-ignore lint/suspicious/noExplicitAny: handlers take the event type of whatever they listen to
     fn: (e: any) => void,
     opts?: AddEventListenerOptions,
   ): void {
@@ -1999,7 +2002,7 @@ export class Yahe {
     this.flushTyping();
     this.historyStack.save();
     let img: HTMLImageElement;
-    if (this.selectedImage && this.selectedImage.isConnected && !range) {
+    if (this.selectedImage?.isConnected && !range) {
       img = this.selectedImage;
       img.src = src;
       if (attrs.alt !== undefined) img.alt = attrs.alt;

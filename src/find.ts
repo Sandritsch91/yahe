@@ -282,7 +282,7 @@ function findPopup(editor: Yahe, close: () => void): HTMLElement {
     if (!editor.isDestroyed) {
       editor.focus();
     }
-    if (range && range.startContainer.isConnected) {
+    if (range?.startContainer.isConnected) {
       setRange(range);
     }
     clearHighlights();

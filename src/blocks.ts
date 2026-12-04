@@ -328,7 +328,7 @@ export function toggleList(root: HTMLElement, range: Range, type: 'UL' | 'OL', e
       list = null;
       continue;
     }
-    let block = el;
+    const block = el;
     if (['TD', 'TH'].includes(block.tagName)) {
       // Inside a table cell: the list goes inside the cell.
       const ul = doc.createElement(type);
@@ -501,7 +501,7 @@ function isRtl(el: HTMLElement): boolean {
 
 function indentItem(li: HTMLElement): void {
   const prev = li.previousElementSibling as HTMLElement | null;
-  if (!prev || prev.tagName !== 'LI') {
+  if (prev?.tagName !== 'LI') {
     return; // the first item cannot be indented
   }
   const type = li.parentElement!.tagName;
@@ -587,7 +587,7 @@ export function toggleQuote(root: HTMLElement, range: Range, enter: EnterMode): 
   const quotes = lines.map((l) => closest(l, root, (el) => el.tagName === 'BLOCKQUOTE'));
   if (quotes.length && quotes.every(Boolean)) {
     for (const q of new Set(quotes)) {
-      if (q && q.isConnected) {
+      if (q?.isConnected) {
         if (!hasBlockChild(q)) {
           renameElement(q, defaultTag);
         } else {

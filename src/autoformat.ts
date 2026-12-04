@@ -310,6 +310,7 @@ Yahe.registerPlugin('autoformat', (editor) => {
   };
 
   // Enter from a keyboard: keydown handlers run before the editor's own Enter handling.
+  // biome-ignore lint/suspicious/noConfusingVoidType: an event handler may return nothing
   const onKeyDown = (e: KeyboardEvent): boolean | void => {
     if (
       e.key !== 'Enter' ||

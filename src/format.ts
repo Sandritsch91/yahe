@@ -103,7 +103,7 @@ function finish(root: HTMLElement, nodes: Text[]): Range | null {
   const r = selectNodes(nodes.filter((n) => n.isConnected));
   normalizeText(root);
   const sel = root.ownerDocument.getSelection();
-  return sel && sel.rangeCount ? sel.getRangeAt(0) : r;
+  return sel?.rangeCount ? sel.getRangeAt(0) : r;
 }
 
 /** True if the selection (or the caret) is entirely inside elements matching `match`. */

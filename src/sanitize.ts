@@ -50,6 +50,7 @@ export function parseHtml(html: string): HTMLElement {
 /** True if a URL is safe to keep in an href/src attribute. */
 export function isSafeUrl(value: string, schemes: string[], allowDataImage = false): boolean {
   // Browsers ignore control characters and whitespace inside the scheme ("java\tscript:").
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: browsers ignore these characters in URL schemes
   const url = value.replace(/[\u0000- \u007f-\u009f]/g, '');
   const match = /^([a-z][a-z0-9+.-]*):/i.exec(url);
   if (!match) {
@@ -93,6 +94,7 @@ function startSeconds(value: string | null): number {
 export function videoEmbedUrl(input: string, providers: string[]): string | null {
   let value = input.trim();
   // The URL parser drops tabs and newlines; such input is not a URL someone typed or copied.
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are what this rejects
   if (!value || /[\u0000- \u007f-\u009f]/.test(value)) {
     return null;
   }

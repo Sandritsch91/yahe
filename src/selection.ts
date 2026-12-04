@@ -101,7 +101,7 @@ export function restoreSelection(root: HTMLElement, saved: SavedSelection | null
  */
 export function normalizeText(root: HTMLElement): void {
   const sel = root.ownerDocument.getSelection();
-  const range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+  const range = sel?.rangeCount ? sel.getRangeAt(0) : null;
   const anchor = (node: Node, offset: number): { node: Node; offset: number } => {
     if (node.nodeType !== Node.TEXT_NODE) {
       return { node, offset };
