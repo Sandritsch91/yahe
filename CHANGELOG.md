@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The built package was missing the typing shortcuts (`autoformat`) and the inline toolbar (`toolbarInline`):
+  `package.json` declared that only CSS files have side effects, so bundling dropped modules that are imported
+  only to register themselves. The build is now checked for every command and plugin before publishing.
+
 ## [0.1.0] - 2026-12-04
 
 First release: a dependency-free WYSIWYG HTML editor with a Froala-like API.

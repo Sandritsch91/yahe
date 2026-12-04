@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 
 const budgets = {
   // The minified build: what a page loads. The ESM build is left unminified for bundlers.
-  'dist/yahe.umd.js': 40_000,
+  'dist/yahe.umd.js': 42_500,
   'dist/yahe.css': 3_500,
   'dist/yahe-i18n.umd.js': 12_500,
 };

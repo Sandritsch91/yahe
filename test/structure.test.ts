@@ -1,5 +1,6 @@
 import * as i18n from '../src/i18n/index';
 import * as api from '../src/index';
+import registry from './fixtures/registry.json';
 
 // Guards refactors of the module layout: what the package exports, and the order in which commands and plugins
 // register (plugins are created, and their event handlers run, in this order).
@@ -25,71 +26,9 @@ describe('package structure', () => {
   });
 
   it('registers commands and plugins in a fixed order', () => {
-    expect(Object.keys(api.Yahe.COMMANDS)).toEqual([
-      'insertVideo',
-      'videoRemove',
-      'videoAlign',
-      'bold',
-      'italic',
-      'underline',
-      'strikeThrough',
-      'subscript',
-      'superscript',
-      'undo',
-      'redo',
-      'clearFormatting',
-      'selectAll',
-      'indent',
-      'outdent',
-      'insertHR',
-      'html',
-      'fullscreen',
-      'paragraphFormat',
-      'align',
-      'alignLeft',
-      'alignCenter',
-      'alignRight',
-      'alignJustify',
-      'formatOL',
-      'formatUL',
-      'quote',
-      'fontSize',
-      'fontFamily',
-      'textColor',
-      'backgroundColor',
-      'insertLink',
-      'linkOpen',
-      'linkEdit',
-      'linkRemove',
-      'insertImage',
-      'imageReplace',
-      'imageRemove',
-      'imageAlign',
-      'imageCaption',
-      'imageAlt',
-      'imageSize',
-      'insertTable',
-      'tableHeader',
-      'tableRemove',
-      'tableRows',
-      'tableColumns',
-      'tableCells',
-      'tableCellVerticalAlign',
-      'tableCellHorizontalAlign',
-      'tableStyle',
-      'tableCellStyle',
-      'specialCharacters',
-      'linkStyle',
-      'findReplace',
-    ]);
-    expect(Object.keys(api.Yahe.PLUGINS)).toEqual([
-      'video',
-      'contextBars',
-      'imageResize',
-      'autoformat',
-      'autosave',
-      'inlineToolbar',
-    ]);
-    expect(Object.keys(api.Yahe.ICONS)).toHaveLength(69);
+    // The same list is checked against the built files by scripts/check-build.mjs.
+    expect(Object.keys(api.Yahe.COMMANDS)).toEqual(registry.commands);
+    expect(Object.keys(api.Yahe.PLUGINS)).toEqual(registry.plugins);
+    expect(Object.keys(api.Yahe.ICONS)).toHaveLength(registry.icons);
   });
 });

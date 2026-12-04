@@ -42,9 +42,6 @@
     "./yahe.css": "./dist/yahe.css",
     "./themes/*": "./dist/themes/*"
   },
-  "sideEffects": [
-    "*.css"
-  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --mode i18n && vite build --mode i18n-umd && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/themes','dist/themes',{recursive:true})\"",
@@ -54,6 +51,7 @@
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
     "size": "node scripts/check-size.mjs",
+    "check:build": "node scripts/check-build.mjs",
     "lint": "biome check",
     "lint:fix": "biome check --write"
   },
