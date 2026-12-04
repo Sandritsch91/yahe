@@ -277,6 +277,26 @@
   gap: 16px;
 }
 
+/* Autosave: the restore bar */
+.yahe-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--yahe-border);
+  background: var(--yahe-toolbar-bg);
+  font-size: 13px;
+}
+
+.yahe-notice-text {
+  margin-inline-end: auto;
+}
+
+.yahe-notice .yahe-button {
+  padding: 3px 10px;
+}
+
 /* Find and replace */
 .yahe-find-options {
   display: flex;

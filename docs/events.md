@@ -47,6 +47,9 @@ through the handlers; a handler may return a replacement.
 | `edit.on` / `edit.off` | | Read-only mode was switched off / on. |
 | `codeView.update` | `html` | **chain**: leaving the code view; return changed HTML (it is still sanitized). |
 | `charCounter.exceeded` | | Typing or pasting was blocked by `charCounterMax`. |
+| `autosave.saved` | `html` | The content was saved to localStorage (`autosaveKey`). |
+| `autosave.beforeRestore` | `html` | **cancel**: the user chose to restore a draft. |
+| `autosave.restored` | `html` | A draft was restored. |
 | `findReplace.replaced` | `count` | Find and replace changed `count` matches (1 for Replace, all for Replace all). |
 
 ## Paste

@@ -114,5 +114,8 @@ export const fr: Language = {
     'Replace all': 'Tout remplacer',
     'No results': 'Aucun résultat',
     Replaced: 'Remplacés',
+    'Unsaved changes were found': 'Des modifications non enregistrées ont été trouvées',
+    Restore: 'Restaurer',
+    Discard: 'Ignorer',
   },
 };

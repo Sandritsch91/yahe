@@ -114,5 +114,8 @@ export const it: Language = {
     'Replace all': 'Sostituisci tutto',
     'No results': 'Nessun risultato',
     Replaced: 'Sostituiti',
+    'Unsaved changes were found': 'Sono state trovate modifiche non salvate',
+    Restore: 'Ripristina',
+    Discard: 'Scarta',
   },
 };

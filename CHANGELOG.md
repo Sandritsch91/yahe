@@ -35,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replace one or all (one undo step each), find-only in read-only mode. Matches are highlighted with the CSS
   Custom Highlight API, without changing the content. New exports `findMatches` and `replaceRange`, event
   `findReplace.replaced`.
+- Autosave (`autosaveKey`, `autosaveInterval`): drafts are kept in localStorage and offered for restoring when
+  the editor starts; submitting the form or `clearDraft(editor)` removes them. Events `autosave.saved`,
+  `autosave.beforeRestore`, `autosave.restored`.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security

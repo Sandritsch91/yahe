@@ -709,6 +709,7 @@ describe('word counter', () => {
   });
 
   it('updates while typing and is translated', () => {
+    Yahe.registerLanguage(de);
     const ed = make('<p>a</p>', { wordCounterCount: true, language: 'de' });
     caret(ed, 'a');
     type(ed, ' b');

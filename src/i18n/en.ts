@@ -127,5 +127,10 @@ export const en: Language = {
     'Replace all': 'Replace all',
     'No results': 'No results',
     Replaced: 'Replaced',
+
+    // Autosave
+    'Unsaved changes were found': 'Unsaved changes were found',
+    Restore: 'Restore',
+    Discard: 'Discard',
   },
 };

@@ -195,6 +195,15 @@ export interface YaheOptions {
   markdownShortcuts: boolean;
   /** Turn URLs (`https://…`, `www.…`) and e-mail addresses into links when a space or Enter follows them. */
   linkAutoDetect: boolean;
+
+  // --- Autosave (plugin `autosave`) ---
+  /**
+   * Saves the content to localStorage under this key (unique per editor and page) and offers to restore it the
+   * next time the editor starts. `null`: off.
+   */
+  autosaveKey: string | null;
+  /** Milliseconds after the last change before the content is saved. */
+  autosaveInterval: number;
 }
 
 export const ALL_TAGS = [
@@ -343,4 +352,7 @@ export const DEFAULTS: YaheOptions = {
 
   markdownShortcuts: true,
   linkAutoDetect: true,
+
+  autosaveKey: null,
+  autosaveInterval: 1000,
 };

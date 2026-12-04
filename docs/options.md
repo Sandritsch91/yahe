@@ -146,6 +146,22 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 |---|---|---|---|
 | `specialCharactersSets` | `{title, chars}[]` | Latin, Greek, Mathematical, Currency, Arrows | Character sets of the special characters popup. |
 
+## Autosave
+
+Plugin `autosave`. The content is saved to the browser's `localStorage` shortly after each change, when the
+editor loses the focus and when the page is left. When the editor starts and the saved draft differs from its
+content, a bar offers to restore or discard it. Submitting the textarea's form removes the draft; after saving
+through your own code, call `clearDraft(editor)` (see [Methods](methods.md#named-exports)).
+
+`localStorage` belongs to one browser and site: autosave protects against a closed tab or a crash, it does not
+replace saving on the server. It also keeps the text on the device, so leave it off for sensitive content on
+shared computers.
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `autosaveKey` | `string \| null` | `null` | Storage key for this editor, e.g. `'post-42'`; unique per editor and page. `null`: autosave is off. |
+| `autosaveInterval` | `number` | `1000` | Milliseconds after the last change before saving. |
+
 ## Typing shortcuts
 
 Plugin `autoformat`; see [Typing shortcuts](keyboard-and-accessibility.md#typing-shortcuts).
