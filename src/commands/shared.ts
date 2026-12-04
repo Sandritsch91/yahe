@@ -1,6 +1,7 @@
 /**
  * Helpers shared by the built-in commands.
  */
+import { closest } from '../dom';
 import type { CommandDefinition, Yahe } from '../yahe';
 
 export type Def = CommandDefinition;
@@ -22,3 +23,8 @@ export const ALIGNMENTS: Record<string, string> = {
   right: 'Align Right',
   justify: 'Align Justify',
 };
+
+/** True if the caret is in an image caption, where block formats and inserted blocks do not belong. */
+export function inCaption(editor: Yahe): boolean {
+  return !!closest(editor.range().startContainer, editor.el, (el) => el.tagName === 'FIGCAPTION');
+}

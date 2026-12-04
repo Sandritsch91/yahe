@@ -7,7 +7,7 @@ import { arrowNavigation } from '../popup';
 import { isSafeUrl } from '../sanitize';
 import { caretInto, setRange } from '../selection';
 import { Yahe } from '../yahe';
-import { act } from './shared';
+import { act, inCaption } from './shared';
 import { trustedHtml } from '../trusted';
 
 // ------------------------------------------------------------------ images
@@ -145,6 +145,9 @@ Yahe.registerCommand('insertImage', {
   title: 'Insert Image',
   type: 'dropdown',
   plugin: 'image',
+  disabled() {
+    return inCaption(this);
+  },
   popup(close) {
     return imagePopup(this, close);
   },

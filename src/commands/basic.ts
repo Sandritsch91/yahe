@@ -19,7 +19,7 @@ import { iconSvg } from '../icons';
 import { arrowNavigation } from '../popup';
 import { caretInto } from '../selection';
 import { Yahe } from '../yahe';
-import { ALIGNMENTS, act, blockEnter } from './shared';
+import { ALIGNMENTS, act, blockEnter, inCaption } from './shared';
 import { trustedHtml } from '../trusted';
 
 // ------------------------------------------------------------------ inline formats
@@ -91,6 +91,9 @@ Yahe.registerCommand('selectAll', {
 
 Yahe.registerCommand('indent', {
   title: 'Increase Indent',
+  disabled() {
+    return inCaption(this);
+  },
   exec() {
     indent(this.el, this.range(true), this.opts.indentStep, blockEnter(this));
   },
@@ -98,6 +101,9 @@ Yahe.registerCommand('indent', {
 
 Yahe.registerCommand('outdent', {
   title: 'Decrease Indent',
+  disabled() {
+    return inCaption(this);
+  },
   exec() {
     indent(this.el, this.range(true), this.opts.indentStep, blockEnter(this), true);
   },
@@ -105,6 +111,9 @@ Yahe.registerCommand('outdent', {
 
 Yahe.registerCommand('insertHR', {
   title: 'Insert Horizontal Line',
+  disabled() {
+    return inCaption(this);
+  },
   exec() {
     const range = this.range(true);
     const doc = this.el.ownerDocument;
@@ -170,6 +179,9 @@ Yahe.registerCommand('paragraphFormat', {
   title: 'Paragraph Format',
   type: 'dropdown',
   plugin: 'paragraphFormat',
+  disabled() {
+    return inCaption(this);
+  },
   options() {
     return this.opts.paragraphFormat;
   },
@@ -185,6 +197,9 @@ Yahe.registerCommand('align', {
   title: 'Align',
   type: 'dropdown',
   plugin: 'align',
+  disabled() {
+    return inCaption(this);
+  },
   options: ALIGNMENTS,
   value() {
     return alignAt(this.el, this.range());
@@ -199,6 +214,9 @@ for (const [value, title] of Object.entries(ALIGNMENTS)) {
   Yahe.registerCommand(name, {
     title,
     plugin: 'align',
+    disabled() {
+      return inCaption(this);
+    },
     exec() {
       align(this.el, this.range(true), value, blockEnter(this));
     },
@@ -212,6 +230,9 @@ Yahe.registerCommand('formatOL', {
   title: 'Ordered List',
   shortcut: 'Ctrl+Shift+7',
   plugin: 'lists',
+  disabled() {
+    return inCaption(this);
+  },
   exec() {
     toggleList(this.el, this.range(true), 'OL', blockEnter(this));
   },
@@ -224,6 +245,9 @@ Yahe.registerCommand('formatUL', {
   title: 'Unordered List',
   shortcut: 'Ctrl+Shift+8',
   plugin: 'lists',
+  disabled() {
+    return inCaption(this);
+  },
   exec() {
     toggleList(this.el, this.range(true), 'UL', blockEnter(this));
   },
@@ -235,6 +259,9 @@ Yahe.registerCommand('formatUL', {
 Yahe.registerCommand('quote', {
   title: 'Quote',
   plugin: 'quote',
+  disabled() {
+    return inCaption(this);
+  },
   exec() {
     toggleQuote(this.el, this.range(true), blockEnter(this));
   },

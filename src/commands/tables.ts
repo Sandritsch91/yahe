@@ -19,7 +19,7 @@ import {
   toggleHeader,
 } from '../table';
 import { Yahe } from '../yahe';
-import { ALIGNMENTS, act, type Def } from './shared';
+import { ALIGNMENTS, act, type Def, inCaption } from './shared';
 
 // ------------------------------------------------------------------ tables
 
@@ -100,6 +100,9 @@ Yahe.registerCommand('insertTable', {
   title: 'Insert Table',
   type: 'dropdown',
   plugin: 'table',
+  disabled() {
+    return inCaption(this);
+  },
   popup(close) {
     return tableGridPopup(this, close);
   },

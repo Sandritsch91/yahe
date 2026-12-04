@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   outlined as selected when it is not.
 - Backspace at the start of a paragraph after a captioned image now moves to the end of the caption instead of
   doing nothing, and Delete removes an empty paragraph before one.
+- In an image caption, the buttons for headings, lists, quotes, alignment, indentation and for inserting a line,
+  image, table or video are disabled. They did nothing there, or put the line or image into the caption.
 
 ## [0.1.1] - 2026-12-04
 

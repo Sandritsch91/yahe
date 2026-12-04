@@ -10,6 +10,7 @@ import { parseHtml, videoEmbedUrl, videoFrame } from '../sanitize';
 import { setRange } from '../selection';
 import { selectVideo, videoAt } from '../video';
 import { Yahe } from '../yahe';
+import { inCaption } from './shared';
 
 function videoPopup(editor: Yahe, close: () => void): HTMLElement {
   const range = editor.range().cloneRange();
@@ -65,7 +66,7 @@ Yahe.registerCommand('insertVideo', {
   type: 'dropdown',
   plugin: 'video',
   disabled() {
-    return !this.sanitizeOptions().videoProviders?.length;
+    return !this.sanitizeOptions().videoProviders?.length || inCaption(this);
   },
   popup(close) {
     return videoPopup(this, close);

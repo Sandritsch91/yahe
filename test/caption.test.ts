@@ -1,4 +1,4 @@
-import { beforeInput, caretIn, key, make, menu, type } from './helpers';
+import { beforeInput, button, caretIn, key, make, menu, type } from './helpers';
 
 const click = (el: Element): void => {
   el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
@@ -165,5 +165,47 @@ describe('image captions', () => {
     expect(ed.range().startOffset).toBe(0);
     ed.undo.run();
     expect(ed.html.get()).toBe('<p><br></p><figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');
+  });
+
+  it('disables block formats and inserted blocks in the caption', () => {
+    const ed = make('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure><p>next</p>', {
+      toolbarButtons: [
+        'bold',
+        'paragraphFormat',
+        'formatUL',
+        'quote',
+        'alignCenter',
+        'indent',
+        'insertHR',
+        'insertImage',
+        'insertTable',
+        'insertVideo',
+      ],
+    });
+    const blockCommands = [
+      'paragraphFormat',
+      'formatUL',
+      'quote',
+      'alignCenter',
+      'indent',
+      'insertHR',
+      'insertImage',
+      'insertTable',
+      'insertVideo',
+    ];
+    caretIn(ed.el.querySelector('figcaption')!);
+    ed.updateUi();
+    for (const name of blockCommands) {
+      expect((button(ed, name) as HTMLButtonElement).disabled, name).toBe(true);
+    }
+    expect((button(ed, 'bold') as HTMLButtonElement).disabled).toBe(false);
+    ed.commands.exec('insertHR');
+    expect(ed.html.get()).toBe('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure><p>next</p>');
+
+    caretIn(ed.el.querySelector('p')!);
+    ed.updateUi();
+    for (const name of blockCommands) {
+      expect((button(ed, name) as HTMLButtonElement).disabled, name).toBe(false);
+    }
   });
 });
