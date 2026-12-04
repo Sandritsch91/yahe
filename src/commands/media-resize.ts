@@ -27,13 +27,16 @@ function resizeVideo(frame: HTMLIFrameElement, width: number, ratio: number): vo
   if (!frame.getAttribute('style')) frame.removeAttribute('style');
 }
 
-/** Height ÷ width of a video: as shown, else from its attributes, else 16:9. */
+/**
+ * Height ÷ width of a video: from its attributes, else as shown, else 16:9. The attributes come first: in an editor
+ * narrower than the video, `max-width` shrinks only the width that is shown, not the height.
+ */
 function aspectRatio(frame: HTMLIFrameElement): number {
-  const r = frame.getBoundingClientRect();
-  if (r.width > 0 && r.height > 0) return r.height / r.width;
   const w = Number(frame.getAttribute('width'));
   const h = Number(frame.getAttribute('height'));
-  return w > 0 && h > 0 ? h / w : 9 / 16;
+  if (w > 0 && h > 0) return h / w;
+  const r = frame.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 ? r.height / r.width : 9 / 16;
 }
 
 Yahe.registerPlugin(

@@ -65,3 +65,28 @@ test('the handle resizes the selected video and keeps its aspect ratio', async (
   await page.keyboard.press('ControlOrMeta+z');
   await expect(frame).toHaveAttribute('width', '320');
 });
+
+test('in a narrow editor the resized video keeps the ratio of its attributes', async ({ page }) => {
+  const editor = await setup(
+    page,
+    '<p>a</p><p><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" width="560" height="315"></iframe></p>',
+  );
+  await page.evaluate(() => {
+    (document.querySelector('.yahe') as HTMLElement).style.width = '300px';
+  });
+  const frame = editor.locator('iframe');
+  await frame.click({ force: true });
+  const handle = page.locator('.yahe-resize-handle');
+  await expect(handle).toBeVisible();
+  const start = (await handle.boundingBox())!;
+  const x = start.x + start.width / 2;
+  const y = start.y + start.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 100, y, { steps: 4 });
+  await page.mouse.up();
+  const width = Number(await frame.getAttribute('width'));
+  const height = Number(await frame.getAttribute('height'));
+  expect(width).toBeLessThan(300);
+  expect(Math.abs(height - (width * 315) / 560)).toBeLessThanOrEqual(1);
+});
