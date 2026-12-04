@@ -3,7 +3,7 @@
  * tree with allowlists for tags, attributes, CSS properties and URL schemes. Used for every way HTML gets
  * into the editor: initial content, html.set(), html.insert(), paste, drop and the code view.
  */
-import { setStyleAttribute } from './dom';
+import { applyCss, setStyleAttribute } from './dom';
 import { trustedHtml } from './trusted';
 
 export interface SanitizeOptions {
@@ -67,20 +67,7 @@ export function importHtml(doc: Document, html: string): Node[] {
     for (const styled of [el, ...Array.from(el.querySelectorAll('[style]'))]) {
       const css = styled.getAttribute('style');
       const style = (styled as HTMLElement).style;
-      if (css?.trim() && style && !style.length) {
-        // One property at a time: Firefox blocks a cssText assignment like the attribute itself.
-        for (const declaration of css.split(';')) {
-          const colon = declaration.indexOf(':');
-          if (colon < 1) continue;
-          const value = declaration.slice(colon + 1).trim();
-          const important = /!\s*important$/i.test(value);
-          style.setProperty(
-            declaration.slice(0, colon).trim(),
-            important ? value.replace(/!\s*important$/i, '').trim() : value,
-            important ? 'important' : '',
-          );
-        }
-      }
+      if (css?.trim() && style && !style.length) applyCss(style, css);
     }
   }
   return nodes;

@@ -66,11 +66,18 @@ test('a click without moving still selects the image, and imageMove: false leave
   await expect(page.locator('.yahe-popup--context')).toHaveAttribute('data-kind', 'image');
   expect(await html(page)).toBe(`<p>a${IMG}b</p>`);
 
+  // With imageMove: false the browser's own drag starts. (A real native drag hangs WebKit's test driver, so the
+  // drag start is checked instead.)
   const off = await setup(page, `<p>${IMG}</p><p>x</p>`, { imageMove: false });
+  const prevented = await off.locator('img').evaluate((img) => {
+    const e = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+    img.dispatchEvent(e);
+    return e.defaultPrevented;
+  });
+  expect(prevented).toBe(false);
   const img = (await off.locator('img').boundingBox())!;
   await page.mouse.move(img.x + 5, img.y + 5);
   await page.mouse.down();
-  await page.mouse.move(img.x + 30, img.y + 30, { steps: 3 });
   await expect(page.locator('.yahe-drop-marker')).toBeHidden();
   await page.mouse.up();
 });

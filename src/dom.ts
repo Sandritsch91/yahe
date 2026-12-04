@@ -454,13 +454,30 @@ export function unmarkedHtml(root: HTMLElement): string {
 }
 
 /**
- * Sets a style attribute, but only if it changes. A page whose Content Security Policy forbids style attributes
- * makes Firefox empty the attribute on `setAttribute` (also in an inert document); the CSSOM is allowed, so the
- * style is then set through it.
+ * Sets CSS declarations through the CSSOM, one property at a time. A page whose Content Security Policy forbids
+ * style attributes makes Firefox block `setAttribute('style')` and `cssText`, but not `setProperty`.
+ */
+export function applyCss(style: CSSStyleDeclaration, css: string): void {
+  for (const declaration of css.split(';')) {
+    const colon = declaration.indexOf(':');
+    if (colon < 1) continue;
+    const value = declaration.slice(colon + 1).trim();
+    const important = /!\s*important$/i.test(value);
+    style.setProperty(
+      declaration.slice(0, colon).trim(),
+      important ? value.replace(/!\s*important$/i, '').trim() : value,
+      important ? 'important' : '',
+    );
+  }
+}
+
+/**
+ * Sets a style attribute, but only if it changes. Where the page's Content Security Policy makes the browser
+ * block the write (Firefox, also in an inert document), the style is set through the CSSOM instead.
  */
 export function setStyleAttribute(el: Element, css: string): void {
   if (el.getAttribute('style') === css) return;
   el.setAttribute('style', css);
   const style = (el as HTMLElement).style;
-  if (el.getAttribute('style') !== css && style) style.cssText = css;
+  if (style && css.trim() && !style.length) applyCss(style, css);
 }

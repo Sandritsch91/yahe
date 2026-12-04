@@ -147,7 +147,8 @@ describe('setStyleAttribute', () => {
     spy.mockImplementation(function (this: Element) {
       Element.prototype.setAttribute.call(this, 'style', '');
     });
-    setStyleAttribute(el, 'color: blue');
+    setStyleAttribute(el, 'color: blue; width: 3px !important; bad');
     expect(el.style.color).toBe('blue');
+    expect(el.style.getPropertyPriority('width')).toBe('important');
   });
 });
