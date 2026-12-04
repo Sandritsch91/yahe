@@ -57,8 +57,24 @@ see [Events](events.md#images). Validate type and size on the server as well; th
 user's convenience only.
 
 Clicking an image selects it and shows the image bar: replace, align (left/right float, centered block, none),
-alternative text, width, remove. Drag the handle at the bottom-right corner to resize; Delete or Backspace
+caption, alternative text, width, remove. Drag the handle at the bottom-right corner to resize; Delete or Backspace
 removes a selected image.
+
+### Captions
+
+The caption button of the image bar (`imageCaption`) wraps the image in a `<figure>` with a `<figcaption>` and
+puts the caret into the caption:
+
+```html
+<figure><img src="cat.jpg" alt="A cat"><figcaption>Our cat in the garden</figcaption></figure>
+```
+
+An image that is alone in its paragraph replaces the paragraph; an image inside text moves into a figure after
+the paragraph. Enter at the end of the caption continues with a new paragraph after the figure; Backspace and
+Delete do not merge the caption with the image or the neighbouring paragraphs. A captioned image is aligned
+through its `<figure>` (float, or `text-align: center`), so the caption moves with it. Pressing the button again
+removes the caption and puts the image back into a paragraph of its own; removing the image removes the whole
+figure.
 
 ## Tables
 

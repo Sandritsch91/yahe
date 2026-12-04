@@ -606,6 +606,22 @@ export function splitBlock(root: HTMLElement, range: Range, enter: EnterMode): b
   const doc = root.ownerDocument;
   const defaultTag = enter === 'div' ? 'DIV' : 'P';
   range.deleteContents();
+  const caption = closest(range.startContainer, root, (el) => el.tagName === 'FIGCAPTION');
+  if (caption) {
+    // Enter at the end of an image caption continues after the figure; inside it, it breaks the line.
+    const tail = doc.createRange();
+    tail.setStart(range.startContainer, range.startOffset);
+    tail.setEnd(caption, caption.childNodes.length);
+    if (hasContent(tail.cloneContents())) {
+      insertLineBreak(root, range);
+      return true;
+    }
+    const p = doc.createElement(defaultTag);
+    p.appendChild(doc.createElement('br'));
+    (caption.parentElement ?? caption).after(p);
+    caretInto(p);
+    return true;
+  }
   let block = lineOf(range.startContainer, root);
   if (!block) {
     wrapLooseInline(root, defaultTag);
@@ -721,3 +737,45 @@ export function normalizeRoot(root: HTMLElement, enter: EnterMode): void {
 }
 
 export { CONTAINER_TAGS };
+
+/**
+ * Backspace/Delete around an image caption, which the browser would merge with the image or the next block.
+ * Returns true if the key was handled (the caller cancels it): at the edges of a caption nothing happens; in an
+ * empty block right after a figure, Backspace removes the block and moves into the caption.
+ */
+export function figureDelete(root: HTMLElement, range: Range, backward: boolean, beforeChange?: () => void): boolean {
+  if (!range.collapsed) {
+    return false;
+  }
+  const doc = root.ownerDocument;
+  const edge = (el: HTMLElement): boolean => {
+    const r = doc.createRange();
+    if (backward) {
+      r.setStart(el, 0);
+      r.setEnd(range.startContainer, range.startOffset);
+    } else {
+      r.setStart(range.startContainer, range.startOffset);
+      r.setEnd(el, el.childNodes.length);
+    }
+    return !hasContent(r.cloneContents());
+  };
+  const caption = closest(range.startContainer, root, (el) => el.tagName === 'FIGCAPTION');
+  if (caption) {
+    return edge(caption);
+  }
+  const block = closestBlock(range.startContainer, root);
+  if (!block || !edge(block)) {
+    return false;
+  }
+  const neighbour = backward ? block.previousElementSibling : block.nextElementSibling;
+  const figCaption = neighbour?.tagName === 'FIGURE' ? neighbour.querySelector<HTMLElement>(':scope > figcaption') : null;
+  if (!figCaption) {
+    return false;
+  }
+  if (backward && !hasContent(block)) {
+    beforeChange?.();
+    block.remove();
+    caretInto(figCaption, true);
+  }
+  return true;
+}

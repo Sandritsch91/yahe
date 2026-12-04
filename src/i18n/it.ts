@@ -67,6 +67,7 @@ export const it: Language = {
     'Alternative Text': 'Testo alternativo',
     Replace: 'Sostituisci',
     'Change Size': 'Modifica dimensione',
+    'Image Caption': "Didascalia dell'immagine",
     Width: 'Larghezza',
     'File type is not allowed.': 'Tipo di file non consentito.',
     'The file is too large.': 'Il file è troppo grande.',

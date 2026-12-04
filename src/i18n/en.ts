@@ -74,6 +74,7 @@ export const en: Language = {
     'Alternative Text': 'Alternative Text',
     Replace: 'Replace',
     'Change Size': 'Change Size',
+    'Image Caption': 'Image Caption',
     Width: 'Width',
     'File type is not allowed.': 'File type is not allowed.',
     'The file is too large.': 'The file is too large.',

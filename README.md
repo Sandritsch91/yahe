@@ -8,7 +8,7 @@ A dependency-free WYSIWYG HTML editor written in TypeScript, with an API modelle
 `toolbarButtons`, `pluginsEnabled` and so on. yahe is an independent project and has no connection with Froala.
 
 - Formatting, headings, lists, quotes, alignment, indentation, colours, fonts
-- Links with styles and predefined lists; images with upload, paste, drop, alignment and resizing
+- Links with styles and predefined lists; images with upload, paste, drop, alignment, captions and resizing
 - Tables with header rows, merged cells, row/column/cell operations and styles
 - Find and replace, word and character counters, autosave of drafts
 - Markdown-style typing shortcuts (`# `, `- `, `**bold**`, ...) and automatic links for typed URLs

@@ -132,8 +132,6 @@ import {
 | `normalizeUrl(editor, url)` | Applies `linkAutoPrefix` and the scheme check; returns `null` for unsafe URLs. |
 | `findMatches(editor.el, query, {matchCase?, wholeWord?})` | Ranges of every occurrence of `query`, in document order. Matches can span inline markup, not blocks. |
 | `replaceRange(range, text)` | Replaces the text of a range (e.g. a match), keeping the formatting where it starts. Wrap changes in `editor.undo.saveStep()` / `editor.contentChanged()`. |
-
-Types: `YaheOptions`, `Language`, `EventHandler`, `CommandDefinition`, `PluginFactory`, `LinkData`,
 | `clearDraft(editor)` | Removes the autosaved draft of an editor (`autosaveKey`), e.g. after your code saved the content. |
 | `readDraft(editor)` | The autosaved draft, `{html, time}`, or `null`. |
 

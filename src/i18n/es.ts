@@ -67,6 +67,7 @@ export const es: Language = {
     'Alternative Text': 'Texto alternativo',
     Replace: 'Reemplazar',
     'Change Size': 'Cambiar tamaño',
+    'Image Caption': 'Pie de imagen',
     Width: 'Ancho',
     'File type is not allowed.': 'Este tipo de archivo no está permitido.',
     'The file is too large.': 'El archivo es demasiado grande.',

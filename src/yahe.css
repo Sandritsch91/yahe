@@ -408,6 +408,24 @@
   height: auto;
 }
 
+.yahe-view figure {
+  margin: 0 0 0.8em;
+}
+
+.yahe-view figure img {
+  display: block;
+}
+
+.yahe-view figure[style*="center"] img {
+  margin-inline: auto;
+}
+
+.yahe-view figcaption {
+  margin-top: 0.3em;
+  color: var(--yahe-muted, inherit);
+  font-size: 0.875em;
+}
+
 .yahe-view hr {
   border: 0;
   border-top: 1px solid var(--yahe-border, #d0d7de);

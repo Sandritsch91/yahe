@@ -11,7 +11,7 @@ import { cleanOfficeHtml, isSafeUrl, parseHtml, sanitize, type SanitizeOptions }
 import {
   type SavedSelection, caretInto, getRange, restoreSelection, saveSelection, setCaret, setRange,
 } from './selection';
-import { insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
+import { figureDelete, insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
 import { moveToCell } from './table';
 
 /** A toolbar command. Register your own with `Yahe.registerCommand()`. */
@@ -1511,6 +1511,22 @@ export class Yahe {
       e.preventDefault();
       this.exec('imageRemove');
       return;
+    }
+    const deleting = /^delete(Content|Word|SoftLine|HardLine)(Backward|Forward)$/.exec(e.inputType);
+    if (deleting && this.el.querySelector('figcaption')) {
+      let changed = false;
+      const beforeChange = (): void => {
+        this.flushTyping();
+        this.historyStack.save();
+        changed = true;
+      };
+      if (figureDelete(this.el, this.range(), deleting[2] === 'Backward', beforeChange)) {
+        e.preventDefault();
+        if (changed) {
+          this.contentChanged();
+        }
+        return;
+      }
     }
     switch (e.inputType) {
       case 'insertParagraph':

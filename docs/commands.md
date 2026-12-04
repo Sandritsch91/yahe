@@ -24,7 +24,7 @@ Use these names in `toolbarButtons` and with `editor.commands.exec(name, value)`
 | `insertLink` | `link` | | Link popup (also edits the link at the caret). |
 | `linkOpen`, `linkEdit`, `linkStyle`, `linkRemove` | `link` | | Buttons of the link bar. |
 | `insertImage` | `image` | | Image popup: upload, drop or URL. |
-| `imageReplace`, `imageAlign`, `imageAlt`, `imageSize`, `imageRemove` | `image` | `imageAlign`: `left`, `center`, `right`, `''` | Buttons of the image bar. |
+| `imageReplace`, `imageAlign`, `imageCaption`, `imageAlt`, `imageSize`, `imageRemove` | `image` | `imageAlign`: `left`, `center`, `right`, `''` | Buttons of the image bar; `imageCaption` toggles a `<figure>`/`<figcaption>` around the selected image. |
 | `insertTable` | `table` | | Size grid. |
 | `tableHeader`, `tableRemove` | `table` | | Toggle the header row; delete the table. |
 | `tableRows` | `table` | `above`, `below`, `delete` | |

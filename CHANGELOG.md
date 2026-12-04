@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Autosave (`autosaveKey`, `autosaveInterval`): drafts are kept in localStorage and offered for restoring when
   the editor starts; submitting the form or `clearDraft(editor)` removes them. Events `autosave.saved`,
   `autosave.beforeRestore`, `autosave.restored`.
+- Image captions: the caption button of the image bar (`imageCaption`) wraps the image in `<figure>` with an
+  editable `<figcaption>`; alignment moves to the figure, and removing the image removes the figure.
 - End-to-end tests in real Chromium, Firefox and WebKit with Playwright (`npm run test:e2e`), run in CI.
 
 ### Security

@@ -67,6 +67,7 @@ export const de: Language = {
     'Alternative Text': 'Alternativtext',
     Replace: 'Ersetzen',
     'Change Size': 'Größe ändern',
+    'Image Caption': 'Bildunterschrift',
     Width: 'Breite',
     'File type is not allowed.': 'Dieser Dateityp ist nicht erlaubt.',
     'The file is too large.': 'Die Datei ist zu groß.',

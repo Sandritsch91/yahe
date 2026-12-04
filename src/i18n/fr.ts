@@ -67,6 +67,7 @@ export const fr: Language = {
     'Alternative Text': 'Texte alternatif',
     Replace: 'Remplacer',
     'Change Size': 'Modifier la taille',
+    'Image Caption': "Légende de l'image",
     Width: 'Largeur',
     'File type is not allowed.': "Ce type de fichier n'est pas autorisé.",
     'The file is too large.': 'Le fichier est trop volumineux.',

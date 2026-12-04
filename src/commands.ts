@@ -740,11 +740,14 @@ Yahe.registerCommand('imageRemove', {
     const img = this.selectedImage;
     if (img) {
       this.deselectImage();
-      const parent = img.parentElement;
+      // An image with a caption goes together with its <figure>.
+      const figure = figureOf(img);
+      const gone = figure ?? img;
+      const parent = gone.parentElement;
       const r = this.el.ownerDocument.createRange();
-      r.setStartBefore(img);
+      r.setStartBefore(gone);
       r.collapse(true);
-      img.remove();
+      gone.remove();
       if (parent && parent !== this.el) {
         fillEmpty(parent);
       }
@@ -767,26 +770,117 @@ Yahe.registerCommand('imageAlign', {
   options: IMAGE_ALIGN,
   value() {
     const img = this.selectedImage;
-    if (!img) return '';
-    if (img.style.float === 'left' || img.style.float === 'right') return img.style.float;
-    return img.style.display === 'block' ? 'center' : '';
+    return img ? alignmentOf(alignTarget(img)) : '';
   },
   exec(value) {
     const img = this.selectedImage;
-    if (!img) return;
-    img.style.removeProperty('float');
-    img.style.removeProperty('display');
-    img.style.removeProperty('margin');
-    img.style.removeProperty('margin-left');
-    img.style.removeProperty('margin-right');
-    if (value === 'left' || value === 'right') {
-      img.style.float = value;
-      img.style.margin = value === 'left' ? '0 1em 1em 0' : '0 0 1em 1em';
-    } else if (value === 'center') {
-      img.style.display = 'block';
-      img.style.margin = '0 auto';
+    if (img) {
+      setAlignment(alignTarget(img), value ?? '');
     }
-    if (!img.getAttribute('style')) img.removeAttribute('style');
+  },
+});
+
+/** The <figure> of a captioned image. */
+function figureOf(img: HTMLImageElement): HTMLElement | null {
+  const parent = img.parentElement;
+  return parent?.tagName === 'FIGURE' && parent.querySelector(':scope > figcaption') ? parent : null;
+}
+
+/** A captioned image is aligned through its <figure>, so the caption moves with it. */
+function alignTarget(img: HTMLImageElement): HTMLElement {
+  return figureOf(img) ?? img;
+}
+
+function alignmentOf(el: HTMLElement): string {
+  if (el.style.float === 'left' || el.style.float === 'right') return el.style.float;
+  if (el.tagName === 'FIGURE') return el.style.textAlign === 'center' ? 'center' : '';
+  return el.style.display === 'block' ? 'center' : '';
+}
+
+function setAlignment(el: HTMLElement, value: string): void {
+  for (const prop of ['float', 'display', 'margin', 'margin-left', 'margin-right', 'text-align']) {
+    el.style.removeProperty(prop);
+  }
+  if (value === 'left' || value === 'right') {
+    el.style.float = value;
+    el.style.margin = value === 'left' ? '0 1em 1em 0' : '0 0 1em 1em';
+  } else if (value === 'center') {
+    if (el.tagName === 'FIGURE') {
+      el.style.textAlign = 'center';
+    } else {
+      el.style.display = 'block';
+      el.style.margin = '0 auto';
+    }
+  }
+  if (!el.getAttribute('style')) el.removeAttribute('style');
+}
+
+const CAPTION_BLOCKS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'ADDRESS']);
+
+/** Wraps the image in a <figure> with an empty <figcaption> and puts the caret into the caption. */
+function addCaption(editor: Yahe, img: HTMLImageElement): void {
+  const doc = editor.el.ownerDocument;
+  const caption = doc.createElement('figcaption');
+  caption.appendChild(doc.createElement('br'));
+  if (img.parentElement?.tagName === 'FIGURE') {
+    // A <figure> without a caption (pasted, or from html.set) only needs the caption.
+    img.parentElement.appendChild(caption);
+    editor.deselectImage();
+    caretInto(caption);
+    return;
+  }
+  const figure = doc.createElement('figure');
+  const block = closest(img, editor.el, (el) => isElement(el) && CAPTION_BLOCKS.has(el.tagName));
+  const alignment = alignmentOf(img);
+  if (block && block.parentElement && !Array.from(block.childNodes).some((n) => n !== img && hasContent(n))) {
+    // The image is alone in its paragraph: the figure takes the paragraph's place.
+    block.replaceWith(figure);
+  } else if (block && block.parentElement) {
+    // Text around the image stays in the paragraph; the figure follows it.
+    block.after(figure);
+    img.remove();
+    fillEmpty(block);
+  } else {
+    // In a list item, a table cell or directly in the content (enter mode br): the figure stays in place.
+    img.replaceWith(figure);
+  }
+  setAlignment(img, '');
+  figure.append(img, caption);
+  setAlignment(figure, alignment);
+  editor.deselectImage();
+  caretInto(caption);
+}
+
+/** Unwraps a captioned image into a paragraph of its own; the caption text is removed. */
+function removeCaption(editor: Yahe, figure: HTMLElement, img: HTMLImageElement): void {
+  const alignment = alignmentOf(figure);
+  const mode = editor.opts.enter;
+  let target: HTMLElement | HTMLImageElement = img;
+  if (mode !== 'br' && !closest(figure, editor.el, (el) => ['LI', 'TD', 'TH'].includes(el.tagName))) {
+    target = editor.el.ownerDocument.createElement(mode);
+    target.appendChild(img);
+  }
+  figure.replaceWith(target);
+  setAlignment(img, alignment);
+  editor.selectImage(img);
+}
+
+Yahe.registerCommand('imageCaption', {
+  title: 'Image Caption',
+  plugin: 'image',
+  active() {
+    const img = this.selectedImage;
+    return !!img && !!figureOf(img);
+  },
+  exec() {
+    const img = this.selectedImage;
+    if (!img) return;
+    const figure = figureOf(img);
+    if (figure) {
+      removeCaption(this, figure, img);
+    } else {
+      addCaption(this, img);
+    }
   },
 });
 
@@ -1178,7 +1272,7 @@ Yahe.registerPlugin('contextBars', (editor) => {
       return;
     }
     const buttons = kind === 'image'
-      ? ['imageReplace', 'imageAlign', 'imageAlt', 'imageSize', '|', 'imageRemove']
+      ? ['imageReplace', 'imageAlign', 'imageCaption', 'imageAlt', 'imageSize', '|', 'imageRemove']
       : kind === 'link'
         ? ['linkOpen', 'linkEdit', 'linkStyle', 'linkRemove']
         : editor.opts.tableEditButtons;
