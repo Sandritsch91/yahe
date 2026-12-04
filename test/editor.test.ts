@@ -841,3 +841,21 @@ describe('drop', () => {
     await tick();
   });
 });
+
+describe('undo and the selected image', () => {
+  it('selecting an image adds no undo step, and undo brings back no selection class', () => {
+    const ed = make('<p>a<img src="/x.png"></p><p>b</p>');
+    const img = (): HTMLImageElement => ed.el.querySelector('img')!;
+    const steps = ed.historyStack.size;
+    img().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    ed.undo.saveStep();
+    expect(ed.historyStack.size).toBe(steps);
+    ed.commands.exec('imageAlign', 'center');
+    ed.undo.run();
+    expect(ed.el.innerHTML).toBe('<p>a<img src="/x.png"></p><p>b</p>');
+    expect(ed.undo.canDo()).toBe(false);
+    ed.undo.redo();
+    expect(img().classList.contains('yahe-img-selected')).toBe(false);
+    expect(img().style.display).toBe('block');
+  });
+});

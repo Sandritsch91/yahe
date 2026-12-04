@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Videos can be resized with a handle, like images (option `videoResize`). The new size is kept in the video's
   `width` and `height` attributes, with the aspect ratio unchanged.
 
+### Fixed
+
+- Selecting an image no longer adds an undo step that changes nothing, and undo no longer leaves an image
+  outlined as selected when it is not.
+
 ## [0.1.1] - 2026-12-04
 
 ### Fixed

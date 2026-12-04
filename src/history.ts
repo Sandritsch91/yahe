@@ -1,3 +1,4 @@
+import { unmarkedHtml } from './dom';
 import { type SavedSelection, restoreSelection, saveSelection } from './selection';
 
 interface Step {
@@ -18,9 +19,12 @@ export class History {
     private readonly limit: () => number,
   ) {}
 
-  /** Records the current state if it differs from the last one. Returns true if a step was added. */
+  /**
+   * Records the current state if it differs from the last one. Returns true if a step was added. The selected
+   * image's or video's class is left out: selecting is not a change, and undo must not bring the class back.
+   */
   save(): boolean {
-    const html = this.root.innerHTML;
+    const html = unmarkedHtml(this.root);
     const current = this.stack[this.index];
     const selection = saveSelection(this.root);
     if (current && current.html === html) {

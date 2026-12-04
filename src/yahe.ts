@@ -10,6 +10,7 @@ import {
   isText,
   isTextBlock,
   plainText,
+  removeSelectionMarks,
   stripEditorStyles,
 } from './dom';
 import { cleanZwsp } from './format';
@@ -465,12 +466,7 @@ export class Yahe {
   private getHtml(): string {
     const clone = this.el.cloneNode(true) as HTMLElement;
     cleanZwsp(clone);
-    for (const el of Array.from(clone.querySelectorAll('.yahe-img-selected, .yahe-video-selected'))) {
-      el.classList.remove('yahe-img-selected', 'yahe-video-selected');
-      if (!el.getAttribute('class')) {
-        el.removeAttribute('class');
-      }
-    }
+    removeSelectionMarks(clone);
     // A trailing <br> in a non-empty block is only there for the browser.
     for (const br of Array.from(clone.querySelectorAll('br'))) {
       const parent = br.parentElement!;

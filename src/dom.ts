@@ -429,3 +429,26 @@ export function setAlignment(el: HTMLElement, value: string): void {
   }
   if (!el.getAttribute('style')) el.removeAttribute('style');
 }
+
+/** Classes the editor puts on the selected image or video. They are not content. */
+const SELECTION_MARKS = ['yahe-img-selected', 'yahe-video-selected'];
+
+/** Removes the selection classes from the elements under `root` (and empty class attributes they leave). */
+export function removeSelectionMarks(root: ParentNode): void {
+  for (const el of Array.from(root.querySelectorAll(SELECTION_MARKS.map((c) => `.${c}`).join(', ')))) {
+    el.classList.remove(...SELECTION_MARKS);
+    if (!el.getAttribute('class')) {
+      el.removeAttribute('class');
+    }
+  }
+}
+
+/** The inner HTML of `root` without the selection classes. */
+export function unmarkedHtml(root: HTMLElement): string {
+  if (!root.querySelector(SELECTION_MARKS.map((c) => `.${c}`).join(', '))) {
+    return root.innerHTML;
+  }
+  const clone = root.cloneNode(true) as HTMLElement;
+  removeSelectionMarks(clone);
+  return clone.innerHTML;
+}
