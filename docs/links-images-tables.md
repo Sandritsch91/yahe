@@ -99,6 +99,10 @@ Only providers in `videoAllowedProviders` are accepted, and their iframes are re
 `tableDefaultWidth`; with a percentage width, the columns get equal percentage widths, recalculated when columns
 are added or removed.
 
+To resize a column, drag the border between two columns (`tableResize`; mouse or pen). The width moves from one
+column to the other, so the table keeps its width; the cells of the two columns get widths in % of the table, or
+in px if the table's width is in px. Merged cells across the border keep their width.
+
 With the caret in a table, the table bar (`tableEditButtons`) appears:
 
 - **Header**: toggles a `<thead>` row of `<th>` cells.

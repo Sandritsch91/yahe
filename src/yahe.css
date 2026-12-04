@@ -849,6 +849,27 @@
   display: none;
 }
 
+/* The column border handle of a table (plugin tableResize): a strip centred on the border. */
+.yahe-col-resize {
+  position: absolute;
+  z-index: 3;
+  width: 7px;
+  margin-inline-start: -3px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.yahe-col-resize::after {
+  content: '';
+  position: absolute;
+  inset: 0 2px;
+  background: var(--yahe-accent);
+}
+
+.yahe-col-resize[hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .yahe-btn,
   .yahe-menu-item,

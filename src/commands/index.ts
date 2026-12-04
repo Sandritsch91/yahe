@@ -14,5 +14,6 @@ import './tables';
 import './characters';
 import './context-bars';
 import './media-resize';
+import './table-resize';
 
 export { insertTable } from './tables';

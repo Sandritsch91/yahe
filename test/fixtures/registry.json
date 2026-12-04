@@ -60,6 +60,7 @@
     "video",
     "contextBars",
     "imageResize",
+    "tableResize",
     "autoformat",
     "autosave",
     "inlineToolbar"

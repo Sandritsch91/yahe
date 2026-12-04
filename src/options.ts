@@ -200,6 +200,8 @@ export interface YaheOptions {
   tableEditButtons: string[];
   /** Default CSS width of new tables. */
   tableDefaultWidth: string;
+  /** Resize table columns by dragging the border between them. */
+  tableResize: boolean;
 
   // --- Special characters ---
   /** Character sets of the special characters popup. */
@@ -554,6 +556,7 @@ export const DEFAULTS: YaheOptions = {
     'tableCellStyle',
   ],
   tableDefaultWidth: '100%',
+  tableResize: true,
 
   specialCharactersSets: DEFAULT_SPECIAL_CHARACTERS,
 

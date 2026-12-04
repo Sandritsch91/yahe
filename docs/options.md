@@ -149,6 +149,7 @@ Word, LibreOffice and Google Docs markup is cleaned before the sanitizer runs: c
 | `tableCellStyles` | `Record<string, string>` | `{}` | Classes offered for cells: class → label. |
 | `tableEditButtons` | `string[]` | header, remove, rows, columns, style, cells, alignment, cell style | Buttons of the bar shown while the caret is in a table. |
 | `tableDefaultWidth` | `string` | `'100%'` | CSS width of new tables. With a percentage, columns get equal percentage widths. |
+| `tableResize` | `boolean` | `true` | Resize columns by dragging the border between two columns with the mouse or a pen. The two columns' cells get new widths in % of the table (in px if the table's width is in px); the table keeps its width. |
 
 ## Special characters
 
