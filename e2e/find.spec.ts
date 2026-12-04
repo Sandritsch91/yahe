@@ -15,7 +15,7 @@ test.describe('find and replace', () => {
     // Highlights where the browser has the Custom Highlight API.
     const highlighted = await page.evaluate(() => {
       const css = (window as unknown as { CSS: { highlights?: Map<string, { size: number }> } }).CSS;
-      return css.highlights ? css.highlights.get('yahe-find')?.size ?? 0 : -1;
+      return css.highlights ? (css.highlights.get('yahe-find')?.size ?? 0) : -1;
     });
     expect([3, -1]).toContain(highlighted);
 
@@ -31,7 +31,13 @@ test.describe('find and replace', () => {
     expect(await page.evaluate(() => getSelection()!.toString())).toBe('cat');
     expect(await page.evaluate(() => document.activeElement === window.editor.el)).toBe(true);
     // Highlights are gone.
-    expect(await page.evaluate(() => (window as unknown as { CSS: { highlights?: Map<string, unknown> } }).CSS.highlights?.has('yahe-find') ?? false)).toBe(false);
+    expect(
+      await page.evaluate(
+        () =>
+          (window as unknown as { CSS: { highlights?: Map<string, unknown> } }).CSS.highlights?.has('yahe-find') ??
+          false,
+      ),
+    ).toBe(false);
 
     // Typing replaces the selected match.
     await page.keyboard.type('bird');

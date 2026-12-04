@@ -3,7 +3,9 @@ import { caret, html, setup } from './helpers';
 
 // The provider is never contacted: its embed page is answered locally.
 test.beforeEach(async ({ page }) => {
-  await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<body style="background:#000">video</body>' }));
+  await page.route('https://www.youtube-nocookie.com/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<body style="background:#000">video</body>' }),
+  );
 });
 
 test('a video is inserted from a link, selected with a click and removed with Backspace', async ({ page }) => {
@@ -26,7 +28,10 @@ test('a video is inserted from a link, selected with a click and removed with Ba
 });
 
 test('the video bar aligns the video', async ({ page }) => {
-  const editor = await setup(page, '<p>a</p><p><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"></iframe></p>');
+  const editor = await setup(
+    page,
+    '<p>a</p><p><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"></iframe></p>',
+  );
   await editor.locator('iframe').click({ force: true });
   await page.locator('.yahe-popup--context [data-cmd="videoAlign"]').click();
   await page.locator('.yahe-popup--menu [data-value="right"]').click();

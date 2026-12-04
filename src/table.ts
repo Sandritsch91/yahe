@@ -94,9 +94,7 @@ export function insertRow(table: HTMLTableElement, cell: Cell, below: boolean): 
       continue;
     }
     const pos = cellPosition(grid, slot);
-    const spansAcross = below
-      ? pos.row + (slot.rowSpan || 1) - 1 > target
-      : pos.row < target;
+    const spansAcross = below ? pos.row + (slot.rowSpan || 1) - 1 > target : pos.row < target;
     if (spansAcross) {
       if (!seen.has(slot)) {
         slot.rowSpan = (slot.rowSpan || 1) + 1;

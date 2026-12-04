@@ -53,7 +53,8 @@ describe('find and replace popup', () => {
     button(ed, 'findReplace').click();
     return menu(ed);
   };
-  const field = (popup: HTMLElement, i: number): HTMLInputElement => popup.querySelectorAll<HTMLInputElement>('input[type=text]')[i];
+  const field = (popup: HTMLElement, i: number): HTMLInputElement =>
+    popup.querySelectorAll<HTMLInputElement>('input[type=text]')[i];
   const btn = (popup: HTMLElement, label: string): HTMLButtonElement =>
     [...popup.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === label)!;
   const typeInto = (input: HTMLInputElement, value: string): void => {

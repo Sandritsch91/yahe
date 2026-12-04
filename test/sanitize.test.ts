@@ -1,5 +1,12 @@
 import { DEFAULTS } from '../src/options';
-import { cleanOfficeHtml, isSafeSrcset, isSafeUrl, sanitize, sanitizeStyle, type SanitizeOptions } from '../src/sanitize';
+import {
+  cleanOfficeHtml,
+  isSafeSrcset,
+  isSafeUrl,
+  sanitize,
+  sanitizeStyle,
+  type SanitizeOptions,
+} from '../src/sanitize';
 
 const opts: SanitizeOptions = {
   allowedTags: DEFAULTS.htmlAllowedTags,
@@ -51,7 +58,9 @@ describe('sanitize', () => {
 
   it('unwraps unknown tags but keeps their text', () => {
     expect(clean('<custom-el><em>text</em></custom-el>')).toBe('<em>text</em>');
-    expect(clean('<span>plain</span> <span style="color: red">red</span>')).toBe('plain <span style="color: red">red</span>');
+    expect(clean('<span>plain</span> <span style="color: red">red</span>')).toBe(
+      'plain <span style="color: red">red</span>',
+    );
     expect(clean('<font color="red">red</font>')).toBe('red');
   });
 
@@ -77,7 +86,9 @@ describe('sanitize', () => {
 
   it('checks every URL of a srcset when srcset is allowed', () => {
     const o = { allowedAttrs: [...opts.allowedAttrs, 'srcset'] };
-    expect(clean('<img src="a.png" srcset="a.png 1x, https://x.org/b.png 2x">', o)).toContain('srcset="a.png 1x, https://x.org/b.png 2x"');
+    expect(clean('<img src="a.png" srcset="a.png 1x, https://x.org/b.png 2x">', o)).toContain(
+      'srcset="a.png 1x, https://x.org/b.png 2x"',
+    );
     expect(clean('<img src="a.png" srcset="a.png 1x, javascript:alert(1) 2x">', o)).not.toMatch(/srcset|javascript/);
     expect(clean('<img src="a.png" srcset="data:image/png;base64,AAAA 1x">', o)).not.toContain('srcset');
     expect(isSafeSrcset('a.png, b.png 2x', ['https'])).toBe(true);
@@ -85,20 +96,27 @@ describe('sanitize', () => {
   });
 
   it('filters style properties', () => {
-    expect(sanitizeStyle('color: red; position: fixed; font-weight: bold', ['color', 'font-weight'])).toBe('color: red; font-weight: bold');
+    expect(sanitizeStyle('color: red; position: fixed; font-weight: bold', ['color', 'font-weight'])).toBe(
+      'color: red; font-weight: bold',
+    );
     expect(sanitizeStyle('color: red<', ['color'])).toBe('');
     expect(sanitizeStyle('nonsense; :x; color:', ['color'])).toBe('');
   });
 
   it('supports wildcard and denied attributes', () => {
-    expect(clean('<p data-x="1" data-y="2">x</p>', { allowedAttrs: ['data-*'] })).toBe('<p data-x="1" data-y="2">x</p>');
-    expect(clean('<p class="a" id="b">x</p>', { allowedAttrs: ['class', 'id'], deniedAttrs: ['id'] })).toBe('<p class="a">x</p>');
+    expect(clean('<p data-x="1" data-y="2">x</p>', { allowedAttrs: ['data-*'] })).toBe(
+      '<p data-x="1" data-y="2">x</p>',
+    );
+    expect(clean('<p class="a" id="b">x</p>', { allowedAttrs: ['class', 'id'], deniedAttrs: ['id'] })).toBe(
+      '<p class="a">x</p>',
+    );
   });
 });
 
 describe('cleanOfficeHtml', () => {
   it('removes Word noise', () => {
-    const word = '<!--[if gte mso 9]><xml>x</xml><![endif]--><p class="MsoNormal special" style="mso-bidi-font-weight:bold;color:red">A<o:p></o:p></p><p class="MsoListParagraph">B</p>';
+    const word =
+      '<!--[if gte mso 9]><xml>x</xml><![endif]--><p class="MsoNormal special" style="mso-bidi-font-weight:bold;color:red">A<o:p></o:p></p><p class="MsoListParagraph">B</p>';
     const out = cleanOfficeHtml(word);
     expect(out).not.toMatch(/mso|Mso|o:p|xml/);
     expect(out).toContain('class="special"');
@@ -106,7 +124,8 @@ describe('cleanOfficeHtml', () => {
   });
 
   it('unwraps the Google Docs wrapper and converts styled spans', () => {
-    const gdoc = '<b style="font-weight:normal;" id="docs-internal-guid-123"><p><span style="font-weight:700">B</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span><span style="font-weight:400;font-style:normal">N</span></p></b>';
+    const gdoc =
+      '<b style="font-weight:normal;" id="docs-internal-guid-123"><p><span style="font-weight:700">B</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span><span style="font-weight:400;font-style:normal">N</span></p></b>';
     const out = cleanOfficeHtml(gdoc);
     expect(out).not.toContain('docs-internal-guid');
     expect(out).toContain('<strong>B</strong>');

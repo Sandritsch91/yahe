@@ -26,9 +26,16 @@ function fakeLayout(width: number): () => void {
   return () => Object.defineProperty(HTMLElement.prototype, 'offsetTop', original);
 }
 
-const BUTTONS = [['bold', 'italic', 'underline'], ['formatUL', 'formatOL'], ['quote', 'insertHR'], ['undo', 'redo']];
-const mainCmds = (ed: ReturnType<typeof make>): string[] => Array.from(ed.toolbarEl.querySelectorAll<HTMLElement>(':scope > .yahe-group [data-cmd]')).map((b) => b.dataset.cmd!);
-const moreCmds = (ed: ReturnType<typeof make>): string[] => Array.from(ed.toolbarEl.querySelectorAll<HTMLElement>('.yahe-toolbar-more [data-cmd]')).map((b) => b.dataset.cmd!);
+const BUTTONS = [
+  ['bold', 'italic', 'underline'],
+  ['formatUL', 'formatOL'],
+  ['quote', 'insertHR'],
+  ['undo', 'redo'],
+];
+const mainCmds = (ed: ReturnType<typeof make>): string[] =>
+  Array.from(ed.toolbarEl.querySelectorAll<HTMLElement>(':scope > .yahe-group [data-cmd]')).map((b) => b.dataset.cmd!);
+const moreCmds = (ed: ReturnType<typeof make>): string[] =>
+  Array.from(ed.toolbarEl.querySelectorAll<HTMLElement>('.yahe-toolbar-more [data-cmd]')).map((b) => b.dataset.cmd!);
 
 describe('toolbarMore', () => {
   let restore: () => void = () => undefined;
@@ -72,12 +79,23 @@ describe('toolbarMore', () => {
 
   it('keeps the tab stop on a visible button and skips hidden ones with the arrow keys', () => {
     restore = fakeLayout(200);
-    const ed = make('<p>a</p>', { toolbarButtons: [['quote', 'insertHR'], ['bold', 'italic', 'underline'], ['formatUL', 'formatOL']], toolbarMore: true });
+    const ed = make('<p>a</p>', {
+      toolbarButtons: [
+        ['quote', 'insertHR'],
+        ['bold', 'italic', 'underline'],
+        ['formatUL', 'formatOL'],
+      ],
+      toolbarMore: true,
+    });
     const stop = ed.toolbarEl.querySelector<HTMLElement>('.yahe-btn[tabindex="0"]')!;
     expect(stop.closest('[hidden]')).toBeNull();
-    const visible = Array.from(ed.toolbarEl.querySelectorAll<HTMLElement>('.yahe-btn')).filter((b) => !b.closest('[hidden]'));
+    const visible = Array.from(ed.toolbarEl.querySelectorAll<HTMLElement>('.yahe-btn')).filter(
+      (b) => !b.closest('[hidden]'),
+    );
     visible[visible.length - 2].focus();
-    document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    document.activeElement!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }),
+    );
     expect(document.activeElement).toBe(ed.toolbarEl.querySelector('.yahe-btn--more'));
   });
 

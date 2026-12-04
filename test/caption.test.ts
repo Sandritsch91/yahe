@@ -4,7 +4,8 @@ const click = (el: Element): void => {
   el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 };
 const bar = (ed: ReturnType<typeof make>): Element => ed.box.querySelector('.yahe-popup--context')!;
-const captionButton = (ed: ReturnType<typeof make>): HTMLElement => bar(ed).querySelector<HTMLElement>('[data-cmd="imageCaption"]')!;
+const captionButton = (ed: ReturnType<typeof make>): HTMLElement =>
+  bar(ed).querySelector<HTMLElement>('[data-cmd="imageCaption"]')!;
 
 describe('image captions', () => {
   it('wraps an image that is alone in its paragraph in a figure and puts the caret into the caption', () => {
@@ -15,7 +16,9 @@ describe('image captions', () => {
     expect(ed.el.querySelector('figure')).not.toBeNull();
     expect(ed.selectedImage).toBeNull();
     type(ed, 'A cat');
-    expect(ed.html.get()).toBe('<p>a</p><figure><img src="/x.png" alt="x"><figcaption>A cat</figcaption></figure><p>b</p>');
+    expect(ed.html.get()).toBe(
+      '<p>a</p><figure><img src="/x.png" alt="x"><figcaption>A cat</figcaption></figure><p>b</p>',
+    );
     ed.undo.run();
     ed.undo.run();
     expect(ed.html.get()).toBe('<p>a</p><p><img src="/x.png" alt="x"></p><p>b</p>');
@@ -25,7 +28,9 @@ describe('image captions', () => {
     const ed = make('<p>before<img src="/x.png" alt="">after</p>');
     click(ed.el.querySelector('img')!);
     ed.commands.exec('imageCaption');
-    expect(ed.html.get()).toBe('<p>beforeafter</p><figure><img src="/x.png" alt=""><figcaption><br></figcaption></figure>');
+    expect(ed.html.get()).toBe(
+      '<p>beforeafter</p><figure><img src="/x.png" alt=""><figcaption><br></figcaption></figure>',
+    );
   });
 
   it('keeps the figure in place in list items and adds a caption to a figure without one', () => {
@@ -33,10 +38,14 @@ describe('image captions', () => {
     const [li, fig] = Array.from(ed.el.querySelectorAll('img'));
     ed.selectImage(li);
     ed.commands.exec('imageCaption');
-    expect(ed.el.querySelector('li')!.innerHTML).toBe('x<figure><img src="/x.png" alt=""><figcaption><br></figcaption></figure>');
+    expect(ed.el.querySelector('li')!.innerHTML).toBe(
+      'x<figure><img src="/x.png" alt=""><figcaption><br></figcaption></figure>',
+    );
     ed.selectImage(fig);
     ed.commands.exec('imageCaption');
-    expect(ed.el.querySelectorAll('figure')[1].innerHTML).toBe('<img src="/y.png" alt=""><figcaption><br></figcaption>');
+    expect(ed.el.querySelectorAll('figure')[1].innerHTML).toBe(
+      '<img src="/y.png" alt=""><figcaption><br></figcaption>',
+    );
   });
 
   it('keeps the link around a linked image', () => {
@@ -44,7 +53,9 @@ describe('image captions', () => {
     const img = ed.el.querySelector('img')!;
     ed.selectImage(img);
     ed.commands.exec('imageCaption');
-    expect(ed.html.get()).toBe('<figure><a href="/a"><img src="/x.png" alt=""></a><figcaption><br></figcaption></figure>');
+    expect(ed.html.get()).toBe(
+      '<figure><a href="/a"><img src="/x.png" alt=""></a><figcaption><br></figcaption></figure>',
+    );
     ed.selectImage(img);
     expect(ed.commands.isActive('imageCaption')).toBe(true);
     ed.commands.exec('imageCaption');
@@ -62,7 +73,9 @@ describe('image captions', () => {
   });
 
   it('removes the caption again, keeping the alignment', () => {
-    const ed = make('<figure style="float: right; margin: 0px 0px 1em 1em;"><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');
+    const ed = make(
+      '<figure style="float: right; margin: 0px 0px 1em 1em;"><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>',
+    );
     const img = ed.el.querySelector('img')!;
     click(img);
     expect(captionButton(ed).getAttribute('aria-pressed')).toBe('true');
@@ -127,7 +140,9 @@ describe('image captions', () => {
 
   it('removes an empty paragraph after the figure with Backspace and moves into the caption', () => {
     const changed = vi.fn();
-    const ed = make('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure><p><br></p>', { events: { contentChanged: changed } });
+    const ed = make('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure><p><br></p>', {
+      events: { contentChanged: changed },
+    });
     caretIn(ed.el.querySelector('p')!);
     expect(beforeInput(ed, 'deleteContentBackward').defaultPrevented).toBe(true);
     expect(ed.html.get()).toBe('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');

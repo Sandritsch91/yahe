@@ -1,6 +1,16 @@
 import {
-  cellHorizontalAlign, cellPosition, cellVerticalAlign, createTable, deleteColumn, deleteRow, insertColumn, insertRow,
-  mergeCells, splitCell, tableGrid, toggleHeader,
+  cellHorizontalAlign,
+  cellPosition,
+  cellVerticalAlign,
+  createTable,
+  deleteColumn,
+  deleteRow,
+  insertColumn,
+  insertRow,
+  mergeCells,
+  splitCell,
+  tableGrid,
+  toggleHeader,
 } from '../src/table';
 
 /** Builds a table from rows of cell specs: 'a' or 'a:2x1' (colspan x rowspan). */
@@ -38,7 +48,11 @@ afterEach(() => {
 
 describe('table grid', () => {
   it('resolves colspan and rowspan', () => {
-    const t = build([['a:2x1', 'b'], ['c:1x2', 'd', 'e'], ['f', 'g']]);
+    const t = build([
+      ['a:2x1', 'b'],
+      ['c:1x2', 'd', 'e'],
+      ['f', 'g'],
+    ]);
     expect(shape(t)).toEqual(['a|a|b', 'c|d|e', 'c|f|g']);
     const grid = tableGrid(t);
     expect(cellPosition(grid, cell(t, 'f'))).toEqual({ row: 2, col: 1 });
@@ -101,7 +115,10 @@ describe('rows', () => {
 
 describe('columns', () => {
   it('inserts columns left and right', () => {
-    const t = build([['a', 'b'], ['c', 'd']]);
+    const t = build([
+      ['a', 'b'],
+      ['c', 'd'],
+    ]);
     insertColumn(t, cell(t, 'a'), true);
     insertColumn(t, cell(t, 'a'), false);
     expect(shape(t)).toEqual(['_|a|_|b', '_|c|_|d']);
@@ -137,14 +154,23 @@ describe('columns', () => {
 
 describe('cells', () => {
   it('merges right and down, keeping both contents', () => {
-    const t = build([['a', 'b'], ['c', 'd']]);
+    const t = build([
+      ['a', 'b'],
+      ['c', 'd'],
+    ]);
     expect(mergeCells(t, cell(t, 'a'), 'right')).toBe(true);
     expect(t.rows[0].cells[0].innerHTML).toBe('a<br>b');
     expect(t.rows[0].cells[0].colSpan).toBe(2);
-    const t2 = build([['a', ''], ['c', 'd']]);
+    const t2 = build([
+      ['a', ''],
+      ['c', 'd'],
+    ]);
     mergeCells(t2, cell(t2, 'a'), 'right');
     expect(t2.rows[0].cells[0].innerHTML).toBe('a');
-    const t3 = build([['', 'b'], ['c', 'd']]);
+    const t3 = build([
+      ['', 'b'],
+      ['c', 'd'],
+    ]);
     mergeCells(t3, t3.rows[0].cells[0], 'down');
     expect(t3.rows[0].cells[0].textContent).toBe('c');
     expect(t3.rows[0].cells[0].rowSpan).toBe(2);

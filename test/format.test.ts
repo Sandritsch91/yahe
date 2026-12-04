@@ -94,7 +94,9 @@ describe('inline formats', () => {
   });
 
   it('clears formatting but keeps links', () => {
-    const ed = make('<p><strong><em>a</em></strong><span style="color: red">b</span><a href="/x" style="color: red">c</a></p>');
+    const ed = make(
+      '<p><strong><em>a</em></strong><span style="color: red">b</span><a href="/x" style="color: red">c</a></p>',
+    );
     selectBetween(ed, 'a', 'c');
     ed.commands.clearFormatting();
     expect(ed.html.get()).toBe('<p>ab<a href="/x">c</a></p>');

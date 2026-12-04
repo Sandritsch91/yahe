@@ -30,7 +30,9 @@ describe('links', () => {
     url.value = 'example.com';
     form.querySelector<HTMLInputElement>('input[type=checkbox]')!.checked = true;
     submit(form);
-    expect(ed.html.get()).toBe('<p>go <a href="https://example.com" target="_blank" rel="noopener noreferrer">here</a> now</p>');
+    expect(ed.html.get()).toBe(
+      '<p>go <a href="https://example.com" target="_blank" rel="noopener noreferrer">here</a> now</p>',
+    );
     expect(inserted).toHaveBeenCalledWith(ed.el.querySelector('a'));
   });
 
@@ -56,7 +58,10 @@ describe('links', () => {
   });
 
   it('edits and removes an existing link; link.beforeInsert can cancel', () => {
-    const ed = make('<p><a href="https://old.org">old</a></p>', { linkStyles: { 'btn btn-primary': 'Primary', 'btn-x': 'X' }, linkMultipleStyles: false });
+    const ed = make('<p><a href="https://old.org">old</a></p>', {
+      linkStyles: { 'btn btn-primary': 'Primary', 'btn-x': 'X' },
+      linkMultipleStyles: false,
+    });
     caret(ed, 'old', 1);
     button(ed, 'insertLink').click();
     const form = menu(ed).querySelector('form')!;
@@ -147,7 +152,7 @@ describe('images', () => {
     button(ed, 'insertImage').click();
     const m = menu(ed);
     expect(m.querySelectorAll('[role=tab]')).toHaveLength(2);
-    (m.querySelectorAll<HTMLElement>('[role=tab]')[1]).click();
+    m.querySelectorAll<HTMLElement>('[role=tab]')[1].click();
     const form = m.querySelector('form')!;
     const [url, alt] = Array.from(form.querySelectorAll<HTMLInputElement>('input'));
     url.value = 'javascript:x';
@@ -242,7 +247,17 @@ describe('images', () => {
   it('resizes the selected image with the handle', () => {
     const ed = make('<p><img src="/x.png"></p>');
     const img = ed.el.querySelector('img')!;
-    img.getBoundingClientRect = () => ({ width: 100, height: 50, left: 0, top: 0, right: 100, bottom: 50, x: 0, y: 0, toJSON() {} });
+    img.getBoundingClientRect = () => ({
+      width: 100,
+      height: 50,
+      left: 0,
+      top: 0,
+      right: 100,
+      bottom: 50,
+      x: 0,
+      y: 0,
+      toJSON() {},
+    });
     img.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     const handle = ed.box.querySelector<HTMLElement>('.yahe-resize-handle')!;
     expect(handle.hidden).toBe(false);
@@ -267,7 +282,10 @@ describe('images', () => {
 
   it('rejects files of the wrong type or size', () => {
     const errors: number[] = [];
-    const ed = make('<p>a</p>', { imageMaxSize: 3, events: { 'image.error': (e: { code: number }) => errors.push(e.code) } });
+    const ed = make('<p>a</p>', {
+      imageMaxSize: 3,
+      events: { 'image.error': (e: { code: number }) => errors.push(e.code) },
+    });
     ed.uploadImages([
       new File(['x'], 'a.txt', { type: 'text/plain' }),
       new File(['xxxx'], 'a.png', { type: 'image/png' }),
@@ -304,12 +322,18 @@ describe('images', () => {
       new Response('not json', { status: 200 }),
       new Response(JSON.stringify({ link: 'javascript:x' }), { status: 200 }),
     ];
-    vi.stubGlobal('fetch', vi.fn(async () => {
-      const r = responses.shift();
-      if (!r) throw new Error('offline');
-      return r;
-    }));
-    const ed = make('<p>a</p>', { imageUploadURL: '/upload', events: { 'image.error': (e: { message: string }) => errors.push(e.message) } });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        const r = responses.shift();
+        if (!r) throw new Error('offline');
+        return r;
+      }),
+    );
+    const ed = make('<p>a</p>', {
+      imageUploadURL: '/upload',
+      events: { 'image.error': (e: { message: string }) => errors.push(e.message) },
+    });
     for (let i = 0; i < 4; i++) {
       ed.uploadImages([new File(['x'], 'a.png', { type: 'image/png' })]);
       await tick();
@@ -381,7 +405,7 @@ describe('tables', () => {
     expect(ed.box.querySelector('.yahe-popup--context')!.getAttribute('data-kind')).toBe('table');
     // Below the table, so it does not cover the next row.
     expect(ed.popups.anchor('context')).toBe(ed.el.querySelector('table'));
-    const run =(cmd: string, value?: string): void => {
+    const run = (cmd: string, value?: string): void => {
       ed.updateUi();
       const bar = ed.box.querySelector('.yahe-popup--context')!;
       (bar.querySelector(`[data-cmd="${cmd}"]`) as HTMLElement).click();
@@ -452,7 +476,9 @@ describe('special characters', () => {
     select.value = '1';
     select.dispatchEvent(new Event('change'));
     expect(m.querySelector('.yahe-char')!.textContent).toBe('Α');
-    (Array.from(m.querySelectorAll<HTMLElement>('.yahe-char')).find((c) => c.textContent === 'π'))!.click();
+    Array.from(m.querySelectorAll<HTMLElement>('.yahe-char'))
+      .find((c) => c.textContent === 'π')!
+      .click();
     expect(ed.html.get()).toBe('<p>aπb</p>');
   });
 
@@ -475,7 +501,9 @@ describe('popups', () => {
     first.focus();
     first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
     expect((document.activeElement as HTMLElement).dataset.row).toBe('2');
-    (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    (document.activeElement as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }),
+    );
     expect((document.activeElement as HTMLElement).dataset.col).toBe('2');
     (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
     expect(document.activeElement).toBe(first);

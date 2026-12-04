@@ -27,7 +27,10 @@ export class PopupManager {
    * @param container element the popups are placed in (positioned)
    * @param viewport scrolling element whose visible area a context bar must stay inside
    */
-  constructor(private readonly container: HTMLElement, private readonly viewport?: HTMLElement) {
+  constructor(
+    private readonly container: HTMLElement,
+    private readonly viewport?: HTMLElement,
+  ) {
     container.ownerDocument.addEventListener('mousedown', this.onDocMouseDown, true);
   }
 

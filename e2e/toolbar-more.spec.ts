@@ -13,7 +13,9 @@ test('on a narrow screen the toolbar keeps one line and the rest opens with More
   await expect(row).toBeHidden();
 
   // Every visible group is on the More button's line.
-  const tops = await toolbar.locator(':scope > .yahe-group:visible').evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetTop));
+  const tops = await toolbar
+    .locator(':scope > .yahe-group:visible')
+    .evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetTop));
   expect(new Set(tops).size).toBe(1);
 
   await select(page, 'world');

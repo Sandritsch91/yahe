@@ -298,7 +298,9 @@ describe('Enter', () => {
     caretIn(ed.el);
     ed.el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
     ed.el.appendChild(document.createTextNode('にほ'));
-    ed.el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertCompositionText', isComposing: true }));
+    ed.el.dispatchEvent(
+      new InputEvent('input', { bubbles: true, inputType: 'insertCompositionText', isComposing: true }),
+    );
     expect(ed.el.innerHTML).toBe('にほ');
     const before = beforeInput(ed, 'insertCompositionText', { isComposing: true });
     expect(before.defaultPrevented).toBe(false);
@@ -309,7 +311,10 @@ describe('Enter', () => {
 
   it('removes the editor styles WebKit copies onto joined text', () => {
     const ed = make('<p>ab</p>');
-    ed.el.firstElementChild!.insertAdjacentHTML('beforeend', '<span style="font-family: var(--yahe-content-font); font-size: var(--yahe-font-size);">cd</span><span style="color: red; font-size: var(--yahe-font-size)">e</span>');
+    ed.el.firstElementChild!.insertAdjacentHTML(
+      'beforeend',
+      '<span style="font-family: var(--yahe-content-font); font-size: var(--yahe-font-size);">cd</span><span style="color: red; font-size: var(--yahe-font-size)">e</span>',
+    );
     caret(ed, 'cd', 1);
     type(ed, 'X');
     expect(ed.html.get()).toBe('<p>abcXd<span style="color: red">e</span></p>');

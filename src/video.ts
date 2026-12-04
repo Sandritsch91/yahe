@@ -31,10 +31,14 @@ function videoPopup(editor: Yahe, close: () => void): HTMLElement {
   const id = `yahe-${Math.random().toString(36).slice(2, 8)}`;
   const input = h('input', { type: 'text', class: 'yahe-input', id: `${id}-url`, placeholder: 'https://' });
   const error = h('p', { class: 'yahe-error', role: 'alert', hidden: true });
-  const form = h('form', { class: 'yahe-form' },
-    h('label', { for: input.id }, editor.t('Video link or embed code')), input,
+  const form = h(
+    'form',
+    { class: 'yahe-form' },
+    h('label', { for: input.id }, editor.t('Video link or embed code')),
+    input,
     error,
-    h('div', { class: 'yahe-form-buttons' }, h('button', { type: 'submit', class: 'yahe-button' }, editor.t('Insert'))));
+    h('div', { class: 'yahe-form-buttons' }, h('button', { type: 'submit', class: 'yahe-button' }, editor.t('Insert'))),
+  );
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let value = input.value.trim();
@@ -58,7 +62,9 @@ function videoPopup(editor: Yahe, close: () => void): HTMLElement {
     editor.undo.saveStep();
     // A paragraph of its own (in the enter mode's tag), except where blocks do not belong.
     const tag = editor.opts.enter;
-    const bare = tag === 'br' || !!closest(range.startContainer, editor.el, (el) => ['LI', 'TD', 'TH', 'DT', 'DD'].includes(el.tagName));
+    const bare =
+      tag === 'br' ||
+      !!closest(range.startContainer, editor.el, (el) => ['LI', 'TD', 'TH', 'DT', 'DD'].includes(el.tagName));
     editor.html.insert(bare ? frame.outerHTML : `<${tag}>${frame.outerHTML}</${tag}>`);
     const inserted = Array.from(editor.el.querySelectorAll('iframe')).find((f) => !before.has(f));
     if (inserted) {
@@ -130,12 +136,15 @@ Yahe.registerPlugin('video', (editor) => {
   editor.events.on('click', (e: MouseEvent) => {
     if (editor.edit.isDisabled()) return;
     const target = e.target as Element;
-    const frame = target.tagName === 'IFRAME'
-      ? (target as HTMLIFrameElement)
-      : Array.from(editor.el.querySelectorAll('iframe')).find((f) => {
-        const r = f.getBoundingClientRect();
-        return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      });
+    const frame =
+      target.tagName === 'IFRAME'
+        ? (target as HTMLIFrameElement)
+        : Array.from(editor.el.querySelectorAll('iframe')).find((f) => {
+            const r = f.getBoundingClientRect();
+            return (
+              r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+            );
+          });
     if (frame) {
       selectVideo(editor, frame);
       editor.updateUi();

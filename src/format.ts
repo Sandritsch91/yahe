@@ -3,7 +3,17 @@
  * removing them again. Works on the DOM with ranges; it does not use document.execCommand.
  */
 import {
-  BLOCK_TAGS, ZWSP, closest, hasContent, isElement, isText, isolate, normalizeInline, splitRangeText, textNodes, unwrap,
+  BLOCK_TAGS,
+  ZWSP,
+  closest,
+  hasContent,
+  isElement,
+  isText,
+  isolate,
+  normalizeInline,
+  splitRangeText,
+  textNodes,
+  unwrap,
 } from './dom';
 import { normalizeText, setRange } from './selection';
 
@@ -11,8 +21,25 @@ export type Matcher = (el: HTMLElement) => boolean;
 
 /** Inline elements that hold formatting (cleared by clearFormatting). Links are kept. */
 export const FORMAT_TAGS = new Set([
-  'STRONG', 'B', 'EM', 'I', 'U', 'S', 'STRIKE', 'DEL', 'INS', 'SUB', 'SUP', 'MARK', 'SMALL', 'SPAN', 'FONT',
-  'CODE', 'KBD', 'BIG', 'TT',
+  'STRONG',
+  'B',
+  'EM',
+  'I',
+  'U',
+  'S',
+  'STRIKE',
+  'DEL',
+  'INS',
+  'SUB',
+  'SUP',
+  'MARK',
+  'SMALL',
+  'SPAN',
+  'FONT',
+  'CODE',
+  'KBD',
+  'BIG',
+  'TT',
 ]);
 
 /** Inline tags normalizeInline merges and prunes. */
@@ -112,8 +139,7 @@ export function applyInline(root: HTMLElement, range: Range, create: () => HTMLE
   }
   const nodes = selectedText(range, root);
   const selected = new Set<Node>(nodes);
-  const fullySelected = (el: Node): boolean =>
-    textNodes(el).every((t) => selected.has(t) || !t.data.length);
+  const fullySelected = (el: Node): boolean => textNodes(el).every((t) => selected.has(t) || !t.data.length);
   const targets: Node[] = [];
   for (const t of nodes) {
     if (closest(t, root, match)) {
@@ -123,8 +149,11 @@ export function applyInline(root: HTMLElement, range: Range, create: () => HTMLE
     // <em>a</em><u>b</u> instead of one per text node.
     let n: Node = t;
     while (
-      isElement(n.parentNode) && n.parentNode !== root && !isBlockLike(n.parentNode) &&
-      !match(n.parentNode) && fullySelected(n.parentNode)
+      isElement(n.parentNode) &&
+      n.parentNode !== root &&
+      !isBlockLike(n.parentNode) &&
+      !match(n.parentNode) &&
+      fullySelected(n.parentNode)
     ) {
       n = n.parentNode;
     }
@@ -264,7 +293,13 @@ export function cleanZwsp(root: HTMLElement, keep?: Node | null): void {
     if (!t.data) {
       t.remove();
     }
-    while (isElement(parent) && parent !== root && FORMAT_TAGS.has(parent.tagName) && !hasContent(parent) && !parent.querySelector('br,img')) {
+    while (
+      isElement(parent) &&
+      parent !== root &&
+      FORMAT_TAGS.has(parent.tagName) &&
+      !hasContent(parent) &&
+      !parent.querySelector('br,img')
+    ) {
       const up: Node | null = parent.parentNode;
       parent.remove();
       parent = up;

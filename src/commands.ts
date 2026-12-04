@@ -1,18 +1,45 @@
 /**
  * The built-in commands (toolbar buttons) and the popups they open.
  */
-import { align, alignAt, inQuote, indent, lineOf, listTypeAt, paragraphFormatAt, setParagraphFormat, toggleList, toggleQuote } from './blocks';
+import {
+  align,
+  alignAt,
+  inQuote,
+  indent,
+  lineOf,
+  listTypeAt,
+  paragraphFormatAt,
+  setParagraphFormat,
+  toggleList,
+  toggleQuote,
+} from './blocks';
 import { alignmentOf, closest, escapeHtml, fillEmpty, h, hasContent, isElement, setAlignment } from './dom';
 import {
-  INLINE_FORMATS, applyInline, applyStyle, clearFormatting, isFormatted, removeInline, styleAt, tagMatcher, toggleInline,
+  INLINE_FORMATS,
+  applyInline,
+  applyStyle,
+  clearFormatting,
+  isFormatted,
+  removeInline,
+  styleAt,
+  tagMatcher,
+  toggleInline,
 } from './format';
 import { iconSvg } from './icons';
 import { arrowNavigation } from './popup';
 import { isSafeUrl } from './sanitize';
 import { caretInto, setRange } from './selection';
 import {
-  cellHorizontalAlign, cellVerticalAlign, createTable, deleteColumn, deleteRow, insertColumn, insertRow, mergeCells,
-  splitCell, toggleHeader,
+  cellHorizontalAlign,
+  cellVerticalAlign,
+  createTable,
+  deleteColumn,
+  deleteRow,
+  insertColumn,
+  insertRow,
+  mergeCells,
+  splitCell,
+  toggleHeader,
 } from './table';
 import { videoAt } from './video';
 import { type CommandDefinition, Yahe } from './yahe';
@@ -188,7 +215,12 @@ Yahe.registerCommand('paragraphFormat', {
   },
 });
 
-const ALIGNMENTS: Record<string, string> = { left: 'Align Left', center: 'Align Center', right: 'Align Right', justify: 'Align Justify' };
+const ALIGNMENTS: Record<string, string> = {
+  left: 'Align Left',
+  center: 'Align Center',
+  right: 'Align Right',
+  justify: 'Align Justify',
+};
 
 Yahe.registerCommand('align', {
   title: 'Align',
@@ -284,13 +316,22 @@ Yahe.registerCommand('fontFamily', {
   },
 });
 
-function colorPopup(editor: Yahe, close: () => void, prop: 'color' | 'background-color', colors: string[]): HTMLElement {
+function colorPopup(
+  editor: Yahe,
+  close: () => void,
+  prop: 'color' | 'background-color',
+  colors: string[],
+): HTMLElement {
   const current = styleAt(editor.range(), editor.el, prop);
   const apply = (value: string | null): void => {
     close();
     act(editor, (range) => applyStyle(editor.el, range, prop, value));
   };
-  const grid = h('div', { class: 'yahe-colors', role: 'listbox', 'aria-label': editor.t(prop === 'color' ? 'Text Color' : 'Background Color') });
+  const grid = h('div', {
+    class: 'yahe-colors',
+    role: 'listbox',
+    'aria-label': editor.t(prop === 'color' ? 'Text Color' : 'Background Color'),
+  });
   for (const color of colors) {
     const remove = color === 'REMOVE';
     const swatch = h('button', {
@@ -311,11 +352,19 @@ function colorPopup(editor: Yahe, close: () => void, prop: 'color' | 'background
     swatch.addEventListener('click', () => apply(remove ? null : color));
     grid.appendChild(swatch);
   }
-  (grid.querySelector('[aria-selected="true"]') as HTMLElement ?? grid.firstElementChild as HTMLElement)?.setAttribute('tabindex', '0');
+  (
+    (grid.querySelector('[aria-selected="true"]') as HTMLElement) ?? (grid.firstElementChild as HTMLElement)
+  )?.setAttribute('tabindex', '0');
   arrowNavigation(grid, '.yahe-swatch', true, 6);
   const box = h('div', { class: 'yahe-color-popup' }, grid);
   if (editor.opts.colorsHEXInput) {
-    const input = h('input', { type: 'text', class: 'yahe-input', placeholder: '#rrggbb', 'aria-label': editor.t('HEX Color'), value: current ? normalizeColor(current) : '' });
+    const input = h('input', {
+      type: 'text',
+      class: 'yahe-input',
+      placeholder: '#rrggbb',
+      'aria-label': editor.t('HEX Color'),
+      value: current ? normalizeColor(current) : '',
+    });
     const ok = h('button', { type: 'submit', class: 'yahe-button' }, editor.t('OK'));
     const form = h('form', { class: 'yahe-form yahe-form--inline' }, input, ok);
     form.addEventListener('submit', (e) => {
@@ -399,7 +448,9 @@ export function normalizeUrl(editor: Yahe, raw: string): string | null {
 function setLinkAttrs(editor: Yahe, a: HTMLAnchorElement, href: string, blank: boolean, classes: string[]): void {
   a.setAttribute('href', href);
   const o = editor.opts;
-  const rel = new Set((a.getAttribute('rel') ?? '').split(/\s+/).filter((r) => r && !['noopener', 'noreferrer', 'nofollow'].includes(r)));
+  const rel = new Set(
+    (a.getAttribute('rel') ?? '').split(/\s+/).filter((r) => r && !['noopener', 'noreferrer', 'nofollow'].includes(r)),
+  );
   if (blank || o.linkAlwaysBlank) {
     a.setAttribute('target', '_blank');
     if (o.linkNoOpener) rel.add('noopener');
@@ -494,16 +545,35 @@ function linkPopup(editor: Yahe, close: () => void): HTMLElement {
   const range = editor.range().cloneRange();
   const existing = linkAt(editor, range);
   const o = editor.opts;
-  const selectedText = existing ? existing.textContent ?? '' : range.toString();
+  const selectedText = existing ? (existing.textContent ?? '') : range.toString();
   const showText = !!existing || !range.cloneContents().querySelector('p,div,li,td,h1,h2,h3,h4,h5,h6,img,table');
   const id = `yahe-${Math.random().toString(36).slice(2, 8)}`;
-  const url = h('input', { type: 'text', class: 'yahe-input', id: `${id}-url`, value: existing?.getAttribute('href') ?? '', placeholder: 'https://', autocomplete: 'off', required: true });
+  const url = h('input', {
+    type: 'text',
+    class: 'yahe-input',
+    id: `${id}-url`,
+    value: existing?.getAttribute('href') ?? '',
+    placeholder: 'https://',
+    autocomplete: 'off',
+    required: true,
+  });
   const text = h('input', { type: 'text', class: 'yahe-input', id: `${id}-text`, value: selectedText });
-  const blank = h('input', { type: 'checkbox', id: `${id}-blank`, checked: existing?.getAttribute('target') === '_blank' || o.linkAlwaysBlank });
-  const form = h('form', { class: 'yahe-form yahe-link-form', 'aria-label': editor.t(existing ? 'Edit Link' : 'Insert Link') });
+  const blank = h('input', {
+    type: 'checkbox',
+    id: `${id}-blank`,
+    checked: existing?.getAttribute('target') === '_blank' || o.linkAlwaysBlank,
+  });
+  const form = h('form', {
+    class: 'yahe-form yahe-link-form',
+    'aria-label': editor.t(existing ? 'Edit Link' : 'Insert Link'),
+  });
   form.append(h('label', { for: url.id }, editor.t('URL')), url);
   if (o.linkList.length) {
-    const select = h('select', { class: 'yahe-input', 'aria-label': editor.t('Choose Link') }, h('option', { value: '' }, editor.t('Choose Link')));
+    const select = h(
+      'select',
+      { class: 'yahe-input', 'aria-label': editor.t('Choose Link') },
+      h('option', { value: '' }, editor.t('Choose Link')),
+    );
     o.linkList.forEach((item, i) => select.appendChild(h('option', { value: String(i) }, item.text)));
     select.addEventListener('change', () => {
       const item = o.linkList[Number(select.value)];
@@ -527,7 +597,12 @@ function linkPopup(editor: Yahe, close: () => void): HTMLElement {
     const fieldset = h('fieldset', { class: 'yahe-fieldset' }, h('legend', {}, editor.t('Style')));
     for (const [cls, label] of styles) {
       const checked = !!existing && cls.split(/\s+/).every((c) => existing.classList.contains(c));
-      const input = h('input', { type: o.linkMultipleStyles ? 'checkbox' : 'radio', name: `${id}-style`, value: cls, checked });
+      const input = h('input', {
+        type: o.linkMultipleStyles ? 'checkbox' : 'radio',
+        name: `${id}-style`,
+        value: cls,
+        checked,
+      });
       if (!o.linkMultipleStyles) {
         // A second click on the chosen radio clears it.
         input.addEventListener('click', () => {
@@ -568,12 +643,16 @@ function linkPopup(editor: Yahe, close: () => void): HTMLElement {
     close();
     act(editor, (r) => {
       const target = r.startContainer.isConnected ? r : range;
-      insertLink(editor, {
-        href,
-        text: showText ? text.value : undefined,
-        blank: blank.checked,
-        classes: styleInputs.filter((i) => i.checked).map((i) => i.value),
-      }, target);
+      insertLink(
+        editor,
+        {
+          href,
+          text: showText ? text.value : undefined,
+          blank: blank.checked,
+          classes: styleInputs.filter((i) => i.checked).map((i) => i.value),
+        },
+        target,
+      );
     });
   });
   setTimeout(() => url.focus(), 0);
@@ -636,7 +715,19 @@ function imagePopup(editor: Yahe, close: () => void): HTMLElement {
   const panels: HTMLElement[] = [];
   const addTab = (label: string, panel: HTMLElement): void => {
     const i = panels.length;
-    const tab = h('button', { type: 'button', role: 'tab', class: 'yahe-tab', id: `${id}-tab${i}`, 'aria-controls': `${id}-panel${i}`, 'aria-selected': i === 0 ? 'true' : 'false', tabindex: i === 0 ? '0' : '-1' }, editor.t(label));
+    const tab = h(
+      'button',
+      {
+        type: 'button',
+        role: 'tab',
+        class: 'yahe-tab',
+        id: `${id}-tab${i}`,
+        'aria-controls': `${id}-panel${i}`,
+        'aria-selected': i === 0 ? 'true' : 'false',
+        tabindex: i === 0 ? '0' : '-1',
+      },
+      editor.t(label),
+    );
     panel.id = `${id}-panel${i}`;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
@@ -654,7 +745,13 @@ function imagePopup(editor: Yahe, close: () => void): HTMLElement {
     panels.push(panel);
   };
   if (editor.opts.imageUpload) {
-    const file = h('input', { type: 'file', accept: editor.opts.imageAllowedTypes.map((t) => `image/${t === 'jpg' ? 'jpeg' : t}`).join(','), class: 'yahe-file', id: `${id}-file`, multiple: !replacing });
+    const file = h('input', {
+      type: 'file',
+      accept: editor.opts.imageAllowedTypes.map((t) => `image/${t === 'jpg' ? 'jpeg' : t}`).join(','),
+      class: 'yahe-file',
+      id: `${id}-file`,
+      multiple: !replacing,
+    });
     const drop = h('label', { class: 'yahe-drop', for: file.id });
     drop.innerHTML = `${iconSvg(Yahe.ICONS.upload)}<span>${escapeHtml(editor.t('Drop image or click'))}</span>`;
     const pick = (files: File[]): void => {
@@ -680,14 +777,29 @@ function imagePopup(editor: Yahe, close: () => void): HTMLElement {
     });
     addTab('Upload Image', h('div', { class: 'yahe-panel' }, file, drop));
   }
-  const url = h('input', { type: 'text', class: 'yahe-input', id: `${id}-url`, placeholder: 'https://', value: replacing?.getAttribute('src')?.startsWith('data:') ? '' : replacing?.getAttribute('src') ?? '' });
+  const url = h('input', {
+    type: 'text',
+    class: 'yahe-input',
+    id: `${id}-url`,
+    placeholder: 'https://',
+    value: replacing?.getAttribute('src')?.startsWith('data:') ? '' : (replacing?.getAttribute('src') ?? ''),
+  });
   const alt = h('input', { type: 'text', class: 'yahe-input', id: `${id}-alt`, value: replacing?.alt ?? '' });
   const error = h('p', { class: 'yahe-error', role: 'alert', hidden: true });
-  const form = h('form', { class: 'yahe-form' },
-    h('label', { for: url.id }, editor.t('URL')), url,
-    h('label', { for: alt.id }, editor.t('Alternative Text')), alt,
+  const form = h(
+    'form',
+    { class: 'yahe-form' },
+    h('label', { for: url.id }, editor.t('URL')),
+    url,
+    h('label', { for: alt.id }, editor.t('Alternative Text')),
+    alt,
     error,
-    h('div', { class: 'yahe-form-buttons' }, h('button', { type: 'submit', class: 'yahe-button' }, editor.t(replacing ? 'Replace' : 'Insert'))));
+    h(
+      'div',
+      { class: 'yahe-form-buttons' },
+      h('button', { type: 'submit', class: 'yahe-button' }, editor.t(replacing ? 'Replace' : 'Insert')),
+    ),
+  );
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const src = url.value.trim();
@@ -711,7 +823,13 @@ function imagePopup(editor: Yahe, close: () => void): HTMLElement {
     box.appendChild(tabs);
   }
   box.append(...panels);
-  setTimeout(() => (panels[0].querySelector<HTMLElement>('input:not([type=file])') ?? tabs.firstElementChild as HTMLElement)?.focus(), 0);
+  setTimeout(
+    () =>
+      (
+        panels[0].querySelector<HTMLElement>('input:not([type=file])') ?? (tabs.firstElementChild as HTMLElement)
+      )?.focus(),
+    0,
+  );
   return box;
 }
 
@@ -758,7 +876,12 @@ Yahe.registerCommand('imageRemove', {
   },
 });
 
-const IMAGE_ALIGN: Record<string, string> = { left: 'Align Left', center: 'Align Center', right: 'Align Right', '': 'None' };
+const IMAGE_ALIGN: Record<string, string> = {
+  left: 'Align Left',
+  center: 'Align Center',
+  right: 'Align Right',
+  '': 'None',
+};
 for (const v of ['left', 'center', 'right']) {
   Yahe.defineIcon(`imageAlign-${v}`, Yahe.ICONS[`imageAlign${v[0].toUpperCase()}${v.slice(1)}`]);
 }
@@ -784,7 +907,9 @@ Yahe.registerCommand('imageAlign', {
 /** The image, or the link around it when the link holds nothing else: what goes into a <figure>. */
 function imageUnit(img: HTMLImageElement): HTMLElement {
   const parent = img.parentElement;
-  return parent?.tagName === 'A' && !Array.from(parent.childNodes).some((n) => n !== img && hasContent(n)) ? parent : img;
+  return parent?.tagName === 'A' && !Array.from(parent.childNodes).some((n) => n !== img && hasContent(n))
+    ? parent
+    : img;
 }
 
 /** The <figure> of a captioned image. */
@@ -874,11 +999,16 @@ function imageFieldPopup(editor: Yahe, close: () => void, field: 'alt' | 'width'
   const input = h('input', {
     type: 'text',
     class: 'yahe-input',
-    value: field === 'alt' ? img?.alt ?? '' : img?.style.width ?? '',
+    value: field === 'alt' ? (img?.alt ?? '') : (img?.style.width ?? ''),
     placeholder: field === 'width' ? 'auto, 300px, 50%' : '',
     'aria-label': editor.t(field === 'alt' ? 'Alternative Text' : 'Width'),
   });
-  const form = h('form', { class: 'yahe-form yahe-form--inline' }, input, h('button', { type: 'submit', class: 'yahe-button' }, editor.t('Update')));
+  const form = h(
+    'form',
+    { class: 'yahe-form yahe-form--inline' },
+    input,
+    h('button', { type: 'submit', class: 'yahe-button' }, editor.t('Update')),
+  );
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     close();
@@ -923,7 +1053,11 @@ Yahe.registerCommand('imageSize', {
 // ------------------------------------------------------------------ tables
 
 function currentCell(editor: Yahe): HTMLTableCellElement | null {
-  return closest(editor.range().startContainer, editor.el, (el) => el.tagName === 'TD' || el.tagName === 'TH') as HTMLTableCellElement | null;
+  return closest(
+    editor.range().startContainer,
+    editor.el,
+    (el) => el.tagName === 'TD' || el.tagName === 'TH',
+  ) as HTMLTableCellElement | null;
 }
 
 function currentTable(editor: Yahe): HTMLTableElement | null {
@@ -931,10 +1065,16 @@ function currentTable(editor: Yahe): HTMLTableElement | null {
 }
 
 /** Inserts a rows × cols table after the current block. */
-export function insertTable(editor: Yahe, rows: number, cols: number, range: Range = editor.range(true)): HTMLTableElement {
+export function insertTable(
+  editor: Yahe,
+  rows: number,
+  cols: number,
+  range: Range = editor.range(true),
+): HTMLTableElement {
   const doc = editor.el.ownerDocument;
   const table = createTable(doc, rows, cols, editor.opts.tableDefaultWidth);
-  let top: Node | null = lineOf(range.startContainer, editor.el) ?? (range.startContainer === editor.el ? null : range.startContainer);
+  let top: Node | null =
+    lineOf(range.startContainer, editor.el) ?? (range.startContainer === editor.el ? null : range.startContainer);
   while (top && top.parentNode !== editor.el) {
     top = top.parentNode;
   }
@@ -1003,7 +1143,10 @@ Yahe.registerCommand('insertTable', {
 });
 
 /** A table command acting on the cell at the caret. */
-function tableCommand(name: string, def: Omit<Def, 'plugin'> & { run?: (cell: HTMLTableCellElement, table: HTMLTableElement, value?: string) => void }): void {
+function tableCommand(
+  name: string,
+  def: Omit<Def, 'plugin'> & { run?: (cell: HTMLTableCellElement, table: HTMLTableElement, value?: string) => void },
+): void {
   const { run, ...rest } = def;
   Yahe.registerCommand(name, {
     plugin: 'table',
@@ -1113,7 +1256,13 @@ tableCommand('tableCellHorizontalAlign', {
   run: (cell, _table, value) => cellHorizontalAlign(cell, value ?? 'left'),
 });
 
-function classDropdown(name: string, title: string, key: 'tableStyles' | 'tableCellStyles', multipleKey: 'tableMultipleStyles' | null, target: (editor: Yahe) => HTMLElement | null): void {
+function classDropdown(
+  name: string,
+  title: string,
+  key: 'tableStyles' | 'tableCellStyles',
+  multipleKey: 'tableMultipleStyles' | null,
+  target: (editor: Yahe) => HTMLElement | null,
+): void {
   tableCommand(name, {
     title,
     type: 'dropdown',
@@ -1203,93 +1352,106 @@ Yahe.registerCommand('specialCharacters', {
 // ------------------------------------------------------------------ context bars (link, image, table)
 
 /** Bars shown under a link, a selected image or a table cell. */
-Yahe.registerPlugin('contextBars', (editor) => {
-  let target: Element | null = null;
-  const bar = (buttons: string[], label: string): HTMLElement => {
-    const el = h('div', { class: 'yahe-context-bar', role: 'toolbar', 'aria-label': editor.t(label) });
-    for (const name of buttons) {
-      if (name === '|' || name === '-') {
-        el.appendChild(h('span', { class: 'yahe-separator', role: 'separator' }));
-        continue;
+Yahe.registerPlugin(
+  'contextBars',
+  (editor) => {
+    let target: Element | null = null;
+    const bar = (buttons: string[], label: string): HTMLElement => {
+      const el = h('div', { class: 'yahe-context-bar', role: 'toolbar', 'aria-label': editor.t(label) });
+      for (const name of buttons) {
+        if (name === '|' || name === '-') {
+          el.appendChild(h('span', { class: 'yahe-separator', role: 'separator' }));
+          continue;
+        }
+        const def = Yahe.COMMANDS[name];
+        if (!def || (def.plugin && !editor.pluginEnabled(def.plugin))) continue;
+        if (name === 'linkStyle' && !Object.keys(editor.opts.linkStyles).length) continue;
+        if (
+          (name === 'tableStyle' && !Object.keys(editor.opts.tableStyles).length) ||
+          (name === 'tableCellStyle' && !Object.keys(editor.opts.tableCellStyles).length)
+        )
+          continue;
+        el.appendChild(editor.createButton(name, def));
       }
-      const def = Yahe.COMMANDS[name];
-      if (!def || (def.plugin && !editor.pluginEnabled(def.plugin))) continue;
-      if (name === 'linkStyle' && !Object.keys(editor.opts.linkStyles).length) continue;
-      if ((name === 'tableStyle' && !Object.keys(editor.opts.tableStyles).length) || (name === 'tableCellStyle' && !Object.keys(editor.opts.tableCellStyles).length)) continue;
-      el.appendChild(editor.createButton(name, def));
-    }
-    arrowNavigation(el, '.yahe-btn', true);
-    return el;
-  };
-  const refresh = (): void => {
-    if (editor.edit.isDisabled() || editor.codeView.isActive() || editor.isDestroyed) {
-      if (target) {
+      arrowNavigation(el, '.yahe-btn', true);
+      return el;
+    };
+    const refresh = (): void => {
+      if (editor.edit.isDisabled() || editor.codeView.isActive() || editor.isDestroyed) {
+        if (target) {
+          target = null;
+          editor.popups.close('context');
+        }
+        return;
+      }
+      const range = editor.range();
+      const inEditor =
+        editor.el.contains(range.startContainer) &&
+        (editor.el.ownerDocument.activeElement === editor.el ||
+          editor.popups.isOpen('menu') ||
+          editor.box.contains(editor.el.ownerDocument.activeElement));
+      let next: Element | null = null;
+      let kind = '';
+      if (editor.selectedImage && editor.pluginEnabled('image')) {
+        next = editor.selectedImage;
+        kind = 'image';
+      } else if (inEditor && editor.pluginEnabled('video') && videoAt(editor, range)) {
+        next = videoAt(editor, range);
+        kind = 'video';
+      } else if (inEditor && editor.pluginEnabled('link') && linkAt(editor, range)) {
+        next = linkAt(editor, range);
+        kind = 'link';
+      } else if (inEditor && editor.pluginEnabled('table') && currentCell(editor)) {
+        next = currentCell(editor);
+        kind = 'table';
+      }
+      if (next === target) {
+        if (target) editor.popups.position('context');
+        return;
+      }
+      // Keep a menu opened from the bar alive while it is open.
+      if (editor.popups.isOpen('menu') && editor.popups.element('context')?.contains(editor.popups.anchor('menu'))) {
+        return;
+      }
+      if (!next) {
         target = null;
         editor.popups.close('context');
+        return;
       }
-      return;
-    }
-    const range = editor.range();
-    const inEditor = editor.el.contains(range.startContainer) && (editor.el.ownerDocument.activeElement === editor.el || editor.popups.isOpen('menu') || editor.box.contains(editor.el.ownerDocument.activeElement));
-    let next: Element | null = null;
-    let kind = '';
-    if (editor.selectedImage && editor.pluginEnabled('image')) {
-      next = editor.selectedImage;
-      kind = 'image';
-    } else if (inEditor && editor.pluginEnabled('video') && videoAt(editor, range)) {
-      next = videoAt(editor, range);
-      kind = 'video';
-    } else if (inEditor && editor.pluginEnabled('link') && linkAt(editor, range)) {
-      next = linkAt(editor, range);
-      kind = 'link';
-    } else if (inEditor && editor.pluginEnabled('table') && currentCell(editor)) {
-      next = currentCell(editor);
-      kind = 'table';
-    }
-    if (next === target) {
-      if (target) editor.popups.position('context');
-      return;
-    }
-    // Keep a menu opened from the bar alive while it is open.
-    if (editor.popups.isOpen('menu') && editor.popups.element('context')?.contains(editor.popups.anchor('menu'))) {
-      return;
-    }
-    if (!next) {
-      target = null;
-      editor.popups.close('context');
-      return;
-    }
-    const buttons = kind === 'image'
-      ? ['imageReplace', 'imageAlign', 'imageCaption', 'imageAlt', 'imageSize', '|', 'imageRemove']
-      : kind === 'video'
-        ? ['videoAlign', '|', 'videoRemove']
-        : kind === 'link'
-          ? ['linkOpen', 'linkEdit', 'linkStyle', 'linkRemove']
-          : editor.opts.tableEditButtons;
-    const el = bar(buttons, { image: 'Image', video: 'Video', link: 'Link' }[kind] ?? 'Table');
-    const shown = next;
-    // The table bar goes below the table, not the cell, so it does not cover the next row.
-    const anchor = kind === 'table' ? next.closest('table') ?? next : next;
-    // Closing the previous bar (inside show) must not forget the new target.
-    editor.popups.show('context', el, anchor, kind, () => {
-      if (target === shown) {
-        target = null;
-      }
-    });
-    target = next;
-    editor.updateUi();
-  };
-  editor.events.on('ui.refresh', refresh);
-  editor.events.on('image.selected', refresh);
-  editor.events.on('image.deselected', refresh);
-  const onScroll = (): void => editor.popups.position('context');
-  editor.wrapper.addEventListener('scroll', onScroll);
-  return {
-    destroy() {
-      editor.wrapper.removeEventListener('scroll', onScroll);
-    },
-  };
-}, true);
+      const buttons =
+        kind === 'image'
+          ? ['imageReplace', 'imageAlign', 'imageCaption', 'imageAlt', 'imageSize', '|', 'imageRemove']
+          : kind === 'video'
+            ? ['videoAlign', '|', 'videoRemove']
+            : kind === 'link'
+              ? ['linkOpen', 'linkEdit', 'linkStyle', 'linkRemove']
+              : editor.opts.tableEditButtons;
+      const el = bar(buttons, { image: 'Image', video: 'Video', link: 'Link' }[kind] ?? 'Table');
+      const shown = next;
+      // The table bar goes below the table, not the cell, so it does not cover the next row.
+      const anchor = kind === 'table' ? (next.closest('table') ?? next) : next;
+      // Closing the previous bar (inside show) must not forget the new target.
+      editor.popups.show('context', el, anchor, kind, () => {
+        if (target === shown) {
+          target = null;
+        }
+      });
+      target = next;
+      editor.updateUi();
+    };
+    editor.events.on('ui.refresh', refresh);
+    editor.events.on('image.selected', refresh);
+    editor.events.on('image.deselected', refresh);
+    const onScroll = (): void => editor.popups.position('context');
+    editor.wrapper.addEventListener('scroll', onScroll);
+    return {
+      destroy() {
+        editor.wrapper.removeEventListener('scroll', onScroll);
+      },
+    };
+  },
+  true,
+);
 
 Yahe.registerCommand('linkStyle', {
   title: 'Style',
@@ -1301,7 +1463,9 @@ Yahe.registerCommand('linkStyle', {
   },
   value() {
     const a = linkAt(this);
-    return Object.keys(this.opts.linkStyles).find((cls) => cls.split(/\s+/).every((c) => a?.classList.contains(c))) ?? '';
+    return (
+      Object.keys(this.opts.linkStyles).find((cls) => cls.split(/\s+/).every((c) => a?.classList.contains(c))) ?? ''
+    );
   },
   exec(value) {
     const a = linkAt(this);
@@ -1322,57 +1486,61 @@ Yahe.registerCommand('linkStyle', {
 
 // ------------------------------------------------------------------ image resize handle
 
-Yahe.registerPlugin('imageResize', (editor) => {
-  if (!editor.opts.imageResize || !editor.pluginEnabled('image')) {
-    return;
-  }
-  const handle = h('span', { class: 'yahe-resize-handle', 'aria-hidden': 'true', hidden: true });
-  editor.box.appendChild(handle);
-  const place = (): void => {
-    const img = editor.selectedImage;
-    if (!img || !img.isConnected) {
-      handle.hidden = true;
+Yahe.registerPlugin(
+  'imageResize',
+  (editor) => {
+    if (!editor.opts.imageResize || !editor.pluginEnabled('image')) {
       return;
     }
-    const box = editor.box.getBoundingClientRect();
-    const r = img.getBoundingClientRect();
-    handle.hidden = false;
-    handle.style.left = `${r.right - box.left - 6}px`;
-    handle.style.top = `${r.bottom - box.top - 6}px`;
-  };
-  handle.addEventListener('pointerdown', (e) => {
-    const img = editor.selectedImage;
-    if (!img) return;
-    e.preventDefault();
-    handle.setPointerCapture?.(e.pointerId);
-    const startX = e.clientX;
-    const startW = img.getBoundingClientRect().width;
-    const maxW = editor.el.clientWidth || Infinity;
-    editor.undo.saveStep();
-    const move = (ev: PointerEvent): void => {
-      const dir = editor.box.getAttribute('dir') === 'rtl' ? -1 : 1;
-      const w = Math.round(Math.max(20, Math.min(maxW, startW + (ev.clientX - startX) * dir)));
-      img.style.width = `${w}px`;
-      img.removeAttribute('width');
-      img.removeAttribute('height');
-      img.style.removeProperty('height');
-      place();
-      editor.popups.position('context');
+    const handle = h('span', { class: 'yahe-resize-handle', 'aria-hidden': 'true', hidden: true });
+    editor.box.appendChild(handle);
+    const place = (): void => {
+      const img = editor.selectedImage;
+      if (!img || !img.isConnected) {
+        handle.hidden = true;
+        return;
+      }
+      const box = editor.box.getBoundingClientRect();
+      const r = img.getBoundingClientRect();
+      handle.hidden = false;
+      handle.style.left = `${r.right - box.left - 6}px`;
+      handle.style.top = `${r.bottom - box.top - 6}px`;
     };
-    const up = (): void => {
-      handle.removeEventListener('pointermove', move);
-      handle.removeEventListener('pointerup', up);
-      editor.contentChanged();
+    handle.addEventListener('pointerdown', (e) => {
+      const img = editor.selectedImage;
+      if (!img) return;
+      e.preventDefault();
+      handle.setPointerCapture?.(e.pointerId);
+      const startX = e.clientX;
+      const startW = img.getBoundingClientRect().width;
+      const maxW = editor.el.clientWidth || Infinity;
+      editor.undo.saveStep();
+      const move = (ev: PointerEvent): void => {
+        const dir = editor.box.getAttribute('dir') === 'rtl' ? -1 : 1;
+        const w = Math.round(Math.max(20, Math.min(maxW, startW + (ev.clientX - startX) * dir)));
+        img.style.width = `${w}px`;
+        img.removeAttribute('width');
+        img.removeAttribute('height');
+        img.style.removeProperty('height');
+        place();
+        editor.popups.position('context');
+      };
+      const up = (): void => {
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        editor.contentChanged();
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+    });
+    editor.events.on('image.selected', place);
+    editor.events.on('image.deselected', place);
+    editor.events.on('ui.refresh', place);
+    return {
+      destroy() {
+        handle.remove();
+      },
     };
-    handle.addEventListener('pointermove', move);
-    handle.addEventListener('pointerup', up);
-  });
-  editor.events.on('image.selected', place);
-  editor.events.on('image.deselected', place);
-  editor.events.on('ui.refresh', place);
-  return {
-    destroy() {
-      handle.remove();
-    },
-  };
-}, true);
+  },
+  true,
+);

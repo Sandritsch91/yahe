@@ -70,7 +70,8 @@ const INLINE_SHORTCUTS: Array<{ closing: string; pattern: RegExp; format: string
 ];
 
 /** A URL or e-mail address at the end of the text, with trailing punctuation left out. */
-const URL_AT_END = /(?:^|[\s(])((?:https?:\/\/|www\.)[^\s<>"]*[^\s<>".,;:!?)'\]]|[^\s@<>"(]+@[^\s@<>".]+(?:\.[^\s@<>".]+)*\.[a-z]{2,})([.,;:!?)'\]]*)$/i;
+const URL_AT_END =
+  /(?:^|[\s(])((?:https?:\/\/|www\.)[^\s<>"]*[^\s<>".,;:!?)'\]]|[^\s@<>"(]+@[^\s@<>".]+(?:\.[^\s@<>".]+)*\.[a-z]{2,})([.,;:!?)'\]]*)$/i;
 
 /** The caret's text node and the text before the caret in it, or null. */
 function textBeforeCaret(range: Range): { node: Text; text: string } | null {
@@ -86,7 +87,11 @@ function blockShortcut(editor: Yahe, range: Range): boolean {
     return false;
   }
   const line = lineOf(range.startContainer, editor.el);
-  if (!line || !['P', 'DIV'].includes(line.tagName) || closest(line, editor.el, (el) => ['LI', 'TD', 'TH', 'PRE'].includes(el.tagName))) {
+  if (
+    !line ||
+    !['P', 'DIV'].includes(line.tagName) ||
+    closest(line, editor.el, (el) => ['LI', 'TD', 'TH', 'PRE'].includes(el.tagName))
+  ) {
     return false;
   }
   const before = editor.el.ownerDocument.createRange();
@@ -118,7 +123,12 @@ function ruleShortcut(editor: Yahe, range: Range): boolean {
     return false;
   }
   const line = lineOf(range.startContainer, editor.el);
-  if (!line || !['P', 'DIV'].includes(line.tagName) || line.parentElement !== editor.el || !/^(-{3,}|\*{3,}|_{3,})$/.test(line.textContent ?? '')) {
+  if (
+    !line ||
+    !['P', 'DIV'].includes(line.tagName) ||
+    line.parentElement !== editor.el ||
+    !/^(-{3,}|\*{3,}|_{3,})$/.test(line.textContent ?? '')
+  ) {
     return false;
   }
   editor.undo.saveStep();
@@ -218,7 +228,9 @@ function insertSpaceAtCaret(editor: Yahe): { node: Text; offset: number } | null
   const range = editor.range();
   const doc = editor.el.ownerDocument;
   const node = range.startContainer;
-  const atEnd = isText(node) ? range.startOffset === node.length && !node.nextSibling : !node.childNodes[range.startOffset];
+  const atEnd = isText(node)
+    ? range.startOffset === node.length && !node.nextSibling
+    : !node.childNodes[range.startOffset];
   const text = atEnd ? NBSP : ' ';
   let inserted: { node: Text; offset: number };
   if (isText(node) && !closest(node, editor.el, (el) => el.tagName === 'A')) {
@@ -299,7 +311,15 @@ Yahe.registerPlugin('autoformat', (editor) => {
 
   // Enter from a keyboard: keydown handlers run before the editor's own Enter handling.
   const onKeyDown = (e: KeyboardEvent): boolean | void => {
-    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.ctrlKey || e.metaKey || e.altKey || editor.edit.isDisabled()) {
+    if (
+      e.key !== 'Enter' ||
+      e.isComposing ||
+      e.keyCode === 229 ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      editor.edit.isDisabled()
+    ) {
       return;
     }
     const range = editor.range();

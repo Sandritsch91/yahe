@@ -24,7 +24,17 @@ export interface SanitizeOptions {
   videoProviders?: string[];
 }
 
-const URL_ATTRS = new Set(['href', 'xlink:href', 'src', 'cite', 'action', 'formaction', 'background', 'poster', 'longdesc']);
+const URL_ATTRS = new Set([
+  'href',
+  'xlink:href',
+  'src',
+  'cite',
+  'action',
+  'formaction',
+  'background',
+  'poster',
+  'longdesc',
+]);
 /** Attributes holding a list of URLs ("a.png 1x, b.png 2x"). Not in the default allowlist, but may be added. */
 const SRCSET_ATTRS = new Set(['srcset', 'imagesrcset']);
 /** Image types that can be embedded as data URLs. SVG is left out: it can carry scripts. */
@@ -60,13 +70,19 @@ export function isSafeSrcset(value: string, schemes: string[]): boolean {
   return value.split(',').every((candidate) => isSafeUrl(candidate.trim().split(/\s+/)[0] ?? '', schemes));
 }
 
-const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com']);
+const YOUTUBE_HOSTS = new Set([
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtube-nocookie.com',
+  'www.youtube-nocookie.com',
+]);
 const VIMEO_HOSTS = new Set(['vimeo.com', 'www.vimeo.com', 'player.vimeo.com']);
 
 /** Seconds of a start time: `90`, `90s`, `1m30s`, `1h2m3s`. */
 function startSeconds(value: string | null): number {
   const m = /^(?:(\d{1,2})h)?(?:(\d{1,4})m)?(?:(\d{1,6})s?)?$/.exec(value ?? '');
-  return m ? (Number(m[1] ?? 0) * 3600) + (Number(m[2] ?? 0) * 60) + Number(m[3] ?? 0) : 0;
+  return m ? Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0) : 0;
 }
 
 /**
@@ -108,9 +124,12 @@ export function videoEmbedUrl(input: string, providers: string[]): string | null
       return null;
     }
     const start = startSeconds(url.searchParams.get('start') ?? url.searchParams.get('t'));
-    const base = host.endsWith('.youtube.com') || host === 'youtube.com'
-      ? (parts[0] === 'embed' ? 'https://www.youtube.com/embed/' : 'https://www.youtube-nocookie.com/embed/')
-      : 'https://www.youtube-nocookie.com/embed/';
+    const base =
+      host.endsWith('.youtube.com') || host === 'youtube.com'
+        ? parts[0] === 'embed'
+          ? 'https://www.youtube.com/embed/'
+          : 'https://www.youtube-nocookie.com/embed/'
+        : 'https://www.youtube-nocookie.com/embed/';
     return `${base}${id}${start ? `?start=${start}` : ''}`;
   }
   if (providers.includes('vimeo') && VIMEO_HOSTS.has(host)) {
@@ -121,7 +140,8 @@ export function videoEmbedUrl(input: string, providers: string[]): string | null
     } else {
       // vimeo.com/123, vimeo.com/123/abcdef (unlisted), vimeo.com/channels/x/123, vimeo.com/groups/x/videos/123
       const i = parts.findIndex((p) => /^\d+$/.test(p));
-      const prefixOk = i === 0 || (i === 2 && parts[0] === 'channels') || (i === 3 && parts[0] === 'groups' && parts[2] === 'videos');
+      const prefixOk =
+        i === 0 || (i === 2 && parts[0] === 'channels') || (i === 3 && parts[0] === 'groups' && parts[2] === 'videos');
       if (i >= 0 && prefixOk && parts.length <= i + 2) {
         id = parts[i];
         hash = parts[i + 1] ?? hash;
@@ -148,7 +168,12 @@ function frameSize(value: string | null | undefined, fallback: number, percent: 
  * A new video iframe for an embed URL from `videoEmbedUrl()`, with a fixed set of attributes. `from` is the
  * iframe being replaced: only its size, title and (sanitized) style are taken over.
  */
-export function videoFrame(doc: Document, src: string, from?: Element | null, allowedStyleProps: string[] = []): HTMLIFrameElement {
+export function videoFrame(
+  doc: Document,
+  src: string,
+  from?: Element | null,
+  allowedStyleProps: string[] = [],
+): HTMLIFrameElement {
   const frame = doc.createElement('iframe');
   frame.setAttribute('src', src);
   frame.setAttribute('width', frameSize(from?.getAttribute('width'), 560, true));
@@ -236,9 +261,12 @@ export function sanitizeNode(root: Node, opts: SanitizeOptions): void {
         const tag = el.tagName.toLowerCase();
         if (tag === 'iframe') {
           // Never unwrapped: only a rebuilt embed of an allowed video provider stays.
-          const src = opts.videoProviders?.length ? videoEmbedUrl(el.getAttribute('src') ?? '', opts.videoProviders) : null;
+          const src = opts.videoProviders?.length
+            ? videoEmbedUrl(el.getAttribute('src') ?? '', opts.videoProviders)
+            : null;
           if (src) {
-            const styled = attrAllowed('style', opts.allowedAttrs) && !(opts.deniedAttrs && attrAllowed('style', opts.deniedAttrs));
+            const styled =
+              attrAllowed('style', opts.allowedAttrs) && !(opts.deniedAttrs && attrAllowed('style', opts.deniedAttrs));
             el.replaceWith(videoFrame(el.ownerDocument, src, el, styled ? opts.allowedStyleProps : []));
           } else {
             el.remove();

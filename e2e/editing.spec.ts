@@ -182,7 +182,8 @@ test.describe('paste', () => {
 
 test.describe('images', () => {
   // A 1×1 PNG, shown at 40×40 so it can be clicked.
-  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const png =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
   test('Backspace removes a clicked image', async ({ page }) => {
     await setup(page, `<p>a<img src="${png}" width="40" height="40">b</p>`);

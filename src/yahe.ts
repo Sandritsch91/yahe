@@ -1,5 +1,15 @@
 import {
-  ZWSP, closest, countWords, escapeHtml, h, hasContent, isBlock, isElement, isText, isTextBlock, plainText,
+  ZWSP,
+  closest,
+  countWords,
+  escapeHtml,
+  h,
+  hasContent,
+  isBlock,
+  isElement,
+  isText,
+  isTextBlock,
+  plainText,
   stripEditorStyles,
 } from './dom';
 import { cleanZwsp } from './format';
@@ -9,7 +19,13 @@ import { DEFAULTS, type EnterMode, type EventHandler, type Language, type YaheOp
 import { PopupManager, arrowNavigation, buildMenu } from './popup';
 import { cleanOfficeHtml, isSafeUrl, parseHtml, sanitize, type SanitizeOptions } from './sanitize';
 import {
-  type SavedSelection, caretInto, getRange, restoreSelection, saveSelection, setCaret, setRange,
+  type SavedSelection,
+  caretInto,
+  getRange,
+  restoreSelection,
+  saveSelection,
+  setCaret,
+  setRange,
 } from './selection';
 import { figureDelete, insertLineBreak, lineOf, normalizeRoot, splitBlock, wrapLooseInline } from './blocks';
 import { moveToCell } from './table';
@@ -196,8 +212,14 @@ export class Yahe {
   }
 
   /** Creates an editor for every element matching the selector. */
-  static attach(selector: string | NodeListOf<HTMLElement> | HTMLElement[], options: Partial<YaheOptions> = {}): Yahe[] {
-    const els = typeof selector === 'string' ? Array.from(document.querySelectorAll<HTMLElement>(selector)) : Array.from(selector);
+  static attach(
+    selector: string | NodeListOf<HTMLElement> | HTMLElement[],
+    options: Partial<YaheOptions> = {},
+  ): Yahe[] {
+    const els =
+      typeof selector === 'string'
+        ? Array.from(document.querySelectorAll<HTMLElement>(selector))
+        : Array.from(selector);
     return els.map((el) => new Yahe(el, options));
   }
 
@@ -222,9 +244,16 @@ export class Yahe {
     this.sourceDisplay = source.style.display;
     this.sourceHtml = source instanceof HTMLTextAreaElement ? source.value : source.innerHTML;
 
-    const dir = this.opts.direction === 'auto' ? this.language?.direction ?? null : this.opts.direction;
+    const dir = this.opts.direction === 'auto' ? (this.language?.direction ?? null) : this.opts.direction;
     this.box = h('div', {
-      class: ['yahe', this.opts.editorClass, this.opts.toolbarBottom ? 'yahe--toolbar-bottom' : '', this.opts.toolbarSticky ? 'yahe--sticky' : ''].filter(Boolean).join(' '),
+      class: [
+        'yahe',
+        this.opts.editorClass,
+        this.opts.toolbarBottom ? 'yahe--toolbar-bottom' : '',
+        this.opts.toolbarSticky ? 'yahe--sticky' : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
       'data-theme': this.opts.theme,
       dir,
     });
@@ -236,9 +265,14 @@ export class Yahe {
     }
     this.toolbarEl = h('div', { class: 'yahe-toolbar', role: 'toolbar', 'aria-label': this.t('Editor toolbar') });
     this.wrapper = h('div', { class: 'yahe-wrapper' });
-    const label = source.getAttribute('aria-label')
-      ?? (source.id ? Array.from(document.querySelectorAll('label')).find((l) => l.htmlFor === source.id)?.textContent?.trim() : null)
-      ?? this.t('Rich text editor');
+    const label =
+      source.getAttribute('aria-label') ??
+      (source.id
+        ? Array.from(document.querySelectorAll('label'))
+            .find((l) => l.htmlFor === source.id)
+            ?.textContent?.trim()
+        : null) ??
+      this.t('Rich text editor');
     this.el = h('div', {
       class: 'yahe-element yahe-view',
       contenteditable: 'true',
@@ -249,9 +283,18 @@ export class Yahe {
       tabindex: this.opts.tabIndex ?? null,
       dir,
     });
-    this.placeholderEl = h('div', { class: 'yahe-placeholder', 'aria-hidden': 'true' }, this.t(this.opts.placeholderText));
+    this.placeholderEl = h(
+      'div',
+      { class: 'yahe-placeholder', 'aria-hidden': 'true' },
+      this.t(this.opts.placeholderText),
+    );
     this.el.setAttribute('aria-placeholder', this.t(this.opts.placeholderText));
-    this.codeArea = h('textarea', { class: 'yahe-code', spellcheck: 'false', 'aria-label': this.t('Code View'), hidden: true });
+    this.codeArea = h('textarea', {
+      class: 'yahe-code',
+      spellcheck: 'false',
+      'aria-label': this.t('Code View'),
+      hidden: true,
+    });
     this.wordCounterEl = h('span', { class: 'yahe-word-counter' });
     this.counterEl = h('span', { class: 'yahe-counter', 'aria-live': 'polite' });
     this.statusBar = h('div', { class: 'yahe-statusbar' }, this.wordCounterEl, this.counterEl);
@@ -349,18 +392,32 @@ export class Yahe {
       allowedSchemes: o.htmlAllowedSchemes,
       deniedAttrs: paste ? o.pasteDeniedAttrs : [],
       // Video embeds need the plugin, `iframe` in the allowed tags, and (for pastes) not in the denied ones.
-      videoProviders: this.pluginEnabled('video') && o.htmlAllowedTags.includes('iframe') && !(paste && o.pasteDeniedTags.includes('iframe'))
-        ? o.videoAllowedProviders
-        : [],
+      videoProviders:
+        this.pluginEnabled('video') &&
+        o.htmlAllowedTags.includes('iframe') &&
+        !(paste && o.pasteDeniedTags.includes('iframe'))
+          ? o.videoAllowedProviders
+          : [],
     };
   }
 
   private setContent(html: string): void {
     this.el.innerHTML = sanitize(html ?? '', this.sanitizeOptions());
     // Whitespace between blocks (from formatted HTML) is not content.
-    for (const parent of [this.el, ...Array.from(this.el.querySelectorAll('ul,ol,table,thead,tbody,tfoot,tr,blockquote'))]) {
+    for (const parent of [
+      this.el,
+      ...Array.from(this.el.querySelectorAll('ul,ol,table,thead,tbody,tfoot,tr,blockquote')),
+    ]) {
       for (const child of Array.from(parent.childNodes)) {
-        if (isText(child) && !child.data.trim() && (isBlock(child.previousSibling) || isBlock(child.nextSibling) || parent !== this.el && parent.tagName !== 'BLOCKQUOTE' || !child.previousSibling || !child.nextSibling)) {
+        if (
+          isText(child) &&
+          !child.data.trim() &&
+          (isBlock(child.previousSibling) ||
+            isBlock(child.nextSibling) ||
+            (parent !== this.el && parent.tagName !== 'BLOCKQUOTE') ||
+            !child.previousSibling ||
+            !child.nextSibling)
+        ) {
           child.remove();
         }
       }
@@ -471,7 +528,13 @@ export class Yahe {
     const hasBlocks = nodes.some((n) => isBlock(n));
     const line = lineOf(range.startContainer, this.el);
     let last: Node;
-    if (hasBlocks && line && line.parentNode && (line.parentNode === this.el || ['BLOCKQUOTE', 'DIV'].includes((line.parentNode as HTMLElement).tagName)) && !['LI', 'TD', 'TH'].includes(line.tagName)) {
+    if (
+      hasBlocks &&
+      line &&
+      line.parentNode &&
+      (line.parentNode === this.el || ['BLOCKQUOTE', 'DIV'].includes((line.parentNode as HTMLElement).tagName)) &&
+      !['LI', 'TD', 'TH'].includes(line.tagName)
+    ) {
       // Split the current line and put the blocks in between.
       const tmp = doc.createElement('div');
       tmp.append(...nodes);
@@ -539,7 +602,12 @@ export class Yahe {
   range(select = false): Range {
     const live = getRange(this.el);
     let range = live;
-    if (!range && this.lastRange && this.el.contains(this.lastRange.startContainer) && this.lastRange.startContainer.isConnected) {
+    if (
+      !range &&
+      this.lastRange &&
+      this.el.contains(this.lastRange.startContainer) &&
+      this.lastRange.startContainer.isConnected
+    ) {
       range = this.lastRange.cloneRange();
     }
     if (!range) {
@@ -896,7 +964,8 @@ export class Yahe {
     if (!this.opts.codeBeautifier) {
       return html;
     }
-    const blocks = 'p|div|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|blockquote|pre|hr|figure|figcaption|dl|dt|dd|caption|section|article|header|footer|aside|nav|main|address';
+    const blocks =
+      'p|div|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|td|th|blockquote|pre|hr|figure|figcaption|dl|dt|dd|caption|section|article|header|footer|aside|nav|main|address';
     let depth = 0;
     const out: string[] = [];
     const tokens = html.split(new RegExp(`(<\\/?(?:${blocks})\\b[^>]*>)`, 'i')).filter((s) => s !== '');
@@ -926,7 +995,22 @@ export class Yahe {
       }
       const closing = !!m[1];
       const tag = m[2].toLowerCase();
-      const inlineBlock = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'td', 'th', 'dt', 'dd', 'figcaption', 'caption'].includes(tag);
+      const inlineBlock = [
+        'p',
+        'h1',
+        'h2',
+        'h3',
+        'h4',
+        'h5',
+        'h6',
+        'li',
+        'td',
+        'th',
+        'dt',
+        'dd',
+        'figcaption',
+        'caption',
+      ].includes(tag);
       if (tag === 'pre' && !closing) {
         flush();
         line = token;
@@ -1057,7 +1141,9 @@ export class Yahe {
       }
       if (groupEl.children.length) {
         if (this.toolbarEl.children.length) {
-          this.toolbarEl.appendChild(h('span', { class: 'yahe-separator', role: 'separator', 'aria-orientation': 'vertical' }));
+          this.toolbarEl.appendChild(
+            h('span', { class: 'yahe-separator', role: 'separator', 'aria-orientation': 'vertical' }),
+          );
         }
         this.toolbarEl.appendChild(groupEl);
       }
@@ -1080,7 +1166,13 @@ export class Yahe {
       more.innerHTML = iconSvg(Yahe.ICONS.more);
       more.addEventListener('click', () => this.toggleMore());
       this.moreGroup = h('div', { class: 'yahe-group yahe-group--more', hidden: true }, more);
-      this.moreRow = h('div', { class: 'yahe-toolbar-more', id, role: 'group', 'aria-label': this.t('More'), hidden: true });
+      this.moreRow = h('div', {
+        class: 'yahe-toolbar-more',
+        id,
+        role: 'group',
+        'aria-label': this.t('More'),
+        hidden: true,
+      });
       this.toolbarEl.append(this.moreGroup, this.moreRow);
       if (typeof ResizeObserver === 'function' && !this.toolbarObserver) {
         // Refit when the width changes (window resize, fullscreen, a layout change around the editor).
@@ -1112,7 +1204,9 @@ export class Yahe {
       this.toolbarEl.insertBefore(node, moreGroup);
     }
     moreGroup.hidden = true;
-    const main = Array.from(this.toolbarEl.children).filter((c) => c.classList.contains('yahe-group') && c !== moreGroup) as HTMLElement[];
+    const main = Array.from(this.toolbarEl.children).filter(
+      (c) => c.classList.contains('yahe-group') && c !== moreGroup,
+    ) as HTMLElement[];
     const wraps = (els: HTMLElement[]): boolean => els.some((el) => el.offsetTop > els[0].offsetTop);
     if (main.length < 2 || !wraps(main)) {
       this.toggleMore(false);
@@ -1201,14 +1295,16 @@ export class Yahe {
     if (def.popup) {
       content = def.popup.call(this, close);
     } else {
-      const entries = typeof def.options === 'function' ? def.options.call(this) : def.options ?? {};
+      const entries = typeof def.options === 'function' ? def.options.call(this) : (def.options ?? {});
       const current = def.value?.call(this);
       content = buildMenu(
         Object.entries(entries).map(([value, label]) => ({
           value,
           label: this.t(label),
           checked: current === value,
-          html: Yahe.ICONS[`${name}-${value}`] ? `${iconSvg(Yahe.ICONS[`${name}-${value}`])}<span>${escapeHtml(this.t(label))}</span>` : undefined,
+          html: Yahe.ICONS[`${name}-${value}`]
+            ? `${iconSvg(Yahe.ICONS[`${name}-${value}`])}<span>${escapeHtml(this.t(label))}</span>`
+            : undefined,
         })),
         (value) => {
           close();
@@ -1231,7 +1327,13 @@ export class Yahe {
       content.dispatchEvent(new Event('yahe:close'));
     });
     // Focus the most useful element: a field, the current choice, else the first item.
-    const focusTarget = ['[autofocus]', 'input:not([type=file]), select', '[aria-checked="true"]', '[tabindex="0"]', 'button']
+    const focusTarget = [
+      '[autofocus]',
+      'input:not([type=file]), select',
+      '[aria-checked="true"]',
+      '[tabindex="0"]',
+      'button',
+    ]
       .map((s) => wrapperEl.querySelector<HTMLElement>(s))
       .find(Boolean);
     focusTarget?.focus({ preventScroll: true });
@@ -1242,8 +1344,12 @@ export class Yahe {
     if (this.destroyed) {
       return;
     }
-    const empty = !hasContent(this.el) && !this.el.querySelector('img,hr,table,ul,ol') && !this.codeViewActive
-      && this.el.querySelectorAll(':scope > *').length <= 1 && !this.el.querySelector('h1,h2,h3,h4,h5,h6,pre,blockquote');
+    const empty =
+      !hasContent(this.el) &&
+      !this.el.querySelector('img,hr,table,ul,ol') &&
+      !this.codeViewActive &&
+      this.el.querySelectorAll(':scope > *').length <= 1 &&
+      !this.el.querySelector('h1,h2,h3,h4,h5,h6,pre,blockquote');
     this.box.classList.toggle('yahe--empty', empty);
     const count = this.charCounter.count();
     const max = this.opts.charCounterMax;
@@ -1255,7 +1361,9 @@ export class Yahe {
     const toolbarDisabled = this.toolbarEl.classList.contains('yahe-toolbar--disabled');
     // Before the user has put the caret into the content, no format is "active".
     const hasSelection = !!this.lastRange || !!getRange(this.el);
-    for (const btn of Array.from(this.box.querySelectorAll<HTMLButtonElement>('.yahe-toolbar .yahe-btn, .yahe-popup--context .yahe-btn'))) {
+    for (const btn of Array.from(
+      this.box.querySelectorAll<HTMLButtonElement>('.yahe-toolbar .yahe-btn, .yahe-popup--context .yahe-btn'),
+    )) {
       const name = btn.dataset.cmd!;
       const def = Yahe.COMMANDS[name];
       if (!def) {
@@ -1342,7 +1450,12 @@ export class Yahe {
 
   // ---------------------------------------------------------------- DOM events
 
-  private listen<K extends keyof HTMLElementEventMap>(target: EventTarget, type: K | string, fn: (e: any) => void, opts?: AddEventListenerOptions): void {
+  private listen<K extends keyof HTMLElementEventMap>(
+    target: EventTarget,
+    type: K | string,
+    fn: (e: any) => void,
+    opts?: AddEventListenerOptions,
+  ): void {
     target.addEventListener(type, fn, opts);
     this.cleanups.push(() => target.removeEventListener(type, fn, opts));
   }
@@ -1462,13 +1575,18 @@ export class Yahe {
       }
     });
     if (this.source instanceof HTMLTextAreaElement && this.source.form) {
-      this.listen(this.source.form, 'submit', () => {
-        if (this.codeViewActive) {
-          this.setCodeView(false);
-        }
-        this.lastHtml = this.getHtml();
-        this.syncSource(false);
-      }, { capture: true });
+      this.listen(
+        this.source.form,
+        'submit',
+        () => {
+          if (this.codeViewActive) {
+            this.setCodeView(false);
+          }
+          this.lastHtml = this.getHtml();
+          this.syncSource(false);
+        },
+        { capture: true },
+      );
       this.listen(this.source.form, 'reset', () => {
         setTimeout(() => this.html.set((this.source as HTMLTextAreaElement).value), 0);
       });
@@ -1508,8 +1626,16 @@ export class Yahe {
     const key = e.key.toLowerCase();
     if (mod && !e.altKey) {
       const map: Record<string, string> = {
-        b: 'bold', i: 'italic', u: 'underline', k: 'insertLink', f: 'findReplace', z: e.shiftKey ? 'redo' : 'undo', y: 'redo',
-        '\\': 'clearFormatting', ',': 'subscript', '.': 'superscript',
+        b: 'bold',
+        i: 'italic',
+        u: 'underline',
+        k: 'insertLink',
+        f: 'findReplace',
+        z: e.shiftKey ? 'redo' : 'undo',
+        y: 'redo',
+        '\\': 'clearFormatting',
+        ',': 'subscript',
+        '.': 'superscript',
       };
       let cmd: string | undefined;
       if (e.shiftKey && key === 's') {
@@ -1536,7 +1662,10 @@ export class Yahe {
     }
     if (e.altKey && e.key === 'F10') {
       e.preventDefault();
-      (this.toolbarEl.querySelector<HTMLElement>('.yahe-btn[tabindex="0"]:not(:disabled)') ?? this.toolbarEl.querySelector<HTMLElement>('.yahe-btn:not(:disabled)'))?.focus();
+      (
+        this.toolbarEl.querySelector<HTMLElement>('.yahe-btn[tabindex="0"]:not(:disabled)') ??
+        this.toolbarEl.querySelector<HTMLElement>('.yahe-btn:not(:disabled)')
+      )?.focus();
       return;
     }
     if (e.key === 'Escape') {
@@ -1559,7 +1688,11 @@ export class Yahe {
     }
     if (e.key === 'Tab' && this.opts.tabIndent && !mod && !e.altKey) {
       const range = this.range();
-      const cell = closest(range.startContainer, this.el, (el) => el.tagName === 'TD' || el.tagName === 'TH') as HTMLTableCellElement | null;
+      const cell = closest(
+        range.startContainer,
+        this.el,
+        (el) => el.tagName === 'TD' || el.tagName === 'TH',
+      ) as HTMLTableCellElement | null;
       const li = closest(range.startContainer, this.el, (el) => el.tagName === 'LI');
       if (li && (!cell || cell.contains(li))) {
         e.preventDefault();
@@ -1646,7 +1779,12 @@ export class Yahe {
       }
     }
     const max = this.opts.charCounterMax;
-    if (max > 0 && e.inputType.startsWith('insert') && e.inputType !== 'insertParagraph' && e.inputType !== 'insertLineBreak') {
+    if (
+      max > 0 &&
+      e.inputType.startsWith('insert') &&
+      e.inputType !== 'insertParagraph' &&
+      e.inputType !== 'insertLineBreak'
+    ) {
       const adding = (e.data ?? '').length || 1;
       const removing = this.range().toString().length;
       if (this.charCounter.count() - removing + adding > max) {
@@ -1844,7 +1982,12 @@ export class Yahe {
   }
 
   private imageError(code: number, message: string, file?: File, response?: string, status?: number): void {
-    this.events.trigger('image.error', { code, message: this.t(message) + (status ? ` (HTTP ${status})` : ''), status }, file, response);
+    this.events.trigger(
+      'image.error',
+      { code, message: this.t(message) + (status ? ` (HTTP ${status})` : ''), status },
+      file,
+      response,
+    );
   }
 
   /** Inserts an image at the caret (or at `range`), or replaces the selected image's source. */

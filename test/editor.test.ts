@@ -51,7 +51,8 @@ describe('creating an editor', () => {
   });
 
   it('accepts a selector, finds instances and replaces an existing editor', () => {
-    document.body.innerHTML = '<textarea id="a"></textarea><textarea class="many"></textarea><textarea class="many"></textarea>';
+    document.body.innerHTML =
+      '<textarea id="a"></textarea><textarea class="many"></textarea><textarea class="many"></textarea>';
     const a = new Yahe('#a');
     expect(Yahe.getInstance('#a')).toBe(a);
     const b = new Yahe('#a');
@@ -82,7 +83,15 @@ describe('creating an editor', () => {
 
   it('uses a label as accessible name and applies size options', () => {
     document.body.innerHTML = '<label for="t">Body text</label><textarea id="t"></textarea>';
-    const ed = new Yahe('#t', { height: 300, heightMin: 100, heightMax: 500, width: '50%', editorClass: 'mine', spellcheck: false, tabIndex: 3 });
+    const ed = new Yahe('#t', {
+      height: 300,
+      heightMin: 100,
+      heightMax: 500,
+      width: '50%',
+      editorClass: 'mine',
+      spellcheck: false,
+      tabIndex: 3,
+    });
     expect(ed.el.getAttribute('aria-label')).toBe('Body text');
     expect(ed.wrapper.style.height).toBe('300px');
     expect(ed.wrapper.style.minHeight).toBe('100px');
@@ -201,9 +210,14 @@ describe('events', () => {
 
   it('fires initialized, focus, blur, keydown, keyup, click and destroy', () => {
     const log: string[] = [];
-    const events = Object.fromEntries(['initialized', 'focus', 'blur', 'keydown', 'keyup', 'click', 'destroy'].map((n) => [n, () => {
-      log.push(n);
-    }]));
+    const events = Object.fromEntries(
+      ['initialized', 'focus', 'blur', 'keydown', 'keyup', 'click', 'destroy'].map((n) => [
+        n,
+        () => {
+          log.push(n);
+        },
+      ]),
+    );
     const ed = make('<p>a</p>', { events });
     ed.el.dispatchEvent(new FocusEvent('focus'));
     key(ed, 'x');
@@ -434,7 +448,10 @@ describe('read-only, code view, fullscreen', () => {
   });
 
   it('codeView.update can change the HTML coming back', () => {
-    const ed = make('<p>a</p>', { codeBeautifier: false, events: { 'codeView.update': (html: string) => html.replace('a', 'b') } });
+    const ed = make('<p>a</p>', {
+      codeBeautifier: false,
+      events: { 'codeView.update': (html: string) => html.replace('a', 'b') },
+    });
     ed.codeView.toggle();
     expect(ed.codeView.get()).toBe('<p>a</p>');
     ed.codeView.toggle();
@@ -475,13 +492,25 @@ describe('toolbar', () => {
   });
 
   it('accepts Froala toolbar objects', () => {
-    const ed = make('', { toolbarButtons: { moreText: { buttons: ['bold', 'italic'] }, moreRich: { buttons: ['insertLink'] } } as never });
-    expect(Array.from(ed.toolbarEl.querySelectorAll('.yahe-btn')).map((b) => (b as HTMLElement).dataset.cmd)).toEqual(['bold', 'italic', 'insertLink']);
+    const ed = make('', {
+      toolbarButtons: { moreText: { buttons: ['bold', 'italic'] }, moreRich: { buttons: ['insertLink'] } } as never,
+    });
+    expect(Array.from(ed.toolbarEl.querySelectorAll('.yahe-btn')).map((b) => (b as HTMLElement).dataset.cmd)).toEqual([
+      'bold',
+      'italic',
+      'insertLink',
+    ]);
   });
 
   it('leaves out buttons of disabled plugins', () => {
-    const ed = make('', { pluginsEnabled: ['lists'], toolbarButtons: ['bold', 'formatUL', 'insertTable', 'insertLink'] });
-    expect(Array.from(ed.toolbarEl.querySelectorAll('.yahe-btn')).map((b) => (b as HTMLElement).dataset.cmd)).toEqual(['bold', 'formatUL']);
+    const ed = make('', {
+      pluginsEnabled: ['lists'],
+      toolbarButtons: ['bold', 'formatUL', 'insertTable', 'insertLink'],
+    });
+    expect(Array.from(ed.toolbarEl.querySelectorAll('.yahe-btn')).map((b) => (b as HTMLElement).dataset.cmd)).toEqual([
+      'bold',
+      'formatUL',
+    ]);
     const ed2 = make('', { pluginsDisabled: ['lists'], toolbarButtons: ['formatUL', 'insertTable'] });
     expect(ed2.toolbarEl.querySelectorAll('.yahe-btn')).toHaveLength(1);
     expect(ed2.commands.isEnabled('formatUL')).toBe(false);
@@ -581,7 +610,9 @@ describe('languages', () => {
     Yahe.registerLanguage(de);
     expect(make('', { language: 'de-CH' }).t('Bold')).toBe('Fett');
     expect(make('', { language: { code: 'xx', direction: 'rtl', translation: { Bold: 'B!' } } }).t('Bold')).toBe('B!');
-    expect(make('', { language: { code: 'xx', direction: 'rtl', translation: {} } }).box.getAttribute('dir')).toBe('rtl');
+    expect(make('', { language: { code: 'xx', direction: 'rtl', translation: {} } }).box.getAttribute('dir')).toBe(
+      'rtl',
+    );
   });
 
   it('warns about unknown languages', () => {
@@ -619,7 +650,13 @@ describe('extending', () => {
 
   it('dropdown commands with options build a menu', () => {
     const exec = vi.fn();
-    Yahe.registerCommand('pick', { title: 'Pick', type: 'dropdown', options: { a: 'Apple', b: 'Banana' }, value: () => 'b', exec });
+    Yahe.registerCommand('pick', {
+      title: 'Pick',
+      type: 'dropdown',
+      options: { a: 'Apple', b: 'Banana' },
+      value: () => 'b',
+      exec,
+    });
     const ed = make('<p>x</p>', { toolbarButtons: ['pick'] });
     caret(ed, 'x');
     const btn = button(ed, 'pick');
@@ -683,7 +720,7 @@ describe('word counter', () => {
     expect(ed.wordCounter.count()).toBe(6);
     expect(ed.wordCounter.wordCount()).toBe(6);
     expect(make('').wordCounter.count()).toBe(0);
-    expect(make('<p>it\'s a well-known e-mail, 3.5 times!</p>').wordCounter.count()).toBe(6);
+    expect(make("<p>it's a well-known e-mail, 3.5 times!</p>").wordCounter.count()).toBe(6);
   });
 
   it('counts words in scripts written without spaces', () => {
@@ -723,13 +760,20 @@ describe('paste', () => {
   it('cleans pasted HTML', () => {
     const ed = make('<p>ab</p>');
     caret(ed, 'ab', 1);
-    const e = paste(ed, { 'text/html': '<p class="MsoNormal" id="x" style="mso-x: 1; color: red">W<o:p></o:p></p><script>bad()</script>', 'text/plain': 'W' });
+    const e = paste(ed, {
+      'text/html': '<p class="MsoNormal" id="x" style="mso-x: 1; color: red">W<o:p></o:p></p><script>bad()</script>',
+      'text/plain': 'W',
+    });
     expect(e.defaultPrevented).toBe(true);
     expect(ed.html.get()).toBe('<p>a</p><p style="color: red">W</p><p>b</p>');
   });
 
   it('applies the paste filters', () => {
-    const ed = make('<p>a</p>', { pasteDeniedTags: ['img'], pasteDeniedAttrs: ['style'], pasteAllowedStyleProps: ['font-weight'] });
+    const ed = make('<p>a</p>', {
+      pasteDeniedTags: ['img'],
+      pasteDeniedAttrs: ['style'],
+      pasteAllowedStyleProps: ['font-weight'],
+    });
     caret(ed, 'a');
     paste(ed, { 'text/html': '<span style="color: red">x</span><img src="/a.png"><em class="c">y</em>' });
     expect(ed.html.get()).toBe('<p>ax<em class="c">y</em></p>');

@@ -41,7 +41,10 @@ export function caretInto(el: Node, atEnd = false): void {
   // Descend to the first/last text position so typing goes into the right inline element.
   while (target.firstChild && !(target.nodeType === Node.ELEMENT_NODE && (target as Element).tagName === 'BR')) {
     const child: Node = atEnd ? target.lastChild! : target.firstChild;
-    if (child.nodeType === Node.ELEMENT_NODE && ['BR', 'IMG', 'HR', 'TABLE', 'IFRAME'].includes((child as Element).tagName)) {
+    if (
+      child.nodeType === Node.ELEMENT_NODE &&
+      ['BR', 'IMG', 'HR', 'TABLE', 'IFRAME'].includes((child as Element).tagName)
+    ) {
       break;
     }
     target = child;

@@ -143,15 +143,29 @@ function findPopup(editor: Yahe, close: () => void): HTMLElement {
   const readOnly = editor.edit.isDisabled();
   const selected = editor.range().toString();
   const find = h('input', {
-    type: 'text', class: 'yahe-input', id: `${id}-find`, autocomplete: 'off', spellcheck: 'false',
+    type: 'text',
+    class: 'yahe-input',
+    id: `${id}-find`,
+    autocomplete: 'off',
+    spellcheck: 'false',
     value: selected.includes('\n') ? '' : selected,
   });
-  const replace = h('input', { type: 'text', class: 'yahe-input', id: `${id}-replace`, autocomplete: 'off', spellcheck: 'false' });
+  const replace = h('input', {
+    type: 'text',
+    class: 'yahe-input',
+    id: `${id}-replace`,
+    autocomplete: 'off',
+    spellcheck: 'false',
+  });
   const matchCase = h('input', { type: 'checkbox' });
   const wholeWord = h('input', { type: 'checkbox' });
   const status = h('span', { class: 'yahe-find-status', role: 'status', 'aria-live': 'polite' });
   const button = (label: string, secondary = true): HTMLButtonElement =>
-    h('button', { type: 'button', class: `yahe-button${secondary ? ' yahe-button--secondary' : ''}` }, t(label)) as HTMLButtonElement;
+    h(
+      'button',
+      { type: 'button', class: `yahe-button${secondary ? ' yahe-button--secondary' : ''}` },
+      t(label),
+    ) as HTMLButtonElement;
   const prev = button('Previous');
   const next = button('Next');
   const replaceOne = button('Replace');
@@ -160,7 +174,9 @@ function findPopup(editor: Yahe, close: () => void): HTMLElement {
   form.append(
     h('label', { for: find.id }, t('Find')),
     find,
-    h('div', { class: 'yahe-find-options' },
+    h(
+      'div',
+      { class: 'yahe-find-options' },
       h('label', { class: 'yahe-check' }, matchCase, ` ${t('Match case')}`),
       h('label', { class: 'yahe-check' }, wholeWord, ` ${t('Whole words')}`),
     ),
@@ -187,7 +203,9 @@ function findPopup(editor: Yahe, close: () => void): HTMLElement {
     const range = has ? matches[current] : null;
     showHighlights(matches, range);
     if (range && scroll) {
-      const el = isText(range.startContainer) ? range.startContainer.parentElement : (range.startContainer as HTMLElement);
+      const el = isText(range.startContainer)
+        ? range.startContainer.parentElement
+        : (range.startContainer as HTMLElement);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ block: 'nearest' });
       }

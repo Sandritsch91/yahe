@@ -127,7 +127,13 @@ describe('markdown inline shortcuts', () => {
   });
 
   it('leaves markers inside words, around spaces, in code and in links alone', () => {
-    const cases = ['<p>2*3</p>', '<p>a * b</p>', '<p>a *b </p>', '<p><code>*b</code></p>', '<p><a href="/x">*b</a></p>'];
+    const cases = [
+      '<p>2*3</p>',
+      '<p>a * b</p>',
+      '<p>a *b </p>',
+      '<p><code>*b</code></p>',
+      '<p><a href="/x">*b</a></p>',
+    ];
     for (const html of cases) {
       const ed = make(html);
       const text = ed.el.textContent!;
@@ -205,7 +211,7 @@ describe('link detection', () => {
     }
   });
 
-  it('leaves the editor\'s own Enter handling in place for non-link text', () => {
+  it("leaves the editor's own Enter handling in place for non-link text", () => {
     const ed = make('<p>ab</p>');
     caret(ed, 'ab', 1);
     key(ed, 'Enter');

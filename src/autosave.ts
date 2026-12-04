@@ -118,7 +118,9 @@ Yahe.registerPlugin('autosave', (editor) => {
     const locale = (typeof lang === 'string' ? lang : lang?.code) || undefined;
     const restore = h('button', { type: 'button', class: 'yahe-button' }, t('Restore'));
     const discard = h('button', { type: 'button', class: 'yahe-button yahe-button--secondary' }, t('Discard'));
-    notice = h('div', { class: 'yahe-notice', role: 'status' },
+    notice = h(
+      'div',
+      { class: 'yahe-notice', role: 'status' },
       h('span', { class: 'yahe-notice-text' }, `${t('Unsaved changes were found')} (${time.toLocaleString(locale)}).`),
       restore,
       discard,

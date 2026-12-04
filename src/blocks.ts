@@ -2,18 +2,52 @@
  * Block commands: paragraph format, lists, indent/outdent, alignment, block quotes, Enter handling.
  */
 import {
-  BLOCK_TAGS, ZWSP, closest, closestBlock, fillEmpty, hasContent, isBlock, isElement, isText, renameElement, unwrap,
+  BLOCK_TAGS,
+  ZWSP,
+  closest,
+  closestBlock,
+  fillEmpty,
+  hasContent,
+  isBlock,
+  isElement,
+  isText,
+  renameElement,
+  unwrap,
 } from './dom';
 import { caretInto, setCaret } from './selection';
 import type { EnterMode } from './options';
 
 /** Text blocks a command acts on. */
-const LINE_TAGS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'LI', 'TD', 'TH', 'BLOCKQUOTE', 'DT', 'DD', 'ADDRESS']);
+const LINE_TAGS = new Set([
+  'P',
+  'DIV',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'PRE',
+  'LI',
+  'TD',
+  'TH',
+  'BLOCKQUOTE',
+  'DT',
+  'DD',
+  'ADDRESS',
+]);
 const CONTAINER_TAGS = new Set(['UL', 'OL', 'TABLE', 'TBODY', 'THEAD', 'TFOOT', 'TR', 'BLOCKQUOTE']);
 
 /** The block a node belongs to, for line-level commands. Text directly in root yields null. */
 export function lineOf(node: Node, root: HTMLElement): HTMLElement | null {
-  return closest(node, root, (el) => LINE_TAGS.has(el.tagName) && !(el.tagName === 'BLOCKQUOTE' && hasBlockChild(el)) && !(['LI', 'TD', 'TH'].includes(el.tagName) && hasBlockChild(el)));
+  return closest(
+    node,
+    root,
+    (el) =>
+      LINE_TAGS.has(el.tagName) &&
+      !(el.tagName === 'BLOCKQUOTE' && hasBlockChild(el)) &&
+      !(['LI', 'TD', 'TH'].includes(el.tagName) && hasBlockChild(el)),
+  );
 }
 
 function hasBlockChild(el: HTMLElement): boolean {
@@ -34,7 +68,12 @@ export function wrapLooseInline(root: HTMLElement, tag: string): void {
         block.appendChild(n);
       }
       // A trailing <br> in a block is only a placeholder.
-      if (block.lastChild && isElement(block.lastChild) && block.lastChild.tagName === 'BR' && block.childNodes.length > 1) {
+      if (
+        block.lastChild &&
+        isElement(block.lastChild) &&
+        block.lastChild.tagName === 'BR' &&
+        block.childNodes.length > 1
+      ) {
         block.lastChild.remove();
       }
       fillEmpty(block);
@@ -62,14 +101,26 @@ export function selectedLines(root: HTMLElement, range: Range, defaultTag: strin
   if (Array.from(root.childNodes).some((n) => !isBlock(n) && (hasContent(n) || (isElement(n) && n.tagName === 'BR')))) {
     wrapLooseInline(root, defaultTag);
   }
-  const start = lineOf(range.startContainer.nodeType === Node.ELEMENT_NODE && range.startContainer.childNodes[range.startOffset] ? range.startContainer.childNodes[range.startOffset] : range.startContainer, root)
-    ?? lineOf(range.startContainer, root);
+  const start =
+    lineOf(
+      range.startContainer.nodeType === Node.ELEMENT_NODE && range.startContainer.childNodes[range.startOffset]
+        ? range.startContainer.childNodes[range.startOffset]
+        : range.startContainer,
+      root,
+    ) ?? lineOf(range.startContainer, root);
   const lines: HTMLElement[] = [];
   const all = Array.from(root.querySelectorAll('*')).filter((el) => lineOf(el, root) === el) as HTMLElement[];
   for (const el of all) {
     if (range.intersectsNode(el) && ownContentSelected(el, range, root)) {
       // A range ending at offset 0 of a line does not select that line.
-      if (!range.collapsed && range.endContainer !== root && el.contains(range.endContainer) && range.endOffset === 0 && !el.contains(range.startContainer) && isAtStart(el, range.endContainer)) {
+      if (
+        !range.collapsed &&
+        range.endContainer !== root &&
+        el.contains(range.endContainer) &&
+        range.endOffset === 0 &&
+        !el.contains(range.startContainer) &&
+        isAtStart(el, range.endContainer)
+      ) {
         continue;
       }
       lines.push(el);
@@ -86,7 +137,9 @@ export function selectedLines(root: HTMLElement, range: Range, defaultTag: strin
  * nested list holds the caret is not itself selected).
  */
 function ownContentSelected(el: HTMLElement, range: Range, root: HTMLElement): boolean {
-  const own = Array.from(el.childNodes).filter((c) => !(isElement(c) && (['UL', 'OL'].includes(c.tagName) || (lineOf(c, root) !== el && isBlock(c)))));
+  const own = Array.from(el.childNodes).filter(
+    (c) => !(isElement(c) && (['UL', 'OL'].includes(c.tagName) || (lineOf(c, root) !== el && isBlock(c)))),
+  );
   if (!own.length) {
     return true;
   }
@@ -94,7 +147,9 @@ function ownContentSelected(el: HTMLElement, range: Range, root: HTMLElement): b
     return true;
   }
   // A caret between the line's own children (e.g. at offset 0 of an empty item).
-  return range.collapsed && range.startContainer === el && !el.childNodes[range.startOffset]?.nodeName.match(/^(UL|OL)$/);
+  return (
+    range.collapsed && range.startContainer === el && !el.childNodes[range.startOffset]?.nodeName.match(/^(UL|OL)$/)
+  );
 }
 
 /** Remembers the range boundaries so the selection can be put back after blocks were moved around. */
@@ -138,7 +193,9 @@ export function setParagraphFormat(root: HTMLElement, range: Range, tag: string,
     if (['LI', 'TD', 'TH', 'DT', 'DD'].includes(line.tagName)) {
       // Format inside the cell/item: wrap its inline content.
       if (target === defaultTag) {
-        const inner = Array.from(line.children).find((c) => /^(H[1-6]|PRE|P|DIV)$/.test(c.tagName)) as HTMLElement | undefined;
+        const inner = Array.from(line.children).find((c) => /^(H[1-6]|PRE|P|DIV)$/.test(c.tagName)) as
+          | HTMLElement
+          | undefined;
         if (inner) {
           unwrap(inner);
         }
@@ -161,8 +218,12 @@ export function setParagraphFormat(root: HTMLElement, range: Range, tag: string,
       continue;
     }
     const holder = line.parentElement;
-    if (target === defaultTag && holder && ['LI', 'TD', 'TH'].includes(holder.tagName)
-      && Array.from(holder.children).filter((c) => !['UL', 'OL'].includes(c.tagName)).length === 1) {
+    if (
+      target === defaultTag &&
+      holder &&
+      ['LI', 'TD', 'TH'].includes(holder.tagName) &&
+      Array.from(holder.children).filter((c) => !['UL', 'OL'].includes(c.tagName)).length === 1
+    ) {
       // The only block of a list item or cell: "normal" means plain content again.
       unwrap(line);
       out.push(holder);
@@ -236,7 +297,7 @@ export function listTypeAt(root: HTMLElement, range: Range): string | null {
 export function toggleList(root: HTMLElement, range: Range, type: 'UL' | 'OL', enter: EnterMode): void {
   const defaultTag = enter === 'div' ? 'DIV' : 'P';
   const lines = selectedLines(root, range, defaultTag);
-  const items = lines.map((l) => (l.tagName === 'LI' ? l : closest(l, root, (el) => el.tagName === 'LI') ?? l));
+  const items = lines.map((l) => (l.tagName === 'LI' ? l : (closest(l, root, (el) => el.tagName === 'LI') ?? l)));
   const unique = items.filter((el, i) => items.indexOf(el) === i);
   const allInType = unique.every((el) => el.tagName === 'LI' && el.parentElement?.tagName === type);
   if (allInType) {
@@ -247,7 +308,12 @@ export function toggleList(root: HTMLElement, range: Range, type: 'UL' | 'OL', e
   // Items already in a list of the other type: change the list type.
   const changed = new Set<HTMLElement>();
   for (const el of unique) {
-    if (el.tagName === 'LI' && el.parentElement && el.parentElement.tagName !== type && !changed.has(el.parentElement)) {
+    if (
+      el.tagName === 'LI' &&
+      el.parentElement &&
+      el.parentElement.tagName !== type &&
+      !changed.has(el.parentElement)
+    ) {
       changed.add(renameElement(el.parentElement, type));
     }
   }
@@ -439,7 +505,9 @@ function indentItem(li: HTMLElement): void {
     return; // the first item cannot be indented
   }
   const type = li.parentElement!.tagName;
-  let sub = Array.from(prev.children).reverse().find((c) => c.tagName === type) as HTMLElement | undefined;
+  let sub = Array.from(prev.children)
+    .reverse()
+    .find((c) => c.tagName === type) as HTMLElement | undefined;
   if (!sub || sub !== prev.lastElementChild) {
     sub = li.ownerDocument.createElement(type.toLowerCase());
     prev.appendChild(sub);
@@ -532,11 +600,18 @@ export function toggleQuote(root: HTMLElement, range: Range, enter: EnterMode): 
     const tops: HTMLElement[] = [];
     for (const line of lines) {
       let top: HTMLElement = line;
-      while (top.parentElement && top.parentElement !== root && !['TD', 'TH', 'LI'].includes(top.parentElement.tagName)) {
+      while (
+        top.parentElement &&
+        top.parentElement !== root &&
+        !['TD', 'TH', 'LI'].includes(top.parentElement.tagName)
+      ) {
         top = top.parentElement;
       }
       if (line.tagName === 'LI' || ['TD', 'TH'].includes(line.tagName)) {
-        top = line.tagName === 'LI' ? (closest(line, root, (el) => ['UL', 'OL'].includes(el.tagName) && el.parentElement === root) ?? top) : line;
+        top =
+          line.tagName === 'LI'
+            ? (closest(line, root, (el) => ['UL', 'OL'].includes(el.tagName) && el.parentElement === root) ?? top)
+            : line;
       }
       if (!tops.includes(top)) {
         tops.push(top);
@@ -717,12 +792,32 @@ function deepestInline(block: HTMLElement): HTMLElement | null {
   return found;
 }
 
-const FORMAT_CHAIN = new Set(['STRONG', 'B', 'EM', 'I', 'U', 'S', 'STRIKE', 'DEL', 'SUB', 'SUP', 'SPAN', 'MARK', 'CODE', 'SMALL']);
+const FORMAT_CHAIN = new Set([
+  'STRONG',
+  'B',
+  'EM',
+  'I',
+  'U',
+  'S',
+  'STRIKE',
+  'DEL',
+  'SUB',
+  'SUP',
+  'SPAN',
+  'MARK',
+  'CODE',
+  'SMALL',
+]);
 
 /** Removes empty inline elements left after splitting (keeps the first-level <br>). */
 function cleanEmptyInline(block: HTMLElement): void {
   for (const el of Array.from(block.querySelectorAll('*')).reverse() as HTMLElement[]) {
-    if (!BLOCK_TAGS.has(el.tagName) && !['BR', 'IMG'].includes(el.tagName) && !hasContent(el) && !el.querySelector('br,img')) {
+    if (
+      !BLOCK_TAGS.has(el.tagName) &&
+      !['BR', 'IMG'].includes(el.tagName) &&
+      !hasContent(el) &&
+      !el.querySelector('br,img')
+    ) {
       el.remove();
     }
   }
@@ -768,7 +863,8 @@ export function figureDelete(root: HTMLElement, range: Range, backward: boolean,
     return false;
   }
   const neighbour = backward ? block.previousElementSibling : block.nextElementSibling;
-  const figCaption = neighbour?.tagName === 'FIGURE' ? neighbour.querySelector<HTMLElement>(':scope > figcaption') : null;
+  const figCaption =
+    neighbour?.tagName === 'FIGURE' ? neighbour.querySelector<HTMLElement>(':scope > figcaption') : null;
   if (!figCaption) {
     return false;
   }

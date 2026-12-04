@@ -3,15 +3,63 @@
 export const ZWSP = '​';
 
 export const BLOCK_TAGS = new Set([
-  'P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'BLOCKQUOTE', 'LI', 'TD', 'TH', 'UL', 'OL', 'TABLE',
-  'THEAD', 'TBODY', 'TFOOT', 'TR', 'HR', 'FIGURE', 'FIGCAPTION', 'DL', 'DT', 'DD', 'ADDRESS', 'SECTION',
-  'ARTICLE', 'HEADER', 'FOOTER', 'ASIDE', 'NAV', 'MAIN', 'CAPTION',
+  'P',
+  'DIV',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'PRE',
+  'BLOCKQUOTE',
+  'LI',
+  'TD',
+  'TH',
+  'UL',
+  'OL',
+  'TABLE',
+  'THEAD',
+  'TBODY',
+  'TFOOT',
+  'TR',
+  'HR',
+  'FIGURE',
+  'FIGCAPTION',
+  'DL',
+  'DT',
+  'DD',
+  'ADDRESS',
+  'SECTION',
+  'ARTICLE',
+  'HEADER',
+  'FOOTER',
+  'ASIDE',
+  'NAV',
+  'MAIN',
+  'CAPTION',
 ]);
 
 /** Blocks that hold text directly (the "lines" commands such as paragraph format act on). */
 export const TEXT_BLOCK_TAGS = new Set([
-  'P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'BLOCKQUOTE', 'LI', 'TD', 'TH', 'DT', 'DD',
-  'ADDRESS', 'FIGCAPTION', 'CAPTION',
+  'P',
+  'DIV',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+  'H5',
+  'H6',
+  'PRE',
+  'BLOCKQUOTE',
+  'LI',
+  'TD',
+  'TH',
+  'DT',
+  'DD',
+  'ADDRESS',
+  'FIGCAPTION',
+  'CAPTION',
 ]);
 
 /** Elements that are content although they have no text. */
@@ -47,7 +95,11 @@ export function closest(node: Node | null, root: Node, test: (el: HTMLElement) =
 
 /** The nearest block ancestor-or-self of `node` inside `root`. */
 export function closestBlock(node: Node | null, root: Node): HTMLElement | null {
-  return closest(node, root, (el) => BLOCK_TAGS.has(el.tagName) && !['UL', 'OL', 'TABLE', 'TBODY', 'THEAD', 'TFOOT', 'TR'].includes(el.tagName));
+  return closest(
+    node,
+    root,
+    (el) => BLOCK_TAGS.has(el.tagName) && !['UL', 'OL', 'TABLE', 'TBODY', 'THEAD', 'TFOOT', 'TR'].includes(el.tagName),
+  );
 }
 
 /** True if the element has visible content: text (other than zero-width spaces), images, tables, rules. */
@@ -162,7 +214,9 @@ let segmenter: WordSegmenter | null | undefined;
  */
 export function countWords(text: string): number {
   if (segmenter === undefined) {
-    const Segmenter = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: string }) => WordSegmenter }).Segmenter;
+    const Segmenter = (
+      Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: string }) => WordSegmenter }
+    ).Segmenter;
     segmenter = Segmenter ? new Segmenter(undefined, { granularity: 'word' }) : null;
   }
   if (segmenter) {

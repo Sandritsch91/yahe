@@ -30,7 +30,10 @@ describe('videoEmbedUrl', () => {
     ['https://vimeo.com/76979871/abc123def0', 'https://player.vimeo.com/video/76979871?h=abc123def0'],
     ['https://vimeo.com/channels/staffpicks/76979871', 'https://player.vimeo.com/video/76979871'],
     ['https://vimeo.com/groups/x/videos/76979871', 'https://player.vimeo.com/video/76979871'],
-    ['https://player.vimeo.com/video/76979871?h=abc123def0&badge=0', 'https://player.vimeo.com/video/76979871?h=abc123def0'],
+    [
+      'https://player.vimeo.com/video/76979871?h=abc123def0&badge=0',
+      'https://player.vimeo.com/video/76979871?h=abc123def0',
+    ],
   ])('%s', (input, out) => {
     expect(videoEmbedUrl(input, P)).toBe(out);
   });
@@ -89,15 +92,21 @@ describe('sanitizing iframes', () => {
   });
 
   it('removes other iframes, never unwrapping them', () => {
-    for (const src of ['https://evil.com/embed/dQw4w9WgXcQ', 'javascript:alert(1)', '', 'https://youtube.com.evil.com/embed/dQw4w9WgXcQ']) {
+    for (const src of [
+      'https://evil.com/embed/dQw4w9WgXcQ',
+      'javascript:alert(1)',
+      '',
+      'https://youtube.com.evil.com/embed/dQw4w9WgXcQ',
+    ]) {
       expect(sanitize(`<p>a<iframe src="${src}"><img src=x onerror=alert(1)></iframe></p>`, opts(P))).toBe('<p>a</p>');
     }
     expect(sanitize('<iframe srcdoc="<script>alert(1)</script>"></iframe>', opts(P))).toBe('');
   });
 
   it('clamps sizes and keeps a short title', () => {
-    expect(sanitize(`<iframe src="${YT}" width="100%" height="99999" title="  My clip  "></iframe>`, opts(P)))
-      .toBe(FRAME(YT, '100%', '315').replace('title="Video"', 'title="My clip"'));
+    expect(sanitize(`<iframe src="${YT}" width="100%" height="99999" title="  My clip  "></iframe>`, opts(P))).toBe(
+      FRAME(YT, '100%', '315').replace('title="Video"', 'title="My clip"'),
+    );
     expect(sanitize(`<iframe src="${YT}" width="0" height="-1"></iframe>`, opts(P))).toBe(FRAME(YT));
   });
 });
@@ -137,7 +146,8 @@ describe('video plugin', () => {
     const ed2 = make('<p>x</p>');
     caret(ed2, 'x');
     button(ed2, 'insertVideo').click();
-    menu(ed2).querySelector<HTMLInputElement>('input')!.value = '<iframe src="https://player.vimeo.com/video/76979871" width="640" height="360" onload="alert(1)"></iframe>';
+    menu(ed2).querySelector<HTMLInputElement>('input')!.value =
+      '<iframe src="https://player.vimeo.com/video/76979871" width="640" height="360" onload="alert(1)"></iframe>';
     submit(menu(ed2).querySelector('form')!);
     expect(ed2.html.get()).toContain(FRAME('https://player.vimeo.com/video/76979871', '640', '360'));
   });
@@ -212,7 +222,9 @@ describe('video plugin', () => {
   it('keeps pasted embeds of allowed providers only', () => {
     const ed = make('<p>x</p>');
     caret(ed, 'x');
-    paste(ed, { 'text/html': `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" class="c"></iframe><iframe src="https://evil.com/"></iframe>` });
+    paste(ed, {
+      'text/html': `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" class="c"></iframe><iframe src="https://evil.com/"></iframe>`,
+    });
     expect(ed.el.querySelectorAll('iframe')).toHaveLength(1);
     expect(ed.el.querySelector('iframe')!.getAttribute('src')).toBe('https://www.youtube.com/embed/dQw4w9WgXcQ');
   });
