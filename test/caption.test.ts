@@ -132,6 +132,10 @@ describe('image captions', () => {
     expect(beforeInput(ed, 'deleteContentForward').defaultPrevented).toBe(true);
     caretIn(ed.el.querySelector('p')!);
     expect(beforeInput(ed, 'deleteContentBackward').defaultPrevented).toBe(true);
+    // Backspace at the start of the next block moves to the end of the caption instead.
+    const caretAt = ed.range();
+    expect(caretAt.startContainer.textContent).toBe('Cap');
+    expect(caretAt.startOffset).toBe(3);
     // In the middle of the text, the browser deletes as usual.
     caretIn(ed.el.querySelector('p')!, true);
     expect(beforeInput(ed, 'deleteContentBackward').defaultPrevented).toBe(false);
@@ -150,5 +154,16 @@ describe('image captions', () => {
     expect(ed.el.querySelector('figcaption')!.contains(ed.range().startContainer)).toBe(true);
     ed.undo.run();
     expect(ed.html.get()).toBe('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure><p><br></p>');
+  });
+
+  it('removes an empty paragraph before the figure with Delete and moves to the start of the caption', () => {
+    const ed = make('<p><br></p><figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');
+    caretIn(ed.el.querySelector('p')!);
+    expect(beforeInput(ed, 'deleteContentForward').defaultPrevented).toBe(true);
+    expect(ed.html.get()).toBe('<figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');
+    expect(ed.range().startContainer.textContent).toBe('Cap');
+    expect(ed.range().startOffset).toBe(0);
+    ed.undo.run();
+    expect(ed.html.get()).toBe('<p><br></p><figure><img src="/x.png" alt=""><figcaption>Cap</figcaption></figure>');
   });
 });

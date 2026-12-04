@@ -29,6 +29,15 @@ test('Backspace and Delete stay inside the caption', async ({ page }) => {
   expect(await html(page)).toBe(`<figure>${IMG}<figcaption>New</figcaption></figure><p>next</p>`);
 });
 
+test('Backspace at the start of the next paragraph moves to the end of the caption', async ({ page }) => {
+  const editor = await setup(page, `<figure>${IMG}<figcaption>Cap</figcaption></figure><p>next</p>`);
+  await editor.locator('p').click();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.type('tion');
+  expect(await html(page)).toBe(`<figure>${IMG}<figcaption>Caption</figcaption></figure><p>next</p>`);
+});
+
 test('the caption is removed again with the image bar', async ({ page }) => {
   const editor = await setup(page, `<figure>${IMG}<figcaption>Cap</figcaption></figure>`);
   await editor.locator('img').click();

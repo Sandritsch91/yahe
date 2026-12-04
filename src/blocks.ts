@@ -868,9 +868,13 @@ export function figureDelete(root: HTMLElement, range: Range, backward: boolean,
   if (!figCaption) {
     return false;
   }
-  if (backward && !hasContent(block)) {
+  // The caption is never merged with the block. An empty block goes; Backspace moves to the end of the caption,
+  // where a merge would have left the caret.
+  if (!hasContent(block)) {
     beforeChange?.();
     block.remove();
+    caretInto(figCaption, backward);
+  } else if (backward) {
     caretInto(figCaption, true);
   }
   return true;

@@ -71,7 +71,9 @@ puts the caret into the caption:
 
 An image that is alone in its paragraph replaces the paragraph; an image inside text moves into a figure after
 the paragraph. Enter at the end of the caption continues with a new paragraph after the figure; Backspace and
-Delete do not merge the caption with the image or the neighbouring paragraphs. A captioned image is aligned
+Delete do not merge the caption with the image or the neighbouring paragraphs: Backspace at the start of the
+paragraph after the figure moves to the end of the caption, and removes that paragraph if it is empty. A captioned
+image is aligned
 through its `<figure>` (float, or `text-align: center`), so the caption moves with it. Pressing the button again
 removes the caption and puts the image back into a paragraph of its own; removing the image removes the whole
 figure.

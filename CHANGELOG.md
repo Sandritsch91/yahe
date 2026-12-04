@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Selecting an image no longer adds an undo step that changes nothing, and undo no longer leaves an image
   outlined as selected when it is not.
+- Backspace at the start of a paragraph after a captioned image now moves to the end of the caption instead of
+  doing nothing, and Delete removes an empty paragraph before one.
 
 ## [0.1.1] - 2026-12-04
 
