@@ -31,7 +31,7 @@ Every colour and size is a CSS custom property. yahe declares them inside `:wher
 | `--yahe-border`, `--yahe-radius`, `--yahe-shadow` | Borders, corners, popup shadow. |
 | `--yahe-toolbar-bg` | Toolbar and status bar background. |
 | `--yahe-hover-bg`, `--yahe-active-bg` | Button hover and pressed states. |
-| `--yahe-accent`, `--yahe-accent-fg`, `--yahe-focus-ring` | Primary colour, text on it, focus ring. |
+| `--yahe-accent`, `--yahe-accent-fg`, `--yahe-accent-text`, `--yahe-focus-ring` | Primary colour, text on it, the primary colour as a text colour (derived from `--yahe-accent`, darker in light mode and lighter in dark mode for contrast), focus ring. |
 | `--yahe-selected` | Outline of the selected image and highlighted grid cells. |
 | `--yahe-code-bg`, `--yahe-quote-border`, `--yahe-table-border` | Content: code, quotes, tables. |
 | `--yahe-error` | Validation errors and the exceeded counter. |

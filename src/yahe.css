@@ -19,6 +19,8 @@
   --yahe-active-bg: #dbe4ef;
   --yahe-accent: #2563eb;
   --yahe-accent-fg: #fff;
+  /* The accent as a text colour: darker, so it keeps a 4.5:1 contrast on the toolbar and menu backgrounds. */
+  --yahe-accent-text: color-mix(in srgb, var(--yahe-accent) 80%, #000);
   --yahe-focus-ring: color-mix(in srgb, var(--yahe-accent) 45%, transparent);
   --yahe-code-bg: rgba(127, 127, 127, 0.12);
   --yahe-quote-border: #d0d7de;
@@ -44,6 +46,7 @@
   --yahe-hover-bg: #2d333b;
   --yahe-active-bg: #373e47;
   --yahe-accent: #4c8dff;
+  --yahe-accent-text: color-mix(in srgb, var(--yahe-accent) 70%, #fff);
   --yahe-quote-border: #444c56;
   --yahe-table-border: #545d68;
   --yahe-error: #ff7b72;
@@ -62,6 +65,7 @@
     --yahe-hover-bg: #2d333b;
     --yahe-active-bg: #373e47;
     --yahe-accent: #4c8dff;
+  --yahe-accent-text: color-mix(in srgb, var(--yahe-accent) 70%, #fff);
     --yahe-quote-border: #444c56;
     --yahe-table-border: #545d68;
     --yahe-error: #ff7b72;
@@ -211,7 +215,7 @@
 .yahe-btn--active,
 .yahe-btn[aria-expanded='true'] {
   background: var(--yahe-active-bg);
-  color: var(--yahe-accent);
+  color: var(--yahe-accent-text);
 }
 
 .yahe-btn:disabled {
@@ -570,7 +574,7 @@
 }
 
 .yahe-menu-item[aria-checked='true'] {
-  color: var(--yahe-accent);
+  color: var(--yahe-accent-text);
   font-weight: 600;
 }
 
@@ -721,7 +725,7 @@
 .yahe-file:focus-visible + .yahe-drop,
 .yahe-drop--over {
   border-color: var(--yahe-accent);
-  color: var(--yahe-accent);
+  color: var(--yahe-accent-text);
 }
 
 .yahe-colors {

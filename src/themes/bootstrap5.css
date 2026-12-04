@@ -24,6 +24,7 @@
   --yahe-active-bg: var(--bs-primary-bg-subtle, #cfe2ff);
   --yahe-accent: var(--bs-primary, #0d6efd);
   --yahe-accent-fg: #fff;
+  --yahe-accent-text: var(--bs-primary-text-emphasis, #052c65);
   --yahe-focus-ring: rgba(var(--bs-primary-rgb, 13, 110, 253), 0.25);
   --yahe-quote-border: var(--bs-border-color, #dee2e6);
   --yahe-table-border: var(--bs-border-color, #dee2e6);

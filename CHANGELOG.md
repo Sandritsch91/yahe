@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The checked item of a menu, an active toolbar button and the image drop area showed the accent colour as text
+  below the 4.5:1 contrast WCAG asks for. Text now uses `--yahe-accent-text`, derived from the accent (the Bootstrap
+  theme uses Bootstrap's `--bs-primary-text-emphasis`). Browser tests check the editor with axe-core.
 - Selecting an image no longer adds an undo step that changes nothing, and undo no longer leaves an image
   outlined as selected when it is not.
 - Backspace at the start of a paragraph after a captioned image now moves to the end of the caption instead of
