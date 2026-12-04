@@ -1,0 +1,9 @@
+# Text files are stored and checked out with LF on every platform (no CRLF conversion on Windows).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff2 binary
