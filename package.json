@@ -1,6 +1,6 @@
 {
   "name": "@sandritsch91/yahe",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Yet Another HTML Editor — a dependency-free WYSIWYG editor written in TypeScript",
   "type": "module",
   "license": "MIT",

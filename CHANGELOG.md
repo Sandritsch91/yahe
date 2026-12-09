@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-09
+
+### Added
+
+- Options playground on the [demo site](https://sandritsch91.github.io/yahe/demo/playground.html): change any
+  option, see the editor update, and copy the configuration. It has its own light/dark switch.
+
+### Changed
+
+- The package description and keywords no longer mention Froala. In the documentation, Froala is only named in
+  the [migration guide](docs/migrating-from-froala.md).
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
@@ -86,7 +98,8 @@ First release: a dependency-free WYSIWYG HTML editor.
 - Light, dark and auto colour modes; Bootstrap 5 theme.
 - Builds: ES module, CommonJS, UMD (`window.yahe`), per-language modules and `yahe-i18n.umd.js`.
 
-[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Sandritsch91/yahe/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Sandritsch91/yahe/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Sandritsch91/yahe/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Sandritsch91/yahe/releases/tag/v0.1.0
