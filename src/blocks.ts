@@ -644,10 +644,36 @@ export function inQuote(root: HTMLElement, range: Range): boolean {
   return !!closest(range.startContainer, root, (el) => el.tagName === 'BLOCKQUOTE');
 }
 
+/**
+ * Moves a collapsed range at the start or end of a link to just outside it, so a new line does not
+ * become part of the link.
+ */
+function leaveLinkEdge(root: HTMLElement, range: Range): void {
+  const a = closest(range.startContainer, root, (el) => el.tagName === 'A');
+  if (!a || !range.collapsed) {
+    return;
+  }
+  const side = root.ownerDocument.createRange();
+  side.setStart(range.startContainer, range.startOffset);
+  side.setEnd(a, a.childNodes.length);
+  if (!hasContent(side.cloneContents())) {
+    range.setStartAfter(a);
+    range.collapse(true);
+    return;
+  }
+  side.setStart(a, 0);
+  side.setEnd(range.startContainer, range.startOffset);
+  if (!hasContent(side.cloneContents())) {
+    range.setStartBefore(a);
+    range.collapse(true);
+  }
+}
+
 /** Inserts a <br> at the caret (Shift+Enter, or Enter in br mode). */
 export function insertLineBreak(root: HTMLElement, range: Range): void {
   range.deleteContents();
   const doc = root.ownerDocument;
+  leaveLinkEdge(root, range);
   const br = doc.createElement('br');
   range.insertNode(br);
   // A <br> at the very end of a block renders no new line; add a second one as placeholder.

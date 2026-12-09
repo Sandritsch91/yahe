@@ -15,6 +15,7 @@ Yahe.registerPlugin(
   'contextBars',
   (editor) => {
     let target: Element | null = null;
+    let dismissed: Element | null = null;
     const bar = (buttons: string[], label: string): HTMLElement => {
       const el = h('div', { class: 'yahe-context-bar', role: 'toolbar', 'aria-label': editor.t(label) });
       for (const name of buttons) {
@@ -64,6 +65,13 @@ Yahe.registerPlugin(
         next = currentCell(editor);
         kind = 'table';
       }
+      // A bar closed with Escape stays closed until the caret leaves its element.
+      if (dismissed && next !== dismissed) {
+        dismissed = null;
+      }
+      if (next && next === dismissed) {
+        return;
+      }
       if (next === target) {
         if (target) editor.popups.position('context');
         return;
@@ -103,9 +111,23 @@ Yahe.registerPlugin(
     editor.events.on('image.deselected', refresh);
     const onScroll = (): void => editor.popups.position('context');
     editor.wrapper.addEventListener('scroll', onScroll);
+    // Capture phase: runs before the editor's own Escape handler closes the bar (and forgets its target).
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape' && target && editor.popups.isOpen('context')) {
+        dismissed = target;
+      }
+    };
+    // Clicking brings a dismissed bar back.
+    const onMouseDown = (): void => {
+      dismissed = null;
+    };
+    editor.el.addEventListener('keydown', onKeyDown, true);
+    editor.el.addEventListener('mousedown', onMouseDown);
     return {
       destroy() {
         editor.wrapper.removeEventListener('scroll', onScroll);
+        editor.el.removeEventListener('keydown', onKeyDown, true);
+        editor.el.removeEventListener('mousedown', onMouseDown);
       },
     };
   },

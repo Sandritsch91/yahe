@@ -1,5 +1,5 @@
 import { Yahe, insertLink, normalizeUrl } from '../src/index';
-import { beforeInput, button, caret, caretIn, key, make, menu, paste, select, tick } from './helpers';
+import { beforeInput, button, caret, caretIn, key, make, menu, paste, select, tick, type } from './helpers';
 
 const submit = (form: Element): void => {
   (form as HTMLFormElement).requestSubmit();
@@ -128,6 +128,43 @@ describe('links', () => {
     ed.updateUi();
     expect(ed.box.querySelector('.yahe-popup--context')).toBeNull();
     open.mockRestore();
+  });
+
+  it('keeps the link bar closed after Escape until the caret leaves the link or it is clicked', () => {
+    const ed = make('<p>x <a href="https://x.org">link</a> y</p>');
+    const bar = (): Element | null => ed.box.querySelector('.yahe-popup--context');
+    caret(ed, 'link', 2);
+    ed.updateUi();
+    expect(bar()).not.toBeNull();
+    key(ed, 'Escape');
+    expect(bar()).toBeNull();
+    caret(ed, 'link', 3);
+    ed.updateUi();
+    expect(bar()).toBeNull();
+    ed.el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    ed.updateUi();
+    expect(bar()).not.toBeNull();
+    key(ed, 'Escape');
+    caret(ed, ' y', 2);
+    ed.updateUi();
+    caret(ed, 'link', 1);
+    ed.updateUi();
+    expect(bar()).not.toBeNull();
+  });
+
+  it('starts a new line after the link, not inside it, with Shift+Enter at its end', () => {
+    const ed = make('<p><a href="https://x.org">link</a></p>');
+    caret(ed, 'link');
+    key(ed, 'Enter', { shiftKey: true });
+    type(ed, 'x');
+    expect(ed.html.get()).toBe('<p><a href="https://x.org">link</a><br>x</p>');
+    const br = make('<p>a <a href="https://x.org">link</a></p>', { enter: 'br' });
+    caret(br, 'link', 0);
+    key(br, 'Enter');
+    expect(br.el.querySelector('a')!.innerHTML).toBe('link');
+    caret(br, 'link', 2);
+    key(br, 'Enter');
+    expect(br.el.querySelector('a')!.innerHTML).toBe('li<br>nk');
   });
 
   it('does not follow links on click, opens them with Ctrl+click', () => {
