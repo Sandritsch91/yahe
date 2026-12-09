@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-09
+
+### Fixed
+
+- Escape closes the link, image, video or table bar until the caret leaves that element or the content is
+  clicked; before, the bar opened again right away.
+- Shift+Enter (or Enter with `enter: 'br'`) at the start or end of a link puts the line break outside the
+  link, so the new line no longer becomes part of the link.
+
 ## [0.2.1] - 2026-12-09
 
 ### Added
@@ -98,7 +107,8 @@ First release: a dependency-free WYSIWYG HTML editor.
 - Light, dark and auto colour modes; Bootstrap 5 theme.
 - Builds: ES module, CommonJS, UMD (`window.yahe`), per-language modules and `yahe-i18n.umd.js`.
 
-[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/Sandritsch91/yahe/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/Sandritsch91/yahe/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Sandritsch91/yahe/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Sandritsch91/yahe/compare/v0.1.0...v0.1.1
