@@ -1,7 +1,7 @@
 {
   "name": "@sandritsch91/yahe",
   "version": "0.2.0",
-  "description": "Yet Another HTML Editor — a dependency-free WYSIWYG editor with a Froala-like API",
+  "description": "Yet Another HTML Editor — a dependency-free WYSIWYG editor written in TypeScript",
   "type": "module",
   "license": "MIT",
   "author": "Sandritsch91",
@@ -62,7 +62,6 @@
     "rich-text",
     "editor",
     "contenteditable",
-    "froala",
     "vanilla"
   ],
   "devDependencies": {

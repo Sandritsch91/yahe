@@ -16,7 +16,7 @@ each time they are used (for example the link options when the link popup opens)
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `toolbarButtons` | `Array<string \| string[]>` or Froala object | full set, see below | Commands in the toolbar. `'\|'` starts a new group; nested arrays are groups. **Live.** |
+| `toolbarButtons` | `Array<string \| string[]>` or `{ name: { buttons } }` | full set, see below | Commands in the toolbar. `'\|'` starts a new group; nested arrays are groups. **Live.** |
 | `toolbarSticky` | `boolean` | `false` | Keep the toolbar at the top of the viewport while scrolling a long editor. |
 | `toolbarStickyOffset` | `number` | `0` | Distance in px from the top of the viewport for the sticky toolbar (height of a fixed navbar). |
 | `toolbarBottom` | `boolean` | `false` | Show the toolbar below the content. |
@@ -28,7 +28,7 @@ each time they are used (for example the link options when the link popup opens)
 | `heightMin` | `number \| null` | `null` | Minimum height in px. **Live.** |
 | `heightMax` | `number \| null` | `null` | Maximum height in px; the content scrolls beyond it. **Live.** |
 | `width` | `string \| null` | `null` | Width of the editor (any CSS length). |
-| `enter` | `'p' \| 'div' \| 'br'` | `'p'` | What Enter inserts. `Yahe.ENTER_P/DIV/BR` and Froala's numbers 0/1/2 work too. Shift+Enter always inserts a `<br>`. **Live.** |
+| `enter` | `'p' \| 'div' \| 'br'` | `'p'` | What Enter inserts. `Yahe.ENTER_P/DIV/BR` and the numbers 0/1/2 work too. Shift+Enter always inserts a `<br>`. **Live.** |
 | `language` | `string \| Language \| null` | `null` | A registered language code (`'de'`) or a language object. See [Localisation](localization.md). |
 | `direction` | `'auto' \| 'ltr' \| 'rtl'` | `'auto'` | Text direction. `auto` takes it from the language. |
 | `theme` | `'light' \| 'dark' \| 'auto'` | `'light'` | Colour mode; `auto` follows the operating system. **Live.** |
@@ -38,7 +38,7 @@ each time they are used (for example the link options when the link popup opens)
 | `autofocus` | `boolean` | `false` | Focus the editor when it is created. |
 | `spellcheck` | `boolean` | `true` | The `spellcheck` attribute of the editing area. **Live.** |
 | `tabIndex` | `number \| null` | `null` | Tab index of the editing area. |
-| `shortcutsEnabled` | `boolean \| string[]` | `true` | Keyboard shortcuts, see [Keyboard](keyboard-and-accessibility.md). A list of command names (as in Froala) enables only their shortcuts. |
+| `shortcutsEnabled` | `boolean \| string[]` | `true` | Keyboard shortcuts, see [Keyboard](keyboard-and-accessibility.md). A list of command names enables only their shortcuts. |
 | `tabIndent` | `boolean` | `true` | Tab / Shift+Tab indent list items and move between table cells. Elsewhere, and always when `false`, Tab moves the focus out of the editor. |
 | `undoLimit` | `number` | `100` | Maximum number of undo steps. |
 | `editorClass` | `string` | `''` | Extra classes for the editor's outer element. |

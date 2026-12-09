@@ -61,7 +61,7 @@ Or groups as nested arrays:
 toolbarButtons: [['bold', 'italic'], ['formatUL', 'formatOL'], ['insertLink']]
 ```
 
-Froala's object form is accepted too; each entry becomes a group:
+An object of groups is accepted too; each entry becomes a group:
 
 ```js
 toolbarButtons: {

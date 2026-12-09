@@ -3,9 +3,9 @@
 [![npm](https://img.shields.io/npm/v/@sandritsch91/yahe)](https://www.npmjs.com/package/@sandritsch91/yahe)
 [![Tests](https://github.com/Sandritsch91/yahe/actions/workflows/test.yml/badge.svg)](https://github.com/Sandritsch91/yahe/actions/workflows/test.yml)
 
-A dependency-free WYSIWYG HTML editor written in TypeScript, with an API modelled on
-[Froala Editor](https://froala.com/wysiwyg-editor/)'s: `editor.html.get()`, `editor.events.on()`,
-`toolbarButtons`, `pluginsEnabled` and so on. yahe is an independent project and has no connection with Froala.
+A dependency-free WYSIWYG HTML editor written in TypeScript, with a small, namespaced API:
+`editor.html.get()`, `editor.events.on()`, `editor.commands.exec()`, options such as `toolbarButtons` and
+`pluginsEnabled`, and so on.
 
 **[Try the demo](https://sandritsch91.github.io/yahe/)** · **[Options playground](https://sandritsch91.github.io/yahe/demo/playground.html)**: change any option and copy the configuration
 
@@ -66,25 +66,6 @@ As a classic script, which sets `window.yahe`:
 ```
 
 Pin a version in production, e.g. `@sandritsch91/yahe@0.1.0`.
-
-### Coming from Froala
-
-| Froala | yahe |
-|---|---|
-| `new FroalaEditor('#e', opts)` | `new Yahe('#e', opts)` |
-| `editor.html.get()` / `set()` / `insert()` | the same |
-| `editor.events.on('contentChanged', fn)` | the same |
-| `editor.commands.bold()` / `exec(...)` | the same |
-| `editor.undo.run()` / `redo()` / `saveStep()` | the same |
-| `editor.edit.on()` / `off()`, `codeView.toggle()`, `fullscreen.toggle()` | the same |
-| `FroalaEditor.DEFAULTS` | `Yahe.DEFAULTS` / `Yahe.setDefaults()` |
-| `FroalaEditor.RegisterCommand` / `DefineIcon` | `Yahe.registerCommand` / `Yahe.defineIcon` (SVG) |
-| `FroalaEditor.PLUGINS.x = fn` | `Yahe.registerPlugin('x', fn)` |
-| `FroalaEditor.ENTER_P` / `ENTER_DIV` / `ENTER_BR` | `Yahe.ENTER_P` / ... |
-
-Most options keep their Froala names (`toolbarButtons`, `placeholderText`, `heightMin`, `pluginsEnabled`,
-`pasteDeniedAttrs`, `linkStyles`, `imageUploadURL`, `tableStyles`, `charCounterMax`, ...). What differs and what is
-not included is listed in [Migrating from Froala](docs/migrating-from-froala.md).
 
 ### Themes
 

@@ -1,9 +1,8 @@
 # yahe documentation
 
-yahe (Yet Another HTML Editor) is a dependency-free WYSIWYG HTML editor for the browser. Its API follows
-[Froala Editor](https://froala.com/wysiwyg-editor/docs/)'s naming (`editor.html.get()`, `editor.events.on()`,
-`toolbarButtons`, `pluginsEnabled`, ...), so much of an existing integration carries over. It is not a drop-in replacement: see
-[Migrating from Froala](migrating-from-froala.md) for what differs. The code, styles and icons are its own.
+yahe (Yet Another HTML Editor) is a dependency-free WYSIWYG HTML editor for the browser, with a small,
+namespaced API (`editor.html.get()`, `editor.events.on()`, `editor.commands.exec()`, ...) and options such as
+`toolbarButtons` and `pluginsEnabled`.
 
 ## Contents
 

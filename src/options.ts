@@ -203,7 +203,7 @@ export interface YaheOptions {
   videoResize: boolean;
   /** Move videos by dragging them. */
   videoMove: boolean;
-  /** Default width of inserted images: a CSS length, a number of px (as in Froala), or `''` for the natural size. */
+  /** Default width of inserted images: a CSS length, a number of px, or `''` for the natural size. */
   imageDefaultWidth: string | number;
   /** Show a resize handle on a selected image. */
   imageResize: boolean;

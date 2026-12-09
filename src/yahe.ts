@@ -81,7 +81,7 @@ type Target = string | HTMLElement;
 
 const instances = new WeakMap<HTMLElement, Yahe>();
 
-/** Froala's ENTER_* constants were numbers; accept them for an easy migration. */
+/** `enter` also accepts the numbers 0 (p), 1 (div) and 2 (br). */
 function enterMode(value: unknown): EnterMode {
   if (value === 0 || value === 'p' || value === 'P') return 'p';
   if (value === 1 || value === 'div' || value === 'DIV') return 'div';
@@ -89,7 +89,7 @@ function enterMode(value: unknown): EnterMode {
   return 'p';
 }
 
-/** Froala-style toolbar objects `{ moreText: { buttons: [...] } }` are flattened into groups. */
+/** Toolbar objects `{ moreText: { buttons: [...] } }` are flattened into groups. */
 function toolbarGroups(value: unknown): string[][] {
   if (Array.isArray(value)) {
     const groups: string[][] = [[]];
@@ -850,7 +850,7 @@ export class Yahe {
     count: (): number => (this.el.textContent ?? '').replace(new RegExp(ZWSP, 'g'), '').length,
   };
 
-  /** Number of words of the content. `wordCount()` is the name Froala uses. */
+  /** Number of words of the content. `wordCount()` is an alias. */
   readonly wordCounter = {
     count: (): number => countWords(plainText(this.el)),
     wordCount: (): number => this.wordCounter.count(),
@@ -1442,7 +1442,7 @@ export class Yahe {
     }
   }
 
-  /** shortcutsEnabled: true/false for all, or (like Froala) the list of commands whose shortcuts work. */
+  /** shortcutsEnabled: true/false for all, or the list of commands whose shortcuts work. */
   private shortcutAllowed(cmd: string): boolean {
     const allowed = this.opts.shortcutsEnabled;
     return Array.isArray(allowed) ? allowed.includes(cmd) : !!allowed;
@@ -1786,7 +1786,7 @@ export class Yahe {
       img.alt = attrs.alt ?? '';
       const width = attrs.width ?? this.opts.imageDefaultWidth;
       if (width) {
-        // Froala gives the width as a number of px.
+        // A number is a width in px.
         img.style.width = typeof width === 'number' ? `${width}px` : width;
       }
       if (range && this.el.contains(range.startContainer)) {

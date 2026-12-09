@@ -339,7 +339,7 @@ describe('keyboard shortcuts', () => {
     expect(ed.html.get()).toBe('<p>a</p>');
   });
 
-  it('can be limited to a list of commands, like Froala', () => {
+  it('can be limited to a list of commands', () => {
     const ed = make('<p>a</p>', { shortcutsEnabled: ['italic'] });
     select(ed, 'a');
     expect(key(ed, 'b', { ctrlKey: true }).defaultPrevented).toBe(false);
@@ -493,7 +493,7 @@ describe('toolbar', () => {
     expect(ed.toolbarEl.querySelector('[data-cmd="unknownCommand"]')).toBeNull();
   });
 
-  it('accepts Froala toolbar objects', () => {
+  it('accepts toolbar objects of groups', () => {
     const ed = make('', {
       toolbarButtons: { moreText: { buttons: ['bold', 'italic'] }, moreRich: { buttons: ['insertLink'] } } as never,
     });
