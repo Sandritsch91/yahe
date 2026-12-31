@@ -65,7 +65,7 @@ As a classic script, which sets `window.yahe`:
 </script>
 ```
 
-Pin a version in production, e.g. `@sandritsch91/yahe@0.1.0`.
+Pin a version in production, e.g. `@sandritsch91/yahe@0.2.2`.
 
 ### Themes
 
@@ -82,7 +82,7 @@ import '@sandritsch91/yahe/themes/bootstrap5.css';
 
 Everything that enters the editor is sanitized with allowlists (tags, attributes, CSS properties, URL schemes).
 That protects the editing page; it does not replace sanitizing the HTML **on your server**, which anyone can
-send any HTML to. See [Security](docs/security.md).
+send any HTML to. See [Security](docs/security.md). To report a vulnerability, see the [security policy](SECURITY.md).
 
 ## Documentation
 

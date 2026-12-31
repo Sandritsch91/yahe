@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A [security policy](SECURITY.md): how to report a vulnerability privately.
+
+### Changed
+
+- The published types no longer list the editor's internal members (`popups`, `historyStack`, `exec`,
+  `insertHtml`, `updateUi`, `createButton`, `selectImage` and others that were marked internal). Use the
+  documented API instead: `commands.exec()`, `html.insert()`, `undo`. `range()`, `contentChanged()` and
+  `insertText()` are now documented in [Methods](docs/methods.md).
+
+### Fixed
+
+- TypeScript projects with `moduleResolution` `node16` or `nodenext` get the package's types. Before, the
+  declaration files did not resolve there and everything imported from the package was `any`, without an error
+  when `skipLibCheck` is on. CommonJS projects get their own declaration files (`.d.cts`).
+- The declaration files no longer import the stylesheet, which was an error without `skipLibCheck`.
+- Resizing an image, a video or a table column no longer fails when the browser refuses to capture the pointer.
+
 ## [0.2.2] - 2026-12-09
 
 ### Fixed
