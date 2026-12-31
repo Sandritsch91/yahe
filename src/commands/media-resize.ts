@@ -71,7 +71,11 @@ Yahe.registerPlugin(
       const el = target();
       if (!el) return;
       e.preventDefault();
-      handle.setPointerCapture?.(e.pointerId);
+      try {
+        handle.setPointerCapture?.(e.pointerId);
+      } catch {
+        // No such active pointer (a synthetic event, or the pointer is already up): drag without capture.
+      }
       const startX = e.clientX;
       const startW = el.getBoundingClientRect().width || Number(el.getAttribute('width')) || 0;
       const ratio = el.tagName === 'IFRAME' ? aspectRatio(el as HTMLIFrameElement) : 0;

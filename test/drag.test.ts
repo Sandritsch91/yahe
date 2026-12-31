@@ -50,6 +50,18 @@ describe('table column resizing', () => {
     expect(ed.html.get()).toBe(TABLE);
   });
 
+  it('resizes a column when the browser refuses to capture the pointer', () => {
+    const { cells, handle } = setupTable();
+    pointer(cells[0], 'pointermove', 98);
+    handle().setPointerCapture = () => {
+      throw new DOMException('No active pointer with the given id is found.', 'NotFoundError');
+    };
+    pointer(handle(), 'pointerdown', 100);
+    pointer(handle(), 'pointermove', 160);
+    pointer(handle(), 'pointerup', 160);
+    expect(cells[0].style.width).toBe('160px');
+  });
+
   it('uses percentages for tables without a px width, and keeps a minimum width', () => {
     const { ed, cells, handle } = setupTable();
     ed.el.querySelector('table')!.style.width = '100%';

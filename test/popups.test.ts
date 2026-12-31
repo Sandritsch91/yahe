@@ -305,6 +305,21 @@ describe('images', () => {
     expect(ed.html.get()).toBe('<p><img src="/x.png" style="width: 150px;"></p>');
   });
 
+  it('resizes an image when the browser refuses to capture the pointer', () => {
+    const ed = make('<p><img src="/x.png" width="100"></p>');
+    const img = ed.el.querySelector('img')!;
+    img.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    const handle = ed.box.querySelector<HTMLElement>('.yahe-resize-handle')!;
+    // What browsers do for a pointer id that is not active (jsdom does too, for synthetic events).
+    handle.setPointerCapture = () => {
+      throw new DOMException('No active pointer with the given id is found.', 'NotFoundError');
+    };
+    handle.dispatchEvent(new MouseEvent('pointerdown', { clientX: 100, bubbles: true }) as PointerEvent);
+    handle.dispatchEvent(new MouseEvent('pointermove', { clientX: 130 }) as PointerEvent);
+    handle.dispatchEvent(new MouseEvent('pointerup'));
+    expect(img.style.width).toBe('130px');
+  });
+
   it('embeds uploaded files as data URLs without an upload URL', async () => {
     const ed = make('<p>a</p>');
     caret(ed, 'a');

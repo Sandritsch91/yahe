@@ -104,7 +104,11 @@ Yahe.registerPlugin(
       const current = border;
       if (!current) return;
       e.preventDefault();
-      handle.setPointerCapture?.(e.pointerId);
+      try {
+        handle.setPointerCapture?.(e.pointerId);
+      } catch {
+        // No such active pointer (a synthetic event, or the pointer is already up): drag without capture.
+      }
       dragging = true;
       const startX = e.clientX;
       const a = current.before[0].getBoundingClientRect().width;
