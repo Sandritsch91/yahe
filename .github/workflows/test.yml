@@ -46,6 +46,9 @@ jobs:
       - name: Built files contain every command and plugin
         run: npm run check:build
 
+      - name: Published types resolve for bundler, nodenext and CommonJS consumers
+        run: npm run check:types
+
       - name: Bundle size
         run: npm run size
 

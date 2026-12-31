@@ -24,19 +24,34 @@
   "jsdelivr": "./dist/yahe.umd.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/yahe.js",
-      "require": "./dist/yahe.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/yahe.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/yahe.cjs"
+      }
     },
     "./i18n": {
-      "types": "./dist/i18n/index.d.ts",
-      "import": "./dist/i18n/index.js",
-      "require": "./dist/i18n/index.cjs"
+      "import": {
+        "types": "./dist/i18n/index.d.ts",
+        "default": "./dist/i18n/index.js"
+      },
+      "require": {
+        "types": "./dist/i18n/index.d.cts",
+        "default": "./dist/i18n/index.cjs"
+      }
     },
     "./i18n/*": {
-      "types": "./dist/i18n/*.d.ts",
-      "import": "./dist/i18n/*.js",
-      "require": "./dist/i18n/*.cjs"
+      "import": {
+        "types": "./dist/i18n/*.d.ts",
+        "default": "./dist/i18n/*.js"
+      },
+      "require": {
+        "types": "./dist/i18n/*.d.cts",
+        "default": "./dist/i18n/*.cjs"
+      }
     },
     "./yahe-i18n.umd.js": "./dist/yahe-i18n.umd.js",
     "./yahe.css": "./dist/yahe.css",
@@ -44,7 +59,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build --mode i18n && vite build --mode i18n-umd && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/themes','dist/themes',{recursive:true})\"",
+    "build": "tsc --noEmit && vite build && vite build --mode i18n && vite build --mode i18n-umd && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/themes','dist/themes',{recursive:true})\" && node scripts/fix-dts.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -53,6 +68,7 @@
     "size": "node scripts/check-size.mjs",
     "build:pages": "npm run build && vite build --mode pages && node scripts/pages.mjs",
     "check:build": "node scripts/check-build.mjs",
+    "check:types": "node scripts/check-types.mjs",
     "lint": "biome check",
     "lint:fix": "biome check --write"
   },

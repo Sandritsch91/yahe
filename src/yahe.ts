@@ -127,7 +127,7 @@ export class Yahe {
   static ICONS: Record<string, string> = { ...ICONS };
   /** Registered plugins. */
   static PLUGINS: Record<string, PluginFactory> = {};
-  /** Plugins that are always enabled. */
+  /** @internal Plugins that are always enabled. */
   static CORE_PLUGINS = new Set<string>();
   static readonly ENTER_P = 'p' as const;
   static readonly ENTER_DIV = 'div' as const;
@@ -600,7 +600,7 @@ export class Yahe {
   // ---------------------------------------------------------------- selection
 
   /**
-   * @internal The current range inside the content: the live selection, else the last known one,
+   * The current range inside the content: the live selection, else the last known one,
    * else a caret at the end. With `select`, the range is also made the document selection.
    */
   range(select = false): Range {
@@ -820,7 +820,7 @@ export class Yahe {
 
   // ---------------------------------------------------------------- change tracking
 
-  /** @internal Call after changing the content: syncs the source, updates the UI and fires contentChanged. */
+  /** Call after changing the content: syncs the source, updates the UI and fires contentChanged. */
   contentChanged(saveStep = true): void {
     if (saveStep) {
       this.flushTyping();

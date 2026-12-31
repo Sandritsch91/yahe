@@ -13,6 +13,7 @@ const editor = new Yahe('#editor', options);
 | `html.get()` | The content as clean HTML: no editor markers or placeholder `<br>`s; `''` when the editor is empty. |
 | `html.set(html)` | Replaces the content. The HTML is sanitized. Records an undo step and fires `html.set`. |
 | `html.insert(html, clean = true)` | Inserts HTML at the caret, replacing the selection. Sanitized unless `clean` is `false`; only pass `false` for HTML you built yourself. |
+| `insertText(text)` | Inserts plain text at the caret, replacing the selection. Line breaks become `<br>`s, blank lines new paragraphs. |
 | `html.getSelected()` | The selected content as HTML. |
 | `markdown.get()` | The content as Markdown, see `toMarkdown()` below. |
 
@@ -23,6 +24,7 @@ const editor = new Yahe('#editor', options);
 | `selection.text()` | The selected text. |
 | `selection.isCollapsed()` | `true` if there is only a caret. |
 | `selection.get()` | A copy of the current `Range` (the last one if the editor is not focused). |
+| `range()` | The live `Range` the editor works on: the selection, else the last known one, else a caret at the end. `range(true)` also makes it the document selection. For your own commands. |
 | `selection.save()` | Remembers the selection (as node paths, so it survives re-renders). |
 | `selection.restore(saved)` | Restores a remembered selection. Returns `false` if it no longer fits the content. |
 | `selection.selectAll()` | Selects the whole content. |
@@ -64,6 +66,7 @@ See [Events](events.md).
 | `undo.run()` / `undo.redo()` | Undo / redo one step. |
 | `undo.canDo()` / `undo.canRedo()` | Whether there is something to undo / redo. |
 | `undo.saveStep()` | Records the current content as an undo step, e.g. after changing `editor.el` yourself. |
+| `contentChanged()` | Call after changing `editor.el` yourself: records an undo step, syncs the textarea, refreshes the toolbar and fires `contentChanged` if the HTML differs. `contentChanged(false)` records no undo step. |
 | `undo.reset()` | Forgets the history. |
 
 Typing is grouped into one undo step until the user pauses for half a second or does something else.
@@ -107,7 +110,7 @@ Typing is grouped into one undo step until the user pauses for half a second or 
 | `Yahe.DEFAULTS` | The current defaults. |
 | `Yahe.registerCommand(name, definition)` | Adds or replaces a command, see [Commands](commands.md#your-own-commands). |
 | `Yahe.defineIcon(name, svg)` | Adds or replaces an icon. |
-| `Yahe.registerPlugin(name, factory)` | Adds a plugin, see [Plugins](commands.md#your-own-plugins). |
+| `Yahe.registerPlugin(name, factory[, core])` | Adds a plugin, see [Plugins](commands.md#your-own-plugins). With `core` set to `true` the plugin is always on: `pluginsEnabled` cannot leave it out. |
 | `Yahe.registerLanguage(language)` | Adds a language, see [Localisation](localization.md). |
 | `Yahe.languages`, `Yahe.COMMANDS`, `Yahe.ICONS`, `Yahe.PLUGINS` | The registries. |
 | `Yahe.ENTER_P`, `Yahe.ENTER_DIV`, `Yahe.ENTER_BR` | Values of the `enter` option. |
