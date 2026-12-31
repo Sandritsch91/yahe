@@ -65,7 +65,7 @@ As a classic script, which sets `window.yahe`:
 </script>
 ```
 
-Pin a version in production, e.g. `@sandritsch91/yahe@0.2.2`.
+Pin a version in production, e.g. `@sandritsch91/yahe@0.3.0`.
 
 ### Themes
 

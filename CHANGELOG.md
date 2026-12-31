@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Added
 
 - A [security policy](SECURITY.md): how to report a vulnerability privately.
@@ -126,7 +128,8 @@ First release: a dependency-free WYSIWYG HTML editor.
 - Light, dark and auto colour modes; Bootstrap 5 theme.
 - Builds: ES module, CommonJS, UMD (`window.yahe`), per-language modules and `yahe-i18n.umd.js`.
 
-[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/Sandritsch91/yahe/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Sandritsch91/yahe/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/Sandritsch91/yahe/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/Sandritsch91/yahe/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Sandritsch91/yahe/compare/v0.1.1...v0.2.0
